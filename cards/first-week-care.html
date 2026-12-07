@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照顧第一週｜Telemed.tw</title>
+<meta name="description" content="離院前、回家第一晚、第一次回診：三張給家屬的免費工具卡，可用手機看或列印。">
+<link rel="canonical" href="https://telemed.tw/tools/first-week-care">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://telemed.tw/tools/first-week-care">
+<meta property="og:title" content="照顧第一週｜Telemed.tw">
+<meta property="og:description" content="離院前、回家第一晚、第一次回診。從你現在的階段選一張卡。">
+<meta name="theme-color" content="#edf2ec">
+<style>
+:root{color-scheme:light;--text:#153228;--dark:#154d3c;--muted:#42564d;--bg:#edf2ec;--border:#bdcfc3;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.56}.wrap{width:min(100% - 2rem,48rem);margin:auto}
+header{padding:1.3rem 0}.brand{font-weight:800}a{color:var(--dark);text-underline-offset:.19em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #16715a;outline-offset:4px}
+.hero{padding:.6rem 0 1.5rem}.eyebrow,.stage{font-weight:800;color:var(--dark);margin:0 0 .25rem;font-size:.9rem}
+h1{margin:0 0 .55rem;font-size:clamp(2rem,8vw,3.4rem);letter-spacing:-.045em;line-height:1.2}
+h2{margin:0 0 .3rem;font-size:1.22rem}p{margin:.25rem 0;color:var(--muted)}.intro{font-size:1.06rem}
+.entries{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}.entries li{padding:1rem 1.1rem;background:white;border:1px solid var(--border);border-radius:.85rem}
+.entries a{min-height:44px;display:inline-flex;align-items:center;font-weight:800}
+.share,.notes{padding:1rem 0}.notes{border-top:1px solid var(--border);font-size:.9rem;margin-top:.25rem;padding-bottom:2.5rem}
+button{border:1px solid var(--dark);background:var(--dark);color:white;font:inherit;font-weight:750;min-height:44px;padding:.5rem .85rem;border-radius:.58rem;cursor:pointer}
+#status{font-size:.9rem;margin-top:.35rem}#fallback{margin-top:.5rem}#fallback input{width:100%;font:inherit;color:var(--text);padding:.45rem;border:1px solid var(--border);border-radius:.3rem}
+@media(min-width:680px){.entries{grid-template-columns:repeat(3,1fr)}.entries li{display:flex;flex-direction:column}.entries a{margin-top:auto}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="https://telemed.tw/">Telemed.tw</a></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="page-title">
+  <p class="eyebrow">給第一次接手照顧的家屬</p>
+  <h1 id="page-title">照顧第一週</h1>
+  <p class="intro">從你現在的階段選一張卡就好。不必從頭開始，也不用登入。</p>
+</section>
+<ol class="entries" aria-label="依現在的照顧階段選擇工具">
+  <li><p class="stage">我還在醫院</p><h2>出院前 60 秒</h2><p>跟醫護問清楚：回家先做什麼、遇到問題找誰。</p><a href="https://telemed.tw/tools/discharge-60">開啟出院提問卡</a></li>
+  <li><p class="stage">我剛回到家</p><h2>回家第一晚</h2><p>把今晚要做的事、聯絡時機和電話留在一張紙上。</p><a href="https://telemed.tw/tools/first-night-handoff.pdf">開啟 A4 交接單（PDF）</a></li>
+  <li><p class="stage">我快要回診</p><h2>第一次回診</h2><p>把在家的變化和最想問的問題帶進診間。</p><a href="https://telemed.tw/tools/first-follow-up">開啟回診準備卡</a></li>
+</ol>
+<div class="share">
+  <button id="copy" type="button">複製這頁連結</button>
+  <p id="status" role="status"></p>
+  <div id="fallback" hidden><label for="page-link">如果無法自動複製，可長按或選取這個網址：</label><input id="page-link" readonly value="https://telemed.tw/tools/first-week-care"></div>
+</div>
+<div class="notes">
+  <p>工具只協助整理問題與筆記，照顧方式以院方說明為準。這些頁面不收個人資料。</p>
+  <p><a href="https://github.com/redwannil/first-week-care">查看開源原稿</a> · <a href="https://github.com/redwannil/first-week-care/issues">到 GitHub 提建議</a>。請勿公開病歷或個人資料。</p>
+</div>
+</main>
+<script>
+"use strict";
+const link = document.getElementById("page-link");
+const statusEl = document.getElementById("status");
+const fallback = document.getElementById("fallback");
+document.getElementById("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(link.value);
+    statusEl.textContent = "連結已複製，可以貼到 LINE。";
+    fallback.hidden = true;
+  } catch {
+    fallback.hidden = false;
+    statusEl.textContent = "可以手動複製下面的網址。";
+    link.focus();
+    link.select();
+  }
+});
+</script>
+</body>
+</html>
