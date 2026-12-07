@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一次回診準備卡｜Telemed.tw</title>
+<meta name="description" content="第一次回診前整理要帶的資料、在家的變化和最想問的問題。可複製或列印成 A4。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="第一次回診準備卡｜Telemed.tw">
+<meta property="og:description" content="出院後第一次回診，把在家的觀察和最想問的問題帶進診間。">
+<meta name="theme-color" content="#edf2ec">
+<style>
+:root{color-scheme:light;--ink:#153228;--muted:#45574f;--deep:#154d3c;--page:#edf2ec;--paper:#fff;--line:#c7d8cc;--accent:#d4ecdb;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);line-height:1.65}
+.wrap{width:min(100% - 2rem,41rem);margin:auto}
+header{padding:1.3rem 0 .75rem}a{color:var(--deep);text-underline-offset:.18em}header a{font-weight:800;letter-spacing:.02em}
+main{padding-bottom:2rem}.hero{padding:1.05rem 0 .75rem}
+.kicker{font-weight:750;color:var(--deep);font-size:.9rem;margin:0 0 .2rem;letter-spacing:.1em}
+h1{font-size:clamp(2.15rem,9vw,3.65rem);line-height:1.16;margin:.1rem 0 .65rem;letter-spacing:-.035em}h2{font-size:1.11rem;line-height:1.35;margin:0 0 .25rem}
+.intro{margin:0;color:var(--muted);font-size:1rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.8rem 0 .3rem}
+button{font:inherit;font-weight:750;cursor:pointer;border:1px solid var(--deep);border-radius:.65rem;padding:.55rem .85rem;min-height:44px;background:white;color:var(--deep)}
+button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #17745b;outline-offset:3px}
+#status{color:var(--deep);font-size:.875rem;margin:0;min-height:1.5em}
+.questions{list-style:none;padding:0;margin:.55rem 0 0;display:grid;gap:.65rem}
+.questions li{display:grid;grid-template-columns:auto 1fr;gap:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:.85rem;padding:.8rem .95rem}
+.badge{display:grid;place-items:center;align-self:start;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);font-size:.9rem;font-weight:800}
+.q{margin:0;color:var(--muted);font-size:1rem}
+.handoff{margin:1rem 0 0;padding:1rem 1.05rem;background:#e3eee5;border:1px solid var(--line);border-radius:.85rem}.handoff .intro{margin:.3rem 0 .65rem}.pdf-link{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+.notes,.print-only{display:none}.foot{margin:.9rem 0 0;font-size:.875rem;color:var(--muted)}
+#manual-copy{margin:.5rem 0}textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;color:var(--ink);resize:vertical}
+@media(max-width:360px){.wrap{width:calc(100% - 1.5rem)}.questions li{padding:.75rem;gap:.6rem}}
+@page{size:A4;margin:15mm}
+@media print{body{background:#fff;color:#000;line-height:1.4}.wrap{width:100%;max-width:none}header,.actions,#status,#manual-copy,.screen-only{display:none!important}.print-only{display:block}main,.hero{padding:0}h1{font-size:26pt;margin:1mm 0 2mm}h2{font-size:13pt;margin-bottom:1mm}.kicker,.intro,.q,.foot{color:#000}.intro,.q{font-size:11pt}.questions{gap:3mm;margin-top:5mm}.questions li{border:1px solid #444;border-radius:2mm;padding:3mm 4mm;break-inside:avoid;gap:3mm}.badge{color:#000;background:none;border:1px solid #555;min-width:6mm;height:6mm;font-size:9pt}.notes{display:grid;grid-template-rows:8mm 8mm;margin-top:1mm}.notes span{border-bottom:1px solid #999}.next{font-weight:700;margin:5mm 0 3mm}.foot{margin:1mm 0 0;font-size:9pt}}
+</style>
+</head>
+<body>
+<header class="wrap"><a href="https://telemed.tw/">Telemed.tw</a></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <p class="kicker">照顧第一週 · 回診準備</p>
+    <h1 id="title">第一次回診準備卡</h1>
+    <p class="intro">出院後第一次回診，不必整理整本病歷。把院方交代要帶的資料、在家的變化和最想問的問題記在一起。</p>
+  </section>
+  <div class="actions"><button class="primary" id="copy" type="button">複製提問卡</button><button id="print" type="button">列印／存成 PDF</button></div>
+  <p role="status" id="status"></p>
+  <div id="manual-copy" hidden><label for="copy-text">可以長按下面的文字，選取後複製。</label><textarea id="copy-text" readonly rows="5"></textarea></div>
+  <ol class="questions">
+    <li><span aria-hidden="true" class="badge">1</span><div><h2>出門前：確認回診資訊</h2><p class="q">照院方通知記下日期、時間、科別和地點；確認需要帶哪些文件或用藥資料。</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+    <li><span aria-hidden="true" class="badge">2</span><div><h2>在家觀察：寫下實際變化</h2><p class="q">這幾天有什麼變化、何時開始？有哪件照顧事項做起來困難，或哪些用藥說明沒看懂？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+    <li><span aria-hidden="true" class="badge">3</span><div><h2>診間提問：最想先問哪一題？</h2><p class="q">把最在意的問題寫最前面；請醫護說明接下來要做什麼、哪些做法需要調整。</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+    <li><span aria-hidden="true" class="badge">4</span><div><h2>離開診間前：確認下一步</h2><p class="q">確認下次回診或檢查何時、要怎麼準備；中間有疑問時要找哪個窗口？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+  </ol>
+  <nav class="handoff screen-only" aria-labelledby="handoff-title">
+    <h2 id="handoff-title">照顧第一週：其他工具</h2>
+    <a class="pdf-link" href="https://telemed.tw/tools/discharge-60">出院前 60 秒</a><br>
+    <a class="pdf-link" href="https://telemed.tw/tools/first-night-handoff.pdf">回家第一晚交接單（PDF）</a>
+  </nav>
+  <p class="print-only next">回診後第一件要做的是：_________________________________</p>
+  <p class="foot">這張卡只協助記錄，不能替代院方指示。需要提前聯絡院方時，請依原本的出院指示，不要等到回診才問。 <span class="screen-only">本頁沒有填寫欄位，也不收個人資料。</span><span class="print-only">Telemed.tw</span></p>
+  <p class="foot screen-only">相關參考：<a href="https://www.vghtc.gov.tw/CP/3714/1352" rel="noopener">臺中榮總住院與出院須知</a>。</p>
+</main>
+<script>
+"use strict";
+const statusEl=document.getElementById("status");
+document.getElementById("copy").addEventListener("click",async()=>{
+  const lines=[...document.querySelectorAll(".questions li")].map((item,i)=>`${i+1}. ${item.querySelector("h2").textContent}：${item.querySelector(".q").textContent}`);
+  const text=["第一次回診準備卡",...lines].join("\n");
+  const panel=document.getElementById("manual-copy");
+  try {await navigator.clipboard.writeText(text);statusEl.textContent="提問卡已複製。";panel.hidden=true;}
+  catch {const area=document.getElementById("copy-text");area.value=text;panel.hidden=false;area.focus();area.select();statusEl.textContent="這個瀏覽器無法自動複製，可手動選取下方文字。";}
+});
+document.getElementById("print").addEventListener("click",()=>window.print());
+</script>
+</body>
+</html>

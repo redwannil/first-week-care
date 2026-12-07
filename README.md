@@ -1,2 +1,12 @@
-# first-week-care
-照顧第一週｜台灣出院照顧工具、可列印交接單與公開回饋
+# 照顧第一週｜台灣出院照顧工具
+給第一次接手照顧的家屬。先從「離院前、回家第一晚、第一次回診」三個交接點開始。
+- [出院前 60 秒](https://telemed.tw/tools/discharge-60)
+- [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)
+- [第一次回診準備卡](https://telemed.tw/tools/first-follow-up)
+
+歡迎在 Issues 告訴我們哪個字不好懂、哪格用不上、哪個連結失效；也可提交 Pull Request。
+請使用虛構例子。不要附姓名、手術日期、病歷、住院資訊或任何可識別的照片。
+工具只幫忙整理問題與記錄，不是醫囑，不代替醫護團隊的說明。
+
+## 授權
+網頁原始碼（HTML、CSS、JavaScript）採 [MIT](LICENSE)；原創文字、可編輯表單和空白 PDF 採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)，請署名「Telemed.tw／redwannil」。外部引用與連結不在此授權範圍內。
