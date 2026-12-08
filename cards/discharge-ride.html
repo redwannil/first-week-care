@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出院接送分工卡｜照顧第一週・Telemed.tw</title>
+<meta name="description" content="出院前先約好誰接送、誰在家接手，以及時間變動時誰負責通知。手機可複製、也可列印，不用填資料給網站。">
+<link rel="canonical" href="https://telemed.tw/tools/discharge-ride">
+<meta property="og:title" content="出院接送分工卡｜照顧第一週">
+<meta property="og:description" content="約好誰接送、誰在家接手，時間變動時由誰通知。">
+<meta property="og:url" content="https://telemed.tw/tools/discharge-ride">
+<meta name="theme-color" content="#edf2ec">
+<style>
+:root{color-scheme:light;font:100%/1.65 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#153228;background:#edf2ec}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}.wrap{width:min(100% - 2rem,38rem);margin:auto}header,footer{padding:1.2rem 0}a{color:#154d3c;text-underline-offset:.18em}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:.35rem 0 .7rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.4rem 0}section{background:#fff;border:1px solid #c6d6ca;border-radius:.8rem;padding:1rem;margin:1rem 0}label{display:block;font-weight:700;margin:.65rem 0 .3rem}textarea{display:block;width:100%;min-height:15rem;padding:.65rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:inherit;font:inherit;resize:vertical}button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44px;padding:.4rem .85rem;font:inherit;font-weight:800;cursor:pointer}button.secondary{background:white;color:#154d3c;border:1px solid #788e81}.controls{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.7rem}.controls[hidden]{display:none}a:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #16715a;outline-offset:3px}.print-only{display:none}
+@media print{body{background:white;color:black}.wrap{width:100%}header,footer,.screen-only,.controls,textarea,noscript{display:none!important}.print-only{display:grid;gap:1rem}section{border:1px solid black;break-inside:avoid}.print-only div{border-bottom:1px solid black;padding-bottom:.4rem}}
+</style>
+</head>
+<body>
+<header class="wrap"><a href="https://telemed.tw/tools/first-week-care">照顧第一週全部工具</a></header>
+<main class="wrap">
+<h1>出院接送分工卡</h1>
+<p>還不知道幾點能離院，也可以先約好誰接送、誰在家接手；時間確定後，由一個人通知大家。</p>
+<section aria-labelledby="card">
+<h2 id="card">誰接、在哪等、變動找誰</h2>
+<p class="screen-only">把空白卡貼到要傳給接手家人的私訊，填好後請對方回「可以」，才算約好。沒定的就寫「待確認」。</p>
+<label for="ride-note" class="screen-only">空白分工文字</label>
+<textarea id="ride-note" rows="8" readonly>出院接送分工
+誰去接（請對方回覆確認）：＿＿
+約在哪裡碰面：＿＿
+出發時間／等誰通知：＿＿
+時間變動時，誰通知大家：＿＿
+接送臨時取消時，找誰幫忙：＿＿
+到家後，誰接手、幾點到：＿＿</textarea>
+<div class="print-only">
+<div>誰去接（請對方回覆確認）：</div><div>約在哪裡碰面：</div><div>出發時間／等誰通知：</div><div>時間變動時，誰通知大家：</div><div>接送臨時取消時，找誰幫忙：</div><div>到家後，誰接手、幾點到：</div>
+</div>
+<div class="controls" id="controls" hidden><button id="copy" type="button">複製空白卡</button><button class="secondary" id="print" type="button">列印空白卡</button></div>
+<p class="screen-only" id="status" role="status"></p>
+<noscript><p>可長按上方文字複製，或用瀏覽器的列印功能。</p></noscript>
+</section>
+<p class="screen-only"><strong>虛構例子：</strong>小宇等離院時間確認後通知接送人；接送人回「可以」再出發。阿青到家後接手。如果原本的車不能來，小宇再聯絡備援接送人。</p>
+<p class="screen-only">只在私訊分享接送需要的資訊，不必傳病歷或證件。網頁沒有填寫欄位，不會替你儲存或傳送這些資料。</p>
+</main>
+<footer class="wrap">
+<p><a href="https://telemed.tw/tools/discharge-60">還沒離院：出院前 60 秒提問卡</a></p>
+<p><a href="https://telemed.tw/tools/handoff-example#copy-handoff">到家後：第一晚的照顧交接</a></p>
+<p><a href="https://github.com/redwannil/first-week-care/issues">到 GitHub 提建議</a>（請勿貼個人資料）。</p>
+</footer>
+<script>
+"use strict";
+const blank = document.getElementById("ride-note");
+const status = document.getElementById("status");
+document.getElementById("controls").hidden = false;
+document.getElementById("print").addEventListener("click", () => window.print());
+document.getElementById("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(blank.value);
+    status.textContent = "已複製空白卡。";
+  } catch {
+    blank.focus();
+    blank.select();
+    status.textContent = "無法自動複製。請長按文字，選「全選」，再選「複製」。";
+  }
+});
+</script>
+</body>
+</html>
