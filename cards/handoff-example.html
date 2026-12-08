@@ -13,6 +13,7 @@
 <style>
 :root{color-scheme:light;--ink:#153228;--accent:#154d3c;--muted:#40564c;--line:#c6d6ca;--bg:#edf2ec;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
 *,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65}.wrap{width:min(100% - 2rem,40rem);margin:auto}header{padding:1.3rem 0 1rem}a{color:var(--accent);text-underline-offset:.19em}a:focus-visible{outline:3px solid #16715a;outline-offset:4px}.label{font-weight:800;color:var(--accent);font-size:.92rem;margin:0 0 .2rem}h1{font-size:clamp(2rem,8vw,3.1rem);line-height:1.18;letter-spacing:-.04em;margin:0 0 .65rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.3rem 0;color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:.8rem;padding:.9rem 1rem;margin:.8rem 0}ul{margin:.4rem 0;padding-inline-start:1.35rem}li+li{margin-top:.36rem}.sample{border-inline-start:.25rem solid #3d8064;background:#f0f5ef;margin:.65rem 0 .2rem;padding:.6rem .85rem}.sample p{color:var(--ink)}.actions{margin:.8rem 0 1.15rem;display:flex;flex-wrap:wrap;gap:.5rem 1.05rem}.actions a{min-height:44px;display:inline-flex;align-items:center;font-weight:800}.foot{padding:0 0 2rem;font-size:.9rem}@media print{body{background:white;color:#000}.wrap{width:100%}header,.actions,.foot{display:none}.card{break-inside:avoid}}
+.handoff-copy{scroll-margin-top:1rem}.handoff-copy label{display:block;font-weight:700;margin:.65rem 0 .3rem}.handoff-copy textarea{display:block;width:100%;min-height:13.5rem;padding:.65rem .75rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:var(--ink);font:inherit;resize:vertical}.handoff-copy button{min-height:44px;padding:.4rem .85rem;margin:.75rem 0 .15rem;border:0;border-radius:.5rem;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}.handoff-copy :focus-visible{outline:3px solid #16715a;outline-offset:3px}.copy-note{margin-top:.6rem}@media print{.handoff-copy{display:none}}
 </style>
 </head>
 <body>
@@ -38,11 +39,44 @@
 <p><strong>有疑問：</strong>看出院說明的聯絡欄，白天和夜間／假日分開找對應窗口。</p>
 </blockquote>
 </section>
+<section class="card handoff-copy" id="copy-handoff" aria-labelledby="copy-title">
+<h2 id="copy-title">回家第一晚：手機交接模板</h2>
+<p>複製空白模板，貼到自己的備忘錄或要傳給接手家人的 LINE 私訊，再填寫需要交代的內容。不必每格都填。</p>
+<label for="handoff-text">空白交接文字</label>
+<textarea id="handoff-text" rows="8" readonly>回家第一晚｜照顧交接
+已完成：＿＿
+下一件事／要做的時間：＿＿
+還要向醫護確認：＿＿
+何時聯絡院方（依出院說明）：＿＿
+白天窗口／電話：＿＿
+夜間或假日窗口／電話：＿＿</textarea>
+<button id="copy-button" type="button" hidden>複製空白模板</button>
+<p id="copy-status" role="status"></p>
+<noscript><p>可長按上方文字，全選後複製。</p></noscript>
+<p class="copy-note">這個網頁沒有填寫欄位，不儲存或傳送資料。只分享接手者需要知道的事，不要把病歷、證件或可識別的照片貼到公開群組或 GitHub。</p>
+</section>
 <div class="actions">
 <a href="https://telemed.tw/tools/discharge-60">開啟出院提問卡</a>
 <a href="https://telemed.tw/tools/first-night-handoff.pdf">開啟空白 A4 交接單（PDF）</a>
 </div>
 <p class="foot">各院聯絡方式和出院指示不同。延伸參考：<a href="https://www.ntuh.gov.tw/nurse/Fpage.action?fid=5480">臺大醫院出院準備服務</a>。對工具有建議，可<a href="https://github.com/redwannil/first-week-care/issues">到 GitHub 留言</a>，請勿貼病歷或個人資料。</p>
 </main>
+<script>
+"use strict";
+const blank = document.getElementById("handoff-text");
+const status = document.getElementById("copy-status");
+const button = document.getElementById("copy-button");
+button.hidden = false;
+button.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(blank.value);
+    status.textContent = "已複製空白模板。";
+  } catch {
+    blank.focus();
+    blank.select();
+    status.textContent = "無法自動複製。請長按文字，選「全選」，再選「複製」。";
+  }
+});
+</script>
 </body>
 </html>

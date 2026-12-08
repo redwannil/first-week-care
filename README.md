@@ -4,7 +4,7 @@
 **[照顧第一週：三階段工具入口](https://telemed.tw/tools/first-week-care)** · [入口頁原始檔](cards/first-week-care.html)
 
 - [出院前 60 秒](https://telemed.tw/tools/discharge-60)
-- [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)
+- [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)・[手機可複製模板](https://telemed.tw/tools/handoff-example#copy-handoff)
 - [第一次回診準備卡](https://telemed.tw/tools/first-follow-up)
 - [照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 
