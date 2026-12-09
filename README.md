@@ -16,5 +16,7 @@
 請使用虛構例子。不要附姓名、手術日期、病歷、住院資訊或任何可識別的照片。
 工具只幫忙整理問題與記錄，不是醫囑，不代替醫護團隊的說明。
 
+**開發者實作**：[TW Core 血壓 Observation 結構快篩](https://telemed.tw/dev/fhir-bp-smoke)・[本機跑測試](dev/twcore-bp/)。開發者材料另放在 dev，不混在照顧卡中。
+
 ## 授權
 網頁原始碼（HTML、CSS、JavaScript）採 [MIT](LICENSE)；原創文字、可編輯表單和空白 PDF 採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)，請署名「Telemed.tw／redwannil」。外部引用與連結不在此授權範圍內。

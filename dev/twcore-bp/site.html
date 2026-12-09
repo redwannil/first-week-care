@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TW Core 血壓 Observation：兩筆合成資料的結構快篩｜Telemed.tw</title>
+<meta name="description" content="以 TW Core IG 1.0.0 為準，用兩筆合成 FHIR R4 Observation 驗證收縮壓與舒張壓的必備組件。">
+<link rel="canonical" href="https://telemed.tw/dev/fhir-bp-smoke">
+<meta property="og:title" content="TW Core 血壓 Observation：合成資料結構快篩">
+<meta property="og:description" content="一筆含兩個組件，一筆少了舒張壓。可在本機重現，不收病人資料。">
+<meta property="og:url" content="https://telemed.tw/dev/fhir-bp-smoke">
+<style>
+:root{color-scheme:light;font:100%/1.65 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#142b44;background:#edf4fb}*,*::before,*::after{box-sizing:border-box}body{margin:0}.wrap{width:min(100% - 2rem,43rem);margin:auto}header,footer{padding:1.2rem 0}a{color:#154c8c;text-underline-offset:.18em}a:focus-visible{outline:3px solid #2461a0;outline-offset:3px}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.16;margin:.35rem 0 .7rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.4rem 0}section{background:white;border:1px solid #c4d6e8;border-radius:.8rem;padding:1rem;margin:1rem 0}.label{font-weight:800;color:#154c8c}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.7rem;background:#edf4fb;border-radius:.4rem}code{font-size:.94em;overflow-wrap:anywhere}ul{padding-inline-start:1.35rem}
+</style>
+</head>
+<body>
+<header class="wrap"><a href="https://telemed.tw/">Telemed.tw</a></header>
+<main class="wrap">
+<p class="label">開發者實作 · FHIR R4／TW Core IG 1.0.0</p>
+<h1>血壓 Observation：兩筆資料測出組件有沒有漏</h1>
+<p>介接時，只把「血壓」當單一數值，會漏掉收縮壓與舒張壓的分工。這個例子用兩筆合成資料，讓你在接設備前先確認這一小段結構。</p>
+<section aria-labelledby="data">
+<h2 id="data">檢查什麼</h2>
+<ul>
+<li>整筆 Observation 的 LOINC 代碼是 <code>85354-9</code>。</li>
+<li>收縮壓 <code>8480-6</code> 與舒張壓 <code>8462-4</code> 各是一個 <code>component</code>；快篩確認兩個指定組件各出現一次。</li>
+<li>兩筆範例中的數值使用 UCUM <code>mm[Hg]</code>；顯示文字 <code>mmHg</code> 不是機器用的代碼。</li>
+</ul>
+<p>依據：衛福部 TW Core IG 1.0.0 的<a href="https://twcore.mohw.gov.tw/ig/twcore/1.0.0/StructureDefinition-Observation-bloodPressure-twcore.json">血壓 Profile 結構定義</a>及<a href="https://twcore.mohw.gov.tw/ig/twcore/1.0.0/Observation-obs-bloodPressure-example.json.html">官方 JSON 範例</a>。</p>
+</section>
+<section aria-labelledby="local">
+<h2 id="local">在本機跑一次</h2>
+<p>從 <a href="https://github.com/redwannil/first-week-care/tree/main/dev/twcore-bp">GitHub 實作目錄</a>取得兩筆 JSON 與檢查腳本，在 repo 根目錄執行：</p>
+<pre><code>node dev/twcore-bp/check.mjs</code></pre>
+<p>本次結果：含兩個組件的資料通過快篩；拿掉舒張壓的資料被攔下，明確回報缺少 <code>8462-4</code>。</p>
+<p>快篩不取代完整 FHIR Validator。沒有查術語服務、解析病人參照或串接設備，不能據此判定正式系統合規。範例資料全為虛構，不做任何血壓數值解讀。</p>
+</section>
+<p><a href="https://github.com/redwannil/first-week-care/issues">在 GitHub 回報重現結果</a>。請勿附實際病人資料或設備紀錄。</p>
+</main>
+</body>
+</html>
