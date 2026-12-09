@@ -10,6 +10,8 @@
 - [照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 - [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)
 
+**想幫忙試用？** [三分鐘找出交接模板的第一個卡點](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。
+
 歡迎在 Issues 告訴我們哪個字不好懂、哪格用不上、哪個連結失效；也可提交 Pull Request。
 請使用虛構例子。不要附姓名、手術日期、病歷、住院資訊或任何可識別的照片。
 工具只幫忙整理問題與記錄，不是醫囑，不代替醫護團隊的說明。
