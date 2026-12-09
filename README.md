@@ -8,6 +8,7 @@
 - [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)・[手機可複製模板](https://telemed.tw/tools/handoff-example#copy-handoff)
 - [第一次回診準備卡](https://telemed.tw/tools/first-follow-up)
 - [照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
+- [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)
 
 歡迎在 Issues 告訴我們哪個字不好懂、哪格用不上、哪個連結失效；也可提交 Pull Request。
 請使用虛構例子。不要附姓名、手術日期、病歷、住院資訊或任何可識別的照片。

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照顧後援卡：請親友接一件事｜Telemed.tw</title>
+<meta name="description" content="一個人照顧時，可以先請親友幫一件家務。三則可複製的私訊範本，不用填資料給網站。">
+<link rel="canonical" href="https://telemed.tw/tools/caregiver-backup">
+<meta property="og:title" content="照顧後援卡：請親友接一件事">
+<meta property="og:description" content="住得遠也能接手一件事：採買、訂餐，或幫忙更新家人的分工。">
+<meta property="og:url" content="https://telemed.tw/tools/caregiver-backup">
+<meta name="theme-color" content="#edf2ec">
+<style>
+:root{color-scheme:light;font:100%/1.65 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#153228;background:#edf2ec}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}.wrap{width:min(100% - 2rem,38rem);margin:auto}header,footer{padding:1.2rem 0}a{color:#154d3c;text-underline-offset:.18em}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:.35rem 0 .7rem}h2{font-size:1.2rem;margin:1.2rem 0 .55rem}p{margin:.4rem 0}
+details{background:#fff;border:1px solid #c6d6ca;border-radius:.8rem;margin:.65rem 0;overflow:hidden}summary{cursor:pointer;font-weight:800;padding:.7rem .9rem;min-height:44px}details[open] summary{border-bottom:1px solid #c6d6ca}.body{padding:.75rem .9rem}
+label{display:block;font-weight:700;margin:.55rem 0 .25rem}textarea{display:block;width:100%;min-height:10rem;padding:.65rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:inherit;font:inherit;resize:vertical}
+button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44px;padding:.4rem .85rem;margin-top:.65rem;font:inherit;font-weight:800;cursor:pointer}a:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #16715a;outline-offset:3px}summary:focus-visible{outline:3px solid #16715a;outline-offset:-4px}[role=status]:empty{margin:0}
+</style>
+</head>
+<body>
+<header class="wrap"><a href="https://telemed.tw/tools/first-week-care">照顧第一週全部工具</a></header>
+<main class="wrap">
+<h1>照顧後援卡：請親友接一件事</h1>
+<p>「有事跟我說」很難接話。可以先挑一件家務，講清楚要做到什麼、何時要完成，請對方回覆能不能接。</p>
+<h2>挑一件，複製到私訊再填</h2>
+<details open>
+<summary>請人買日用品</summary>
+<div class="body">
+<p>你列清單，親友採買或下單；完成後請對方回一下送達時間。</p>
+<label for="errand">採買邀請範本</label>
+<textarea id="errand" rows="7" readonly>想請你幫我買這幾樣日用品：＿＿
+希望在＿＿之前送到；地點我另外私訊你。
+買不到的先不用替換，回我一聲就好。
+你方便接嗎？下單後再跟我說預計幾點到，謝謝！</textarea>
+<button type="button" hidden>複製採買邀請</button><p role="status"></p>
+</div>
+</details>
+<details>
+<summary>幫照顧者訂一餐</summary>
+<div class="body">
+<p>照顧者沒空張羅自己的餐，住得遠的親友也可以幫忙下單。</p>
+<label for="meal">訂餐邀請範本</label>
+<textarea id="meal" rows="7" readonly>想請你幫我訂一份我自己的＿＿餐，不用幫病人訂。
+希望＿＿前送到，餐點和送達地點我私訊你。
+你方便幫忙嗎？如果可以，下單後回我預計送達時間，謝謝！</textarea>
+<button type="button" hidden>複製訂餐邀請</button><p role="status"></p>
+</div>
+</details>
+<details>
+<summary>幫忙更新家人分工</summary>
+<div class="body">
+<p>主照顧者只要回一則訊息；請一位家人幫忙確認誰能接下一件事。</p>
+<label for="relay">分工邀請範本</label>
+<textarea id="relay" rows="7" readonly>今天可以請你幫我確認「＿＿由誰接手」嗎？
+請在＿＿前，只向需要接手的家人確認這件事。
+先不用轉述病況或轉貼文件，確認後回我：誰接、什麼時候。
+如果沒人能接，也請直接告訴我，謝謝！</textarea>
+<button type="button" hidden>複製分工邀請</button><p role="status"></p>
+</div>
+</details>
+<noscript><p>可以長按範本內容，手動選取並複製。</p></noscript>
+<p>只跟需要接手的人私下分享必要資訊。網頁不能填寫，也不會替你發訊息或儲存資料。</p>
+</main>
+<footer class="wrap">
+<p><a href="https://telemed.tw/tools/handoff-example#copy-handoff">有人來接手照顧？用第一晚交接模板</a></p>
+<p><a href="https://github.com/redwannil/first-week-care/issues">到 GitHub 提建議</a>，請用虛構例子，勿附病歷或個人資料。</p>
+</footer>
+<script>
+"use strict";
+for (const panel of document.querySelectorAll("details")) {
+  const template = panel.querySelector("textarea");
+  const status = panel.querySelector("[role=status]");
+  const button = panel.querySelector("button");
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(template.value);
+      status.textContent = "已複製，可貼到私訊再修改。";
+    } catch {
+      template.focus();
+      template.select();
+      status.textContent = "無法自動複製。請長按文字，選「全選」，再選「複製」。";
+    }
+  });
+}
+</script>
+</body>
+</html>
