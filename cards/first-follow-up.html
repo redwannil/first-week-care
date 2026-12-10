@@ -21,7 +21,7 @@ h1{font-size:clamp(2.15rem,9vw,3.65rem);line-height:1.16;margin:.1rem 0 .65rem;l
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.8rem 0 .3rem}
 button{font:inherit;font-weight:750;cursor:pointer;border:1px solid var(--deep);border-radius:.65rem;padding:.55rem .85rem;min-height:44px;background:white;color:var(--deep)}
 button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #17745b;outline-offset:3px}
-#status{color:var(--deep);font-size:.875rem;margin:0;min-height:1.5em}
+#status,#after-visit-status{color:var(--deep);font-size:.875rem;margin:0;min-height:1.5em}
 .questions{list-style:none;padding:0;margin:.55rem 0 0;display:grid;gap:.65rem}
 .questions li{display:grid;grid-template-columns:auto 1fr;gap:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:.85rem;padding:.8rem .95rem}
 .badge{display:grid;place-items:center;align-self:start;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);font-size:.9rem;font-weight:800}
@@ -41,6 +41,7 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
     <p class="kicker">照顧第一週 · 回診準備</p>
     <h1 id="title">第一次回診準備卡</h1>
     <p class="intro">出院後第一次回診，不必整理整本病歷。把院方交代要帶的資料、在家的變化和最想問的問題記在一起。</p>
+    <p class="intro screen-only"><a class="pdf-link" href="#after-visit">已回診？直接開啟交接模板</a></p>
   </section>
   <div class="actions"><button class="primary" id="copy" type="button">複製提問卡</button><button id="print" type="button">列印／存成 PDF</button></div>
   <p role="status" id="status"></p>
@@ -51,6 +52,19 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
     <li><span aria-hidden="true" class="badge">3</span><div><h2>診間提問：最想先問哪一題？</h2><p class="q">把最在意的問題寫最前面；請醫護說明接下來要做什麼、哪些做法需要調整。</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
     <li><span aria-hidden="true" class="badge">4</span><div><h2>離開診間前：確認下一步</h2><p class="q">確認下次回診或檢查何時、要怎麼準備；中間有疑問時要找哪個窗口？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
   </ol>
+  <section class="handoff screen-only" id="after-visit" aria-labelledby="after-visit-title">
+    <h2 id="after-visit-title">回診後：把下一件事交給接手的人</h2>
+    <p class="intro">先記醫護確定交代的事，再寫誰接手、什麼時候做。沒問清楚的事另起一行，不用猜。</p>
+    <label for="after-visit-text">空白回診交接文字</label>
+    <textarea id="after-visit-text" rows="5" readonly>回診後｜照顧交接
+醫護這次交代（已確認）：＿＿
+下一件事／誰接手／什麼時候：＿＿
+還沒問清楚／要找哪個窗口：＿＿</textarea>
+    <div class="actions"><button class="primary" id="copy-after-visit" type="button" hidden>複製回診後交接</button></div>
+    <p id="after-visit-status" role="status"></p>
+    <noscript><p>可以長按上方文字，全選後複製。</p></noscript>
+    <p class="foot">可以貼到自己的備忘錄，或傳給要接手的家人。這頁只提供空白文字，不會儲存或傳出內容。</p>
+  </section>
   <nav class="handoff screen-only" aria-labelledby="handoff-title">
     <h2 id="handoff-title">照顧第一週：其他工具</h2>
     <p>已有第一晚的紀錄？不用整張重抄，可<a href="https://telemed.tw/tools/handoff-example#prepare-follow-up">看同一個家庭怎麼挑出要帶去回診的一件事和一個問題</a>。</p>
@@ -72,6 +86,20 @@ document.getElementById("copy").addEventListener("click",async()=>{
   catch {const area=document.getElementById("copy-text");area.value=text;panel.hidden=false;area.focus();area.select();statusEl.textContent="這個瀏覽器無法自動複製，可手動選取下方文字。";}
 });
 document.getElementById("print").addEventListener("click",()=>window.print());
+const afterVisitButton=document.getElementById("copy-after-visit");
+const afterVisitText=document.getElementById("after-visit-text");
+const afterVisitStatus=document.getElementById("after-visit-status");
+afterVisitButton.hidden=false;
+afterVisitButton.addEventListener("click",async()=>{
+  try {
+    await navigator.clipboard.writeText(afterVisitText.value);
+    afterVisitStatus.textContent="空白交接已複製，可以貼到備忘錄或私訊。";
+  } catch {
+    afterVisitStatus.textContent="無法自動複製，可長按上方文字，全選後複製。";
+    afterVisitText.focus();
+    afterVisitText.select();
+  }
+});
 </script>
 </body>
 </html>

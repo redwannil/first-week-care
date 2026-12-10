@@ -6,7 +6,7 @@
 - [出院前 60 秒](https://telemed.tw/tools/discharge-60)
 - [出院接送分工卡](https://telemed.tw/tools/discharge-ride)・[可編輯原始檔](cards/discharge-ride.html)
 - [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)・[手機可複製模板](https://telemed.tw/tools/handoff-example#copy-handoff)
-- [第一次回診準備卡](https://telemed.tw/tools/first-follow-up)
+- [第一次回診準備卡](https://telemed.tw/tools/first-follow-up)・[回診後可複製的交接模板](https://telemed.tw/tools/first-follow-up#after-visit)
 - [從出院到第一次回診的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 - [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)
 
