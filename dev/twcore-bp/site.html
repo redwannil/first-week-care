@@ -35,6 +35,13 @@
 <p>本次結果：含兩個組件的資料通過快篩；拿掉舒張壓的資料被攔下，明確回報缺少 <code>8462-4</code>。</p>
 <p>快篩不取代完整 FHIR Validator。沒有查術語服務、解析病人參照或串接設備，不能據此判定正式系統合規。範例資料全為虛構，不做任何血壓數值解讀。</p>
 </section>
+<section aria-labelledby="validator-run">
+<h2 id="validator-run">第二步：用 HL7 FHIR Validator 對照</h2>
+<p>這次用 Validator CLI 7.0.2 搭配衛福部 TW Core IG 1.0.0 與 FHIR R4 4.0.1，重跑同一組合成資料。</p>
+<p>完整範例有 0 則錯誤、4 則警告；缺少舒張壓的範例有 4 則錯誤、3 則警告。TW Core 和基底 R4 規則都抓到相同的缺漏。值得注意的是，這次命令返回 0，報告裡仍有錯誤，所以另附腳本讀取每筆 <code>OperationOutcome</code>。</p>
+<p>本次關閉遠端術語查詢，仍載入 FHIR 套件；沒有碰真實病歷，也沒有驗證量測設備或正式系統是否合規。</p>
+<p><a href="https://github.com/redwannil/first-week-care/blob/main/dev/twcore-bp/validator.md">查看重跑指令、套件版本與實測結果</a></p>
+</section>
 <p><a href="https://github.com/redwannil/first-week-care/issues">在 GitHub 回報重現結果</a>。請勿附實際病人資料或設備紀錄。</p>
 </main>
 </body>
