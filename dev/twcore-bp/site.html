@@ -42,6 +42,17 @@
 <p>本次關閉遠端術語查詢，仍載入 FHIR 套件；沒有碰真實病歷，也沒有驗證量測設備或正式系統是否合規。</p>
 <p><a href="https://github.com/redwannil/first-week-care/blob/main/dev/twcore-bp/validator.md">查看重跑指令、套件版本與實測結果</a></p>
 </section>
+<section aria-labelledby="absence-reason">
+<h2 id="absence-reason">第三步：舒張壓沒值，組件還是要留</h2>
+<p>舒張壓組件必須出現一次（<code>1..1</code>），數值本身則可以缺（<code>0..1</code>）。但只留代碼不夠：<code>vs-3</code> 要求組件有數值或缺值原因。</p>
+<ul>
+<li><strong>只有代碼：</strong>原本的結構快篩會放行，但 HL7 Validator 在舒張壓組件報 1 則 <code>vs-3</code> 錯誤。</li>
+<li><strong>代碼加缺值原因：</strong>用 <code>dataAbsentReason</code> 記錄 <code>unknown</code>，本次驗證 0 則錯誤、3 則警告。<code>unknown</code> 指預期有結果、但不知道結果；它不是所有缺值的預設，也不是把數值填 0。</li>
+</ul>
+<p>以上使用合成資料，沿用上一節的版本和設定（關閉遠端術語查詢），不代表設備或正式系統通過驗證。</p>
+<p><a href="https://github.com/redwannil/first-week-care/blob/main/dev/twcore-bp/absence.md">查看四筆合成案例、重跑指令和報告檢查腳本</a></p>
+<p>依據：<a href="https://twcore.mohw.gov.tw/ig/twcore/1.0.0/StructureDefinition-Observation-bloodPressure-twcore-definitions.html">衛福部 TW Core 1.0.0 血壓 Profile 定義</a>、<a href="https://hl7.org/fhir/R4/codesystem-data-absent-reason.html">HL7 R4 缺值原因代碼</a>。</p>
+</section>
 <p><a href="https://github.com/redwannil/first-week-care/issues">在 GitHub 回報重現結果</a>。請勿附實際病人資料或設備紀錄。</p>
 </main>
 </body>

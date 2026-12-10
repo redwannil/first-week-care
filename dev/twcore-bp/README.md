@@ -21,4 +21,6 @@ EXPECTED REJECTION missing-diastolic.json: expected exactly one LOINC 8462-4, fo
 
 另見 [HL7 Validator 重跑與實測指引](validator.md)，以及 [報告檢查程式](check-validator-report.mjs)。
 
+再看[舒張壓沒值的四案例對照](absence.md)，可重現只留代碼為什麼觸發 `vs-3`。
+
 [Telemed.tw 實作說明](https://telemed.tw/dev/fhir-bp-smoke) · [公開回報](https://github.com/redwannil/first-week-care/issues)
