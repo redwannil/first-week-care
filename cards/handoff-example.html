@@ -14,6 +14,7 @@
 :root{color-scheme:light;--ink:#153228;--accent:#154d3c;--muted:#40564c;--line:#c6d6ca;--bg:#edf2ec;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
 *,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65}.wrap{width:min(100% - 2rem,40rem);margin:auto}header{padding:1.3rem 0 1rem}a{color:var(--accent);text-underline-offset:.19em}a:focus-visible{outline:3px solid #16715a;outline-offset:4px}.label{font-weight:800;color:var(--accent);font-size:.92rem;margin:0 0 .2rem}h1{font-size:clamp(2rem,8vw,3.1rem);line-height:1.18;letter-spacing:-.04em;margin:0 0 .65rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.3rem 0;color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:.8rem;padding:.9rem 1rem;margin:.8rem 0}ul{margin:.4rem 0;padding-inline-start:1.35rem}li+li{margin-top:.36rem}.sample{border-inline-start:.25rem solid #3d8064;background:#f0f5ef;margin:.65rem 0 .2rem;padding:.6rem .85rem}.sample p{color:var(--ink)}.actions{margin:.8rem 0 1.15rem;display:flex;flex-wrap:wrap;gap:.5rem 1.05rem}.actions a{min-height:44px;display:inline-flex;align-items:center;font-weight:800}.foot{padding:0 0 2rem;font-size:.9rem}@media print{body{background:white;color:#000}.wrap{width:100%}header,.actions,.foot{display:none}.card{break-inside:avoid}}
 .handoff-copy{scroll-margin-top:1rem}.handoff-copy label{display:block;font-weight:700;margin:.65rem 0 .3rem}.handoff-copy textarea{display:block;width:100%;min-height:13.5rem;padding:.65rem .75rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:var(--ink);font:inherit;resize:vertical}.handoff-copy button{min-height:44px;padding:.4rem .85rem;margin:.75rem 0 .15rem;border:0;border-radius:.5rem;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}.handoff-copy :focus-visible{outline:3px solid #16715a;outline-offset:3px}.copy-note{margin-top:.6rem}@media print{.handoff-copy{display:none}}
+.journey-nav{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .65rem;margin:.55rem 0 .6rem}.journey-nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:750}.journey-art{margin:.5rem 0 1.1rem}.journey-art img{display:block;width:100%;max-width:28rem;height:auto;border-radius:.8rem;border:1px solid var(--line)}.journey-art figcaption{color:var(--muted);font-size:.9rem;margin:.35rem 0 0}@media print{.journey-nav,.journey-art{display:none}}
 </style>
 </head>
 <body>
@@ -22,6 +23,15 @@
 <p class="label">照顧第一週 · 交接示範</p>
 <h1>照顧交接：從聽到到記下來</h1>
 <p>虛構情境：週五出院，照顧者傍晚先回家，另一位家人隔天早上接手。這個範例只示範怎麼記錄，不提供醫囑或症狀的處理方式。</p>
+<nav class="journey-nav" aria-label="跳到想看的交接階段">
+  <a href="#ward">① 出院前問清楚</a>
+  <a href="#home">② 回家交接</a>
+  <a href="#example-after-visit">③ 回診後交代下一步</a>
+</nav>
+<figure class="journey-art">
+  <img src="https://telemed.tw/assets/first-week-handoff-v1.webp" width="800" height="1200" decoding="async" alt="三格插畫由上到下：照顧者在病房記下護理師的說明；回家後把藍色資料夾交給另一位家人；回診後兩人對照新版說明，用手機整理下一步。">
+  <figcaption>同一個藍色資料夾，從出院一路用到回診後。AI 輔助插畫，情境及人物皆為虛構。</figcaption>
+</figure>
 <section class="card" aria-labelledby="ward">
 <h2 id="ward">還在病房：問完，確認有記下來</h2>
 <p>拿出提問卡，把以下兩個答案分開記。重述一次給醫護確認，聽不清楚就請對方再說一遍，或指一下寫在哪裡。</p>

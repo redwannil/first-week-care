@@ -18,5 +18,8 @@
 
 **開發者實作**：[TW Core 血壓 Observation 結構快篩](https://telemed.tw/dev/fhir-bp-smoke)・[本機跑測試](dev/twcore-bp/)。開發者材料另放在 dev，不混在照顧卡中。
 
+## 插畫
+[藍色資料夾三格插畫](assets/first-week-handoff-v1.webp)是 AI 輔助生成的虛構情境，未使用實際病人資料；可讀文字和步驟保留在 HTML。就本專案持有的權利，插畫依下方的 CC BY 4.0 條件提供。
+
 ## 授權
 網頁原始碼（HTML、CSS、JavaScript）採 [MIT](LICENSE)；原創文字、可編輯表單和空白 PDF 採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)，請署名「Telemed.tw／redwannil」。外部引用與連結不在此授權範圍內。
