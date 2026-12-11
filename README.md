@@ -10,13 +10,23 @@
 - [從出院到第一次回診的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 - [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)
 
-**想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可走完三個階段](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。
+**想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可從出院試到回診後交接](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。
 
 歡迎在 Issues 告訴我們哪個字不好懂、哪格用不上、哪個連結失效；也可提交 Pull Request。
 請使用虛構例子。不要附姓名、手術日期、病歷、住院資訊或任何可識別的照片。
 工具只幫忙整理問題與記錄，不是醫囑，不代替醫護團隊的說明。
 
 **開發者實作**：[TW Core 血壓 Observation 結構快篩](https://telemed.tw/dev/fhir-bp-smoke)・[本機跑測試](dev/twcore-bp/)。開發者材料另放在 dev，不混在照顧卡中。
+
+## 改了頁面？先重跑公開連結檢查
+
+使用有內建 fetch 的 Node.js（建議 Node.js 22 以上），從 repo 根目錄執行：
+
+```sh
+node tests/check-journey.mjs
+```
+
+程式只用 GET 讀 Telemed.tw 已公開的照顧頁面，確認交接入口及段落、PDF 與插畫都可開啟。不需要帳號或額外套件，也不讀取病人資料；不檢查實體列印、手機 LINE 或剪貼簿互動。改的是閱讀或複製體驗，請另外走一次上方試用清單。
 
 ## 插畫
 [藍色資料夾三格插畫](assets/first-week-handoff-v1.webp)是 AI 輔助生成的虛構情境，未使用實際病人資料；可讀文字和步驟保留在 HTML。就本專案持有的權利，插畫依下方的 CC BY 4.0 條件提供。
