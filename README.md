@@ -3,6 +3,7 @@
 
 **[照顧第一週：三階段工具入口](https://telemed.tw/tools/first-week-care)** · [入口頁原始檔](cards/first-week-care.html)
 
+- [照顧第一週 A4 工具入口卡](print/first-week-guide.pdf)・[可編輯產生程式](print/build-first-week-guide.py)，紙本可掃碼開啟工具。
 - [出院前 60 秒](https://telemed.tw/tools/discharge-60)
 - [出院接送分工卡](https://telemed.tw/tools/discharge-ride)・[可編輯原始檔](cards/discharge-ride.html)
 - [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)・[手機可複製模板](https://telemed.tw/tools/handoff-example#copy-handoff)
@@ -27,6 +28,16 @@ node tests/check-journey.mjs
 ```
 
 程式只用 GET 讀 Telemed.tw 已公開的照顧頁面，確認交接入口及段落、PDF 與插畫都可開啟。不需要帳號或額外套件，也不讀取病人資料；不檢查實體列印、手機 LINE 或剪貼簿互動。改的是閱讀或複製體驗，請另外走一次上方試用清單。
+
+## 重做 A4 工具入口卡
+
+安裝 PyMuPDF、fontTools 與 ReportLab，以 Noto Sans CJK TC 字型執行：
+
+```sh
+python print/build-first-week-guide.py --font /path/to/NotoSansCJK-Regular.ttc
+```
+
+輸出 `print/first-week-guide.pdf`。卡片只列工具入口，不要求填寫姓名或照護資料。
 
 ## 插畫
 [藍色資料夾三格插畫](assets/first-week-handoff-v1.webp)是 AI 輔助生成的虛構情境，未使用實際病人資料；可讀文字和步驟保留在 HTML。就本專案持有的權利，插畫依下方的 CC BY 4.0 條件提供。

@@ -8,6 +8,7 @@ const paths = {
   followUp: '/tools/first-follow-up',
   trial: '/tools/try-first-week',
   pdf: '/tools/first-night-handoff.pdf',
+  guide: '/tools/first-week-guide.pdf',
 };
 const absolute = (value, base) => new URL(value, base);
 
@@ -22,10 +23,11 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
     assert.equal(actualType, type, target.pathname + ' Content-Type');
     return type === 'text/html' ? r.text() : Buffer.from(await r.arrayBuffer());
   };
-  const [hub, discharge, handoff, followUp, trial, pdf] = await Promise.all([
+  const [hub, discharge, handoff, followUp, trial, pdf, guide] = await Promise.all([
     read(paths.hub, 'text/html'), read(paths.discharge, 'text/html'),
     read(paths.handoff, 'text/html'), read(paths.followUp, 'text/html'),
     read(paths.trial, 'text/html'), read(paths.pdf, 'application/pdf'),
+    read(paths.guide, 'application/pdf'),
   ]);
   function hasLink(html, pagePath, wanted) {
     const found = [...html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/gi)]
@@ -39,6 +41,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, paths.discharge);
   hasLink(hub, paths.hub, paths.followUp);
   hasLink(hub, paths.hub, paths.trial);
+  hasLink(hub, paths.hub, paths.guide);
   hasLink(discharge, paths.discharge, paths.handoff + '#copy-handoff');
   hasLink(discharge, paths.discharge, paths.pdf);
   hasId(handoff, 'copy-handoff');
@@ -51,6 +54,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasId(trial, 'feedback');
   hasLink(trial, paths.trial, paths.followUp + '#after-visit');
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  assert.equal(guide.subarray(0, 5).toString(), '%PDF-');
   const figure = handoff.match(/<figure\b[^>]*class="journey-art"[^>]*>([\s\S]+?)<\/figure>/)?.[1];
   const imageTag = figure?.match(/<img\b[^>]*>/)?.[0];
   const src = imageTag?.match(/\ssrc="([^"]+)"/)?.[1];
@@ -59,7 +63,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const image = await read(src, 'image/webp');
   assert.equal(image.subarray(0, 4).toString(), 'RIFF');
   assert.equal(image.subarray(8, 12).toString(), 'WEBP');
-  return 'PASS five public pages, handoff links, PDF and WebP';
+  return 'PASS five public pages, handoff links, both PDFs and WebP';
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {console.log(await verifyJourney(process.argv[2]));}
