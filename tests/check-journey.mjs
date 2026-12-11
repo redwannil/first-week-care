@@ -40,6 +40,8 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   }
   hasLink(hub, paths.hub, paths.discharge);
   hasLink(hub, paths.hub, paths.followUp);
+  hasLink(hub, paths.hub, paths.handoff + '#copy-handoff');
+  hasLink(hub, paths.hub, paths.followUp + '#after-visit');
   hasLink(hub, paths.hub, paths.trial);
   hasLink(hub, paths.hub, paths.guide);
   hasLink(discharge, paths.discharge, paths.handoff + '#copy-handoff');

@@ -1,14 +1,14 @@
 # 照顧第一週｜台灣出院照顧工具
-給第一次接手照顧的家屬。先從「離院前、回家第一晚、第一次回診」三個交接點開始。
+給第一次接手照顧的家屬。從「離院前、回家第一晚、回診前、回診後」選現在用得到的工具。
 
-**[照顧第一週：三階段工具入口](https://telemed.tw/tools/first-week-care)** · [入口頁原始檔](cards/first-week-care.html)
+**[照顧第一週：四階段工具入口](https://telemed.tw/tools/first-week-care)** · [入口頁原始檔](cards/first-week-care.html)
 
 - [照顧第一週 A4 工具入口卡](print/first-week-guide.pdf)・[可編輯產生程式](print/build-first-week-guide.py)，紙本可掃碼開啟工具。
 - [出院前 60 秒](https://telemed.tw/tools/discharge-60)
 - [出院接送分工卡](https://telemed.tw/tools/discharge-ride)・[可編輯原始檔](cards/discharge-ride.html)
 - [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)・[手機可複製模板](https://telemed.tw/tools/handoff-example#copy-handoff)
 - [第一次回診準備卡](https://telemed.tw/tools/first-follow-up)・[回診後可複製的交接模板](https://telemed.tw/tools/first-follow-up#after-visit)
-- [從出院到第一次回診的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
+- [從出院到回診後的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 - [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)
 
 **想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可從出院試到回診後交接](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。
