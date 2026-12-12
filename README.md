@@ -27,7 +27,7 @@
 node tests/check-journey.mjs
 ```
 
-程式只用 GET 讀 Telemed.tw 已公開的照顧頁面，確認交接入口及段落、PDF 與插畫都可開啟。不需要帳號或額外套件，也不讀取病人資料；不檢查實體列印、手機 LINE 或剪貼簿互動。改的是閱讀或複製體驗，請另外走一次上方試用清單。
+程式只用 GET 讀 Telemed.tw 已公開的照顧頁面，確認交接入口及段落、PDF、插畫與分享預覽圖都可開啟。不需要帳號或額外套件，也不讀取病人資料；不檢查實體列印、手機 LINE 或剪貼簿互動。改的是閱讀或複製體驗，請另外走一次上方試用清單。
 
 ## 重做 A4 工具入口卡
 
@@ -41,6 +41,8 @@ python print/build-first-week-guide.py --font /path/to/NotoSansCJK-Regular.ttc
 
 ## 插畫
 [藍色資料夾三格插畫](assets/first-week-handoff-v1.webp)是 AI 輔助生成的虛構情境，未使用實際病人資料；可讀文字和步驟保留在 HTML。就本專案持有的權利，插畫依下方的 CC BY 4.0 條件提供。
+
+[照顧第一週分享預覽圖](assets/first-week-share-v1.jpg)為 AI 輔助生成，延續藍色資料夾的交接意象；圖中人物不是實際使用者。預覽圖以外的工具名稱、步驟和可列印表單仍可正常閱讀，不必載入圖片。
 
 ## 授權
 網頁原始碼（HTML、CSS、JavaScript）採 [MIT](LICENSE)；原創文字、可編輯表單和空白 PDF 採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)，請署名「Telemed.tw／redwannil」。外部引用與連結不在此授權範圍內。

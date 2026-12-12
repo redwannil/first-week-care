@@ -10,6 +10,7 @@ const paths = {
   backup: '/tools/caregiver-backup',
   pdf: '/tools/first-night-handoff.pdf',
   guide: '/tools/first-week-guide.pdf',
+  share: '/assets/first-week-share-v1.jpg',
 };
 const absolute = (value, base) => new URL(value, base);
 
@@ -71,7 +72,16 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const image = await read(src, 'image/webp');
   assert.equal(image.subarray(0, 4).toString(), 'RIFF');
   assert.equal(image.subarray(8, 12).toString(), 'WEBP');
-  return 'PASS six public pages, handoff links, both PDFs and WebP';
+  const og = name => hub.match(new RegExp('<meta property="og:' + name + '" content="([^"]+)"'))?.[1];
+  assert.equal(og('image'), 'https://telemed.tw' + paths.share, 'share image must use the public absolute URL');
+  assert.equal(og('image:type'), 'image/jpeg');
+  assert.equal(og('image:width'), '1200');
+  assert.equal(og('image:height'), '632');
+  assert.ok(og('image:alt'), 'share image must have alternative text');
+  const share = await read(paths.share, 'image/jpeg');
+  assert.deepEqual([...share.subarray(0, 3)], [0xff, 0xd8, 0xff], 'share image must be JPEG');
+  assert.ok(share.length < 200 * 1024, 'share image should stay under 200 KiB');
+  return 'PASS six public pages, handoff links, both PDFs, WebP and share preview';
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {console.log(await verifyJourney(process.argv[2]));}
