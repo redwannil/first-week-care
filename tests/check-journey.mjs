@@ -7,6 +7,7 @@ const paths = {
   handoff: '/tools/handoff-example',
   followUp: '/tools/first-follow-up',
   trial: '/tools/try-first-week',
+  backup: '/tools/caregiver-backup',
   pdf: '/tools/first-night-handoff.pdf',
   guide: '/tools/first-week-guide.pdf',
 };
@@ -23,10 +24,11 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
     assert.equal(actualType, type, target.pathname + ' Content-Type');
     return type === 'text/html' ? r.text() : Buffer.from(await r.arrayBuffer());
   };
-  const [hub, discharge, handoff, followUp, trial, pdf, guide] = await Promise.all([
+  const [hub, discharge, handoff, followUp, trial, backup, pdf, guide] = await Promise.all([
     read(paths.hub, 'text/html'), read(paths.discharge, 'text/html'),
     read(paths.handoff, 'text/html'), read(paths.followUp, 'text/html'),
-    read(paths.trial, 'text/html'), read(paths.pdf, 'application/pdf'),
+    read(paths.trial, 'text/html'), read(paths.backup, 'text/html'),
+    read(paths.pdf, 'application/pdf'),
     read(paths.guide, 'application/pdf'),
   ]);
   function hasLink(html, pagePath, wanted) {
@@ -44,6 +46,10 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, paths.followUp + '#after-visit');
   hasLink(hub, paths.hub, paths.trial);
   hasLink(hub, paths.hub, paths.guide);
+  hasLink(hub, paths.hub, paths.backup);
+  hasId(backup, 'outside-help');
+  hasLink(backup, paths.backup, 'https://1966.gov.tw/LTC/cp-6455-86147-207.html');
+  hasLink(backup, paths.backup, paths.handoff + '#copy-handoff');
   hasLink(discharge, paths.discharge, paths.handoff + '#copy-handoff');
   hasLink(discharge, paths.discharge, paths.pdf);
   hasId(handoff, 'copy-handoff');
@@ -65,7 +71,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const image = await read(src, 'image/webp');
   assert.equal(image.subarray(0, 4).toString(), 'RIFF');
   assert.equal(image.subarray(8, 12).toString(), 'WEBP');
-  return 'PASS five public pages, handoff links, both PDFs and WebP';
+  return 'PASS six public pages, handoff links, both PDFs and WebP';
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {console.log(await verifyJourney(process.argv[2]));}
