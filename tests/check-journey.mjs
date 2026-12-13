@@ -61,6 +61,14 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasId(handoff, 'prepare-follow-up');
   hasId(followUp, 'after-visit');
   hasId(trial, 'feedback');
+  hasId(trial, 'line-check');
+  hasLink(trial, paths.trial, paths.trial + '#line-check');
+  const lineTrial = trial.match(/<section aria-labelledby="line-check">([\s\S]+?)<\/section>/)?.[1];
+  assert.ok(lineTrial, 'missing LINE trial instructions');
+  hasLink(lineTrial, paths.trial, paths.hub);
+  hasLink(lineTrial, paths.trial, paths.trial + '#feedback');
+  assert.ok(hub.includes('開啟回診後交接模板'), 'hub label mentioned in the LINE trial should remain current');
+  assert.ok(followUp.includes('複製回診後交接'), 'copy label mentioned in the LINE trial should remain current');
   hasLink(trial, paths.trial, paths.followUp + '#after-visit');
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   assert.equal(guide.subarray(0, 5).toString(), '%PDF-');
