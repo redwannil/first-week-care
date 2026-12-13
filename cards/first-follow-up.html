@@ -60,7 +60,7 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
 醫護這次交代（已確認）：＿＿
 下一件事／誰接手／什麼時候：＿＿
 還沒問清楚／要找哪個窗口：＿＿</textarea>
-    <div class="actions"><button class="primary" id="copy-after-visit" type="button" hidden>複製回診後交接</button></div>
+    <div class="actions"><button class="primary" id="copy-after-visit" type="button" hidden>複製回診後交接</button><button id="select-after-visit" type="button" hidden>手動選取文字</button></div>
     <p id="after-visit-status" role="status"></p>
     <noscript><p>可以長按上方文字，全選後複製。</p></noscript>
     <p class="foot">可以貼到自己的備忘錄，或傳給要接手的家人。這頁只提供空白文字，不會儲存或傳出內容。</p>
@@ -87,17 +87,25 @@ document.getElementById("copy").addEventListener("click",async()=>{
 });
 document.getElementById("print").addEventListener("click",()=>window.print());
 const afterVisitButton=document.getElementById("copy-after-visit");
+const afterVisitManual=document.getElementById("select-after-visit");
 const afterVisitText=document.getElementById("after-visit-text");
 const afterVisitStatus=document.getElementById("after-visit-status");
+const selectAfterVisitText=(message)=>{
+  afterVisitStatus.textContent=message;
+  afterVisitText.focus();
+  afterVisitText.select();
+};
 afterVisitButton.hidden=false;
+afterVisitManual.hidden=false;
+afterVisitManual.addEventListener("click",()=>{
+  selectAfterVisitText("請在選單點「複製」。若文字沒有反白，可以長按後全選。");
+});
 afterVisitButton.addEventListener("click",async()=>{
   try {
     await navigator.clipboard.writeText(afterVisitText.value);
     afterVisitStatus.textContent="空白交接已複製，可以貼到備忘錄或私訊。";
   } catch {
-    afterVisitStatus.textContent="無法自動複製，可長按上方文字，全選後複製。";
-    afterVisitText.focus();
-    afterVisitText.select();
+    selectAfterVisitText("無法自動複製。請在選單點「複製」；若文字沒有反白，可以長按後全選。");
   }
 });
 </script>
