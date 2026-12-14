@@ -51,7 +51,23 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, paths.backup);
   hasId(backup, 'outside-help');
   hasLink(backup, paths.backup, 'https://1966.gov.tw/LTC/cp-6455-86147-207.html');
-  hasLink(backup, paths.backup, paths.handoff + '#copy-handoff');
+  hasId(backup, 'help-relay');
+  hasId(backup, 'handoff-return');
+  const relay = backup.match(/<details id="help-relay">([\s\S]+?)<\/details>/)?.[1];
+  assert.ok(relay, 'missing expandable family coordination panel');
+  assert.match(relay, /<textarea id="relay"[^>]*readonly>/);
+  const back = backup.match(/<nav id="handoff-return"[^>]*>([\s\S]+?)<\/nav>/)?.[1];
+  assert.ok(back, 'missing return links immediately after family coordination');
+  hasLink(back, paths.backup, paths.handoff + '#copy-handoff');
+  hasLink(back, paths.backup, paths.followUp + '#after-visit');
+  for (const [html, path, id] of [
+    [handoff, paths.handoff, 'copy-handoff'],
+    [followUp, paths.followUp, 'after-visit'],
+  ]) {
+    const section = html.match(new RegExp('<section\\b[^>]*\\sid="' + id + '"[^>]*>([\\s\\S]+?)<\\/section>'))?.[1];
+    assert.ok(section, 'missing template section #' + id);
+    hasLink(section, path, paths.backup + '#help-relay');
+  }
   hasLink(discharge, paths.discharge, paths.handoff + '#copy-handoff');
   hasLink(discharge, paths.discharge, paths.pdf);
   hasId(handoff, 'copy-handoff');

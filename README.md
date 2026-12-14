@@ -9,7 +9,7 @@
 - [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)・[手機可複製模板](https://telemed.tw/tools/handoff-example#copy-handoff)
 - [第一次回診準備卡](https://telemed.tw/tools/first-follow-up)・[在家觀察三行範本](https://telemed.tw/tools/first-follow-up#home-note)・[回診後可複製的交接模板](https://telemed.tw/tools/first-follow-up#after-visit)
 - [從出院到回診後的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
-- [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)
+- [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)・[還沒人接手時，直接開分工邀請](https://telemed.tw/tools/caregiver-backup#help-relay)
 
 **想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可從出院試到回診後交接](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。也可以[用手機從 LINE 試預覽、跳轉和複製](https://telemed.tw/tools/try-first-week#line-check)，只用空白範本。
 

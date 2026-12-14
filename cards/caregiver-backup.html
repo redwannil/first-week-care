@@ -48,7 +48,7 @@ button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44
 <button type="button" hidden>複製訂餐邀請</button><p role="status"></p>
 </div>
 </details>
-<details>
+<details id="help-relay">
 <summary>幫忙更新家人分工</summary>
 <div class="body">
 <p>主照顧者只要回一則訊息；請一位家人幫忙確認誰能接下一件事。</p>
@@ -61,6 +61,13 @@ button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44
 </div>
 </details>
 <noscript><p>可以長按範本內容，手動選取並複製。</p></noscript>
+<nav id="handoff-return" aria-label="有人接手後，回到交接模板">
+<p>確認誰接手後，回到對應的交接模板：</p>
+<ul>
+<li><a href="https://telemed.tw/tools/handoff-example#copy-handoff">回到第一晚交接</a></li>
+<li><a href="https://telemed.tw/tools/first-follow-up#after-visit">回到回診後交接</a></li>
+</ul>
+</nav>
 <section aria-labelledby="outside-help">
 <h2 id="outside-help">暫時沒人能接手？</h2>
 <p>如果接下來需要有人分擔，可以到<a href="https://1966.gov.tw/LTC/cp-6455-86147-207.html" rel="noopener">衛福部長照專區查家庭照顧者支持據點</a>，詢問附近有哪些資源、照顧可以怎麼安排。這是諮詢，不會立即有人到家接手。</p>
@@ -69,11 +76,17 @@ button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44
 <p>只跟需要接手的人私下分享必要資訊。網頁不能填寫，也不會替你發訊息或儲存資料。</p>
 </main>
 <footer class="wrap">
-<p><a href="https://telemed.tw/tools/handoff-example#copy-handoff">有人來接手照顧？用第一晚交接模板</a></p>
 <p><a href="https://github.com/redwannil/first-week-care/issues">到 GitHub 提建議</a>，請用虛構例子，勿附病歷或個人資料。</p>
 </footer>
 <script>
 "use strict";
+const revealRelay = () => {
+  if (window.location.hash === "#help-relay") {
+    document.getElementById("help-relay").open = true;
+  }
+};
+revealRelay();
+window.addEventListener("hashchange", revealRelay);
 for (const panel of document.querySelectorAll("details")) {
   const template = panel.querySelector("textarea");
   const status = panel.querySelector("[role=status]");
