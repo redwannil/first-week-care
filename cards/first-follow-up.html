@@ -28,7 +28,7 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
 .q{margin:0;color:var(--muted);font-size:1rem}
 .handoff{margin:1rem 0 0;padding:1rem 1.05rem;background:#e3eee5;border:1px solid var(--line);border-radius:.85rem}.handoff .intro{margin:.3rem 0 .65rem}.pdf-link{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
 .notes,.print-only{display:none}.foot{margin:.9rem 0 0;font-size:.875rem;color:var(--muted)}
-#manual-copy{margin:.5rem 0}textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;color:var(--ink);resize:vertical}
+.home-note{margin:.75rem 0 0;padding-top:.65rem;border-top:1px solid var(--line);scroll-margin-top:1rem}.home-note h3{font-size:1rem;margin:0}.home-note label{display:block;font-size:.92rem;margin-top:.5rem;font-weight:750}#manual-copy{margin:.5rem 0}textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;color:var(--ink);resize:vertical}
 @media(max-width:360px){.wrap{width:calc(100% - 1.5rem)}.questions li{padding:.75rem;gap:.6rem}}
 @page{size:A4;margin:15mm}
 @media print{body{background:#fff;color:#000;line-height:1.4}.wrap{width:100%;max-width:none}header,.actions,#status,#manual-copy,.screen-only{display:none!important}.print-only{display:block}main,.hero{padding:0}h1{font-size:26pt;margin:1mm 0 2mm}h2{font-size:13pt;margin-bottom:1mm}.kicker,.intro,.q,.foot{color:#000}.intro,.q{font-size:11pt}.questions{gap:3mm;margin-top:5mm}.questions li{border:1px solid #444;border-radius:2mm;padding:3mm 4mm;break-inside:avoid;gap:3mm}.badge{color:#000;background:none;border:1px solid #555;min-width:6mm;height:6mm;font-size:9pt}.notes{display:grid;grid-template-rows:8mm 8mm;margin-top:1mm}.notes span{border-bottom:1px solid #999}.next{font-weight:700;margin:5mm 0 3mm}.foot{margin:1mm 0 0;font-size:9pt}}
@@ -48,7 +48,15 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
   <div id="manual-copy" hidden><label for="copy-text">可以長按下面的文字，選取後複製。</label><textarea id="copy-text" readonly rows="5"></textarea></div>
   <ol class="questions">
     <li><span aria-hidden="true" class="badge">1</span><div><h2>出門前：確認回診資訊</h2><p class="q">照院方通知記下日期、時間、科別和地點；確認需要帶哪些文件或用藥資料。</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
-    <li><span aria-hidden="true" class="badge">2</span><div><h2>在家觀察：寫下實際變化</h2><p class="q">這幾天有什麼變化、何時開始？有哪件照顧事項做起來困難，或哪些用藥說明沒看懂？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+    <li><span aria-hidden="true" class="badge">2</span><div><h2>在家觀察：寫下實際變化</h2><p class="q">這幾天有什麼變化、何時開始？有哪件照顧事項做起來困難，或哪些用藥說明沒看懂？</p><div class="home-note screen-only" id="home-note">
+      <h3>離回診還有幾天？先記三行</h3>
+      <p class="foot" id="home-note-help">想帶一件變化去問就好，不用寫成日記；記得大概時間也可以。長按範本即可選取，貼到自己的備忘錄再填。</p>
+      <label for="home-note-text">三行空白範本</label>
+      <textarea id="home-note-text" aria-describedby="home-note-help" rows="4" readonly>大約什麼時候：＿＿
+我看到的變化：＿＿
+回診最想問：＿＿</textarea>
+      <p class="foot"><strong>虛構例子：</strong>週二早餐後／原本自己走到餐桌，今天需要家人陪同／想問接下來要留意哪些變化？</p>
+    </div><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
     <li><span aria-hidden="true" class="badge">3</span><div><h2>診間提問：最想先問哪一題？</h2><p class="q">把最在意的問題寫最前面；請醫護說明接下來要做什麼、哪些做法需要調整。</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
     <li><span aria-hidden="true" class="badge">4</span><div><h2>離開診間前：確認下一步</h2><p class="q">確認下次回診或檢查何時、要怎麼準備；中間有疑問時要找哪個窗口？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
   </ol>

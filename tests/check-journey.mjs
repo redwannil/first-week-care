@@ -43,6 +43,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   }
   hasLink(hub, paths.hub, paths.discharge);
   hasLink(hub, paths.hub, paths.followUp);
+  hasLink(hub, paths.hub, paths.followUp + '#home-note');
   hasLink(hub, paths.hub, paths.handoff + '#copy-handoff');
   hasLink(hub, paths.hub, paths.followUp + '#after-visit');
   hasLink(hub, paths.hub, paths.trial);
@@ -60,6 +61,9 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(followUp, paths.followUp, paths.handoff + '#prepare-follow-up');
   hasId(handoff, 'prepare-follow-up');
   hasId(followUp, 'after-visit');
+  hasId(followUp, 'home-note');
+  const observation = followUp.match(/<textarea id="home-note-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
+  assert.deepEqual(observation?.split('\n'), ['大約什麼時候：＿＿', '我看到的變化：＿＿', '回診最想問：＿＿']);
   hasId(trial, 'feedback');
   hasId(trial, 'line-check');
   hasLink(trial, paths.trial, paths.trial + '#line-check');
