@@ -68,6 +68,8 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
     const section = html.match(new RegExp('<section\\b[^>]*\\sid="' + id + '"[^>]*>([\\s\\S]+?)<\\/section>'))?.[1];
     assert.ok(section, 'missing template section #' + id);
     hasLink(section, path, paths.backup + '#help-relay');
+    hasId(html, 'confirm-handoff');
+    assert.match(section, /還沒收到對方回覆？先寫<strong>「待確認」<\/strong>。等對方答應後，再填上誰接手、什麼時候接手。<\/p>[\s\S]*?<textarea\b/);
   }
   hasLink(discharge, paths.discharge, paths.handoff + '#copy-handoff');
   hasLink(discharge, paths.discharge, paths.pdf);
