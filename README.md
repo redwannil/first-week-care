@@ -29,6 +29,8 @@ node tests/check-journey.mjs
 
 程式只用 GET 讀 Telemed.tw 已公開的照顧頁面，確認交接入口及段落、PDF、插畫與分享預覽圖都可開啟。不需要帳號或額外套件，也不讀取病人資料；不檢查實體列印、手機 LINE 或剪貼簿互動。改的是閱讀或複製體驗，請另外走一次上方試用清單。
 
+第一晚交接可用 `node tests/check-first-night-copy.mjs` 檢查自動複製與手動選取，並比對原七行模板。
+
 回診後交接另有本機測試：`node tests/check-follow-up-copy.mjs`。模擬自動複製成功、被拒絕、未提供剪貼簿與主動選取，並確認四行文字不變；不等於手機 LINE 實測。
 
 ## 重做 A4 工具入口卡

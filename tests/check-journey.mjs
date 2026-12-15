@@ -78,6 +78,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(ride, paths.ride, paths.discharge);
   hasLink(ride, paths.ride, paths.handoff + '#copy-handoff');
   hasId(handoff, 'copy-handoff');
+  hasId(handoff, 'select-handoff');
   const nightText = handoff.match(/<textarea id="handoff-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
   const nightLines = nightText?.split('\n');
   assert.equal(nightLines?.length, 7, 'first-night handoff should retain seven lines');
