@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 const paths = {
   hub: '/tools/first-week-care',
   discharge: '/tools/discharge-60',
+  ride: '/tools/discharge-ride',
   handoff: '/tools/handoff-example',
   followUp: '/tools/first-follow-up',
   trial: '/tools/try-first-week',
@@ -25,8 +26,8 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
     assert.equal(actualType, type, target.pathname + ' Content-Type');
     return type === 'text/html' ? r.text() : Buffer.from(await r.arrayBuffer());
   };
-  const [hub, discharge, handoff, followUp, trial, backup, pdf, guide] = await Promise.all([
-    read(paths.hub, 'text/html'), read(paths.discharge, 'text/html'),
+  const [hub, discharge, ride, handoff, followUp, trial, backup, pdf, guide] = await Promise.all([
+    read(paths.hub, 'text/html'), read(paths.discharge, 'text/html'), read(paths.ride, 'text/html'),
     read(paths.handoff, 'text/html'), read(paths.followUp, 'text/html'),
     read(paths.trial, 'text/html'), read(paths.backup, 'text/html'),
     read(paths.pdf, 'application/pdf'),
@@ -70,6 +71,10 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   }
   hasLink(discharge, paths.discharge, paths.handoff + '#copy-handoff');
   hasLink(discharge, paths.discharge, paths.pdf);
+  hasLink(discharge, paths.discharge, paths.ride);
+  hasId(ride, 'ride-note');
+  hasLink(ride, paths.ride, paths.discharge);
+  hasLink(ride, paths.ride, paths.handoff + '#copy-handoff');
   hasId(handoff, 'copy-handoff');
   const nightText = handoff.match(/<textarea id="handoff-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
   const nightLines = nightText?.split('\n');
@@ -113,7 +118,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const share = await read(paths.share, 'image/jpeg');
   assert.deepEqual([...share.subarray(0, 3)], [0xff, 0xd8, 0xff], 'share image must be JPEG');
   assert.ok(share.length < 200 * 1024, 'share image should stay under 200 KiB');
-  return 'PASS six public pages, handoff links, both PDFs, WebP and share preview';
+  return 'PASS seven public pages, handoff links, both PDFs, WebP and share preview';
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {console.log(await verifyJourney(process.argv[2]));}
