@@ -81,6 +81,10 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(ride, paths.ride, paths.discharge);
   hasLink(ride, paths.ride, paths.handoff + '#copy-handoff');
   hasId(handoff, 'copy-handoff');
+  hasId(handoff, 'pending-example');
+  const home = handoff.match(/<section class="card" aria-labelledby="home">([\s\S]+?)<\/section>/)?.[1];
+  assert.match(home, /還沒回覆：[\s\S]*?接手人待確認[\s\S]*?阿青答應後：[\s\S]*?阿青｜明天 9 點前/);
+  hasLink(home, paths.handoff, paths.handoff + '#copy-handoff');
   hasId(handoff, 'select-handoff');
   const nightText = handoff.match(/<textarea id="handoff-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
   const nightLines = nightText?.split('\n');
