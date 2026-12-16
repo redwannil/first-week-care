@@ -99,6 +99,14 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.ok(lineTrial, 'missing LINE trial instructions');
   hasLink(lineTrial, paths.trial, paths.hub);
   hasLink(lineTrial, paths.trial, paths.trial + '#feedback');
+  for (const [label, target] of [
+    ['開啟手機文字版', hub], ['開啟回診後交接模板', hub],
+    ['複製空白模板', handoff], ['複製回診後交接', followUp],
+    ['手動選取文字', handoff], ['手動選取文字', followUp],
+  ]) {
+    assert.ok(lineTrial.includes(label) && target.includes(label), 'LINE trial label should match the live control: ' + label);
+  }
+  assert.ok(lineTrial.includes('未試複製'), 'LINE reports should distinguish navigation from copy problems');
   assert.ok(hub.includes('開啟回診後交接模板'), 'hub label mentioned in the LINE trial should remain current');
   assert.ok(followUp.includes('複製回診後交接'), 'copy label mentioned in the LINE trial should remain current');
   hasLink(trial, paths.trial, paths.followUp + '#after-visit');
