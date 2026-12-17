@@ -96,6 +96,9 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(followUp, paths.followUp, paths.handoff + '#prepare-follow-up');
   hasId(handoff, 'prepare-follow-up');
   hasId(followUp, 'after-visit');
+  hasId(followUp, 'handoff-change-example');
+  const afterVisitSection = followUp.match(/<section[^>]*id="after-visit"[^>]*>([\s\S]+?)<\/section>/)?.[1];
+  assert.match(afterVisitSection, /對方答應後[\s\S]*?虛構例子：[\s\S]*?今晚 8 點[\s\S]*?原本 7 點的安排取消/);
   hasId(followUp, 'home-note');
   const observation = followUp.match(/<textarea id="home-note-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
   assert.deepEqual(observation?.split('\n'), ['大約什麼時候：＿＿', '我看到的變化：＿＿', '回診最想問：＿＿']);
