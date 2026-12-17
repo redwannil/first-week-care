@@ -21,7 +21,7 @@ h1{font-size:clamp(2.15rem,9vw,3.65rem);line-height:1.16;margin:.1rem 0 .65rem;l
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.8rem 0 .3rem}
 button{font:inherit;font-weight:750;cursor:pointer;border:1px solid var(--deep);border-radius:.65rem;padding:.55rem .85rem;min-height:44px;background:white;color:var(--deep)}
 button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #17745b;outline-offset:3px}
-#status,#after-visit-status{color:var(--deep);font-size:.875rem;margin:0;min-height:1.5em}
+#status,#after-visit-status,#home-note-status{color:var(--deep);font-size:.875rem;margin:0;min-height:1.5em}
 .questions{list-style:none;padding:0;margin:.55rem 0 0;display:grid;gap:.65rem}
 .questions li{display:grid;grid-template-columns:auto 1fr;gap:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:.85rem;padding:.8rem .95rem}
 .badge{display:grid;place-items:center;align-self:start;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);font-size:.9rem;font-weight:800}
@@ -55,6 +55,8 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
       <textarea id="home-note-text" aria-describedby="home-note-help" rows="4" readonly>大約什麼時候：＿＿
 我看到的變化：＿＿
 回診最想問：＿＿</textarea>
+      <div class="actions"><button id="copy-home-note" type="button" hidden>複製三行觀察範本</button></div>
+      <p id="home-note-status" role="status"></p>
       <p class="foot"><strong>虛構例子：</strong>週二早餐後／原本自己走到餐桌，今天需要家人陪同／想問接下來要留意哪些變化？</p>
     </div><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
     <li><span aria-hidden="true" class="badge">3</span><div><h2>診間提問：最想先問哪一題？</h2><p class="q">把最在意的問題寫最前面；請醫護說明接下來要做什麼、哪些做法需要調整。</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
@@ -122,6 +124,23 @@ afterVisitButton.addEventListener("click",async()=>{
     afterVisitStatus.textContent="空白交接已複製，可以貼到備忘錄或私訊。";
   } catch {
     selectAfterVisitText("無法自動複製。請在選單點「複製」；若文字沒有反白，可以長按後全選。");
+  }
+});
+</script>
+<script id="home-note-copy-script">
+"use strict";
+const homeCopy = document.getElementById("copy-home-note");
+const homeText = document.getElementById("home-note-text");
+const homeStatus = document.getElementById("home-note-status");
+homeCopy.hidden = false;
+homeCopy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(homeText.value);
+    homeStatus.textContent = "已複製三行空白範本，貼到自己的備忘錄再填。";
+  } catch {
+    homeText.focus();
+    homeText.select();
+    homeStatus.textContent = "無法自動複製，請手動複製選取的文字；若沒有反白，可以長按後全選。";
   }
 });
 </script>
