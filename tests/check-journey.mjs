@@ -97,6 +97,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasId(handoff, 'prepare-follow-up');
   hasId(followUp, 'after-visit');
   hasId(followUp, 'handoff-change-example');
+  assert.match(followUp, /<div class="print-only next">\s*<p class="next-row">[^\n]*回診後下一件事[^\n]*<\/p>\s*<p class="next-row">[^\n]*誰接手[^\n]*什麼時候[^\n]*<\/p>\s*<\/div>/, "print handoff should name the task, owner, and time");
   const afterVisitSection = followUp.match(/<section[^>]*id="after-visit"[^>]*>([\s\S]+?)<\/section>/)?.[1];
   assert.match(afterVisitSection, /對方答應後[\s\S]*?虛構例子：[\s\S]*?今晚 8 點[\s\S]*?原本 7 點的安排取消/);
   hasId(followUp, 'home-note');
