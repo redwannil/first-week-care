@@ -105,6 +105,18 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const afterVisitSection = followUp.match(/<section[^>]*id="after-visit"[^>]*>([\s\S]+?)<\/section>/)?.[1];
   assert.match(afterVisitSection, /對方答應後[\s\S]*?虛構例子：[\s\S]*?今晚 8 點[\s\S]*?原本 7 點的安排取消/);
   hasId(followUp, 'home-note');
+  const fullTrial = trial.match(/<section aria-labelledby="journey">([\s\S]+?)<\/section>/)?.[1];
+  const homeNoteSection = followUp.match(/<div class="home-note screen-only" id="home-note">([\s\S]+?)<\/li>/)?.[1];
+  assert.ok(fullTrial && prepExample && homeNoteSection, 'missing pre-visit trial or destination section');
+  for (const [label, destination] of [
+    ['回診前：把一件事寫成三行', prepExample],
+    ['使用三行空白範本', prepExample],
+    ['複製三行觀察範本', homeNoteSection],
+  ]) {
+    assert.ok(fullTrial.includes('「' + label + '」') && destination.includes('>' + label + '<'),
+      'full-journey instructions must match the destination label: ' + label);
+  }
+  assert.ok(!fullTrial.includes('下一步：開啟第一次回診準備卡'), 'obsolete follow-up label');
   const observation = followUp.match(/<textarea id="home-note-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
   assert.deepEqual(observation?.split('\n'), ['大約什麼時候：＿＿', '我看到的變化：＿＿', '回診最想問：＿＿']);
   hasId(trial, 'feedback');
