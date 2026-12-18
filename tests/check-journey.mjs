@@ -117,6 +117,11 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
       'full-journey instructions must match the destination label: ' + label);
   }
   assert.ok(!fullTrial.includes('下一步：開啟第一次回診準備卡'), 'obsolete follow-up label');
+  const feedback = trial.match(/<section aria-labelledby="feedback">([\s\S]+?)<\/section>/)?.[1];
+  hasId(trial, 'feedback');
+  hasLink(fullTrial, paths.trial, paths.trial + '#feedback');
+  assert.match(feedback, /第一晚三步／完整旅程／LINE[\s\S]*完整旅程，第 3 步[\s\S]*請勿附姓名、病歷、電話或截圖/);
+  hasLink(feedback, paths.trial, 'https://github.com/redwannil/first-week-care/issues');
   const observation = followUp.match(/<textarea id="home-note-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
   assert.deepEqual(observation?.split('\n'), ['大約什麼時候：＿＿', '我看到的變化：＿＿', '回診最想問：＿＿']);
   hasId(trial, 'feedback');
