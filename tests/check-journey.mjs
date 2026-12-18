@@ -95,6 +95,10 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(handoff, paths.handoff, paths.followUp + '#after-visit');
   hasLink(followUp, paths.followUp, paths.handoff + '#prepare-follow-up');
   hasId(handoff, 'prepare-follow-up');
+  hasLink(handoff, paths.handoff, paths.handoff + '#prepare-follow-up');
+  const prepExample = handoff.match(/<section[^>]*aria-labelledby="prepare-follow-up"[^>]*>([\s\S]+?)<\/section>/)?.[1];
+  assert.match(prepExample, /大約什麼時候：[\s\S]*我看到的變化：[\s\S]*回診最想問：/);
+  hasLink(prepExample, paths.handoff, paths.followUp + '#home-note');
   hasId(followUp, 'after-visit');
   hasId(followUp, 'handoff-change-example');
   assert.match(followUp, /<div class="print-only next">\s*<p class="next-row">[^\n]*回診後下一件事[^\n]*<\/p>\s*<p class="next-row">[^\n]*誰接手[^\n]*什麼時候[^\n]*<\/p>\s*<\/div>/, "print handoff should name the task, owner, and time");
