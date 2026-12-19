@@ -43,7 +43,8 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
     <p class="intro">出院後第一次回診，不必整理整本病歷。把院方交代要帶的資料、在家的變化和最想問的問題記在一起。</p>
     <p class="intro screen-only"><a class="pdf-link" href="#after-visit">已回診？直接開啟交接模板</a></p>
   </section>
-  <div class="actions"><button class="primary" id="copy" type="button">複製提問卡</button><button id="print" type="button">列印／存成 PDF</button></div>
+  <div class="actions"><button class="primary" id="copy" type="button" hidden>複製提問卡</button><button id="print" type="button" hidden>列印／存成 PDF</button></div>
+  <p id="card-controls-fallback" class="foot screen-only">可直接選取下方提問文字來複製；需要紙本時，從瀏覽器選單選「列印」。</p>
   <p role="status" id="status"></p>
   <div id="manual-copy" hidden><label for="copy-text">可以長按下面的文字，選取後複製。</label><textarea id="copy-text" readonly rows="5"></textarea></div>
   <ol class="questions">
@@ -104,6 +105,9 @@ document.getElementById("copy").addEventListener("click",async()=>{
   catch {const area=document.getElementById("copy-text");area.value=text;panel.hidden=false;area.focus();area.select();statusEl.textContent="這個瀏覽器無法自動複製，可手動選取下方文字。";}
 });
 document.getElementById("print").addEventListener("click",()=>window.print());
+document.getElementById("copy").hidden = false;
+document.getElementById("print").hidden = false;
+document.getElementById("card-controls-fallback").hidden = true;
 const afterVisitButton=document.getElementById("copy-after-visit");
 const afterVisitManual=document.getElementById("select-after-visit");
 const afterVisitText=document.getElementById("after-visit-text");

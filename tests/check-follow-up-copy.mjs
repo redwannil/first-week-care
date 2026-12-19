@@ -23,7 +23,7 @@ for (const mode of ['success', 'denied', 'no-api', 'manual']) {
   let focused = false;
   let selected = false;
   const clicks = {};
-  const ids = Object.fromEntries(['status','copy','print','copy-after-visit','select-after-visit','after-visit-text','after-visit-status']
+  const ids = Object.fromEntries(['status','copy','print','card-controls-fallback','copy-after-visit','select-after-visit','after-visit-text','after-visit-status']
     .map(id => [id,{hidden:true, addEventListener(event, fn) { assert.equal(event, 'click'); clicks[id]=fn; }}]));
   Object.assign(ids['after-visit-text'], {value, focus() {focused=true;}, select() {assert.ok(focused); selected=true;}});
   const navigator = mode === 'no-api' ? {} : {clipboard: {async writeText(text) {
