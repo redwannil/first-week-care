@@ -48,9 +48,9 @@ button{border:1px solid var(--dark);background:var(--dark);color:white;font:inhe
 <p style="margin-top:1rem">想看各階段怎麼接在一起？<a href="https://telemed.tw/tools/handoff-example">看一次從出院到回診後交接的示範</a>。</p>
 <p>一個人忙不過來？<a href="https://telemed.tw/tools/caregiver-backup">用照顧後援卡請親友接一件事</a>。</p>
 <div class="share">
-  <button id="copy" type="button">複製這頁連結</button>
+  <button id="copy" type="button" hidden>複製這頁連結</button>
   <p id="status" role="status"></p>
-  <div id="fallback" hidden><label for="page-link">如果無法自動複製，可長按或選取這個網址：</label><input id="page-link" readonly value="https://telemed.tw/tools/first-week-care"></div>
+  <div id="fallback"><label for="page-link">分享給家人：長按或選取下面的網址，複製後貼到 LINE。</label><input id="page-link" readonly value="https://telemed.tw/tools/first-week-care"></div>
 </div>
 <p>要給不方便看長訊息的家人？<a href="https://telemed.tw/tools/first-week-guide.pdf">下載 A4 工具入口卡（含 QR Code）</a>。</p>
 <div class="notes">
@@ -64,7 +64,8 @@ button{border:1px solid var(--dark);background:var(--dark);color:white;font:inhe
 const link = document.getElementById("page-link");
 const statusEl = document.getElementById("status");
 const fallback = document.getElementById("fallback");
-document.getElementById("copy").addEventListener("click", async () => {
+const copy = document.getElementById("copy");
+copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(link.value);
     statusEl.textContent = "連結已複製，可以貼到 LINE。";
@@ -76,6 +77,8 @@ document.getElementById("copy").addEventListener("click", async () => {
     link.select();
   }
 });
+copy.hidden = false;
+fallback.hidden = true;
 </script>
 </body>
 </html>
