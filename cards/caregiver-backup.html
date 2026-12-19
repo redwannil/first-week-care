@@ -48,7 +48,7 @@ button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44
 <button type="button" hidden>複製訂餐邀請</button><p role="status"></p>
 </div>
 </details>
-<details id="help-relay">
+<details id="help-relay" open>
 <summary>幫忙更新家人分工</summary>
 <div class="body">
 <p>主照顧者只要回一則訊息；請一位家人幫忙確認誰能接下一件事。</p>
@@ -80,12 +80,13 @@ button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44
 </footer>
 <script>
 "use strict";
+const relayPanel = document.getElementById("help-relay");
+relayPanel.open = window.location.hash === "#help-relay";
 const revealRelay = () => {
   if (window.location.hash === "#help-relay") {
-    document.getElementById("help-relay").open = true;
+    relayPanel.open = true;
   }
 };
-revealRelay();
 window.addEventListener("hashchange", revealRelay);
 for (const panel of document.querySelectorAll("details")) {
   const template = panel.querySelector("textarea");

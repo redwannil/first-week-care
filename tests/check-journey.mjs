@@ -54,7 +54,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(backup, paths.backup, 'https://1966.gov.tw/LTC/cp-6455-86147-207.html');
   hasId(backup, 'help-relay');
   hasId(backup, 'handoff-return');
-  const relay = backup.match(/<details id="help-relay">([\s\S]+?)<\/details>/)?.[1];
+  const relay = backup.match(/<details id="help-relay" open>([\s\S]+?)<\/details>/)?.[1];
   assert.ok(relay, 'missing expandable family coordination panel');
   assert.match(relay, /<textarea id="relay"[^>]*readonly>/);
   const back = backup.match(/<nav id="handoff-return"[^>]*>([\s\S]+?)<\/nav>/)?.[1];
