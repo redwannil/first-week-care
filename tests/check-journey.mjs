@@ -78,6 +78,8 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(discharge, paths.discharge, paths.pdf);
   hasLink(discharge, paths.discharge, paths.ride);
   hasId(ride, 'ride-note');
+  hasId(ride, 'pickup-change');
+  assert.match(ride, /舊時間取消[\s\S]*新時間還沒定[\s\S]*分別回覆/);
   hasLink(ride, paths.ride, paths.discharge);
   hasLink(ride, paths.ride, paths.handoff + '#copy-handoff');
   hasId(handoff, 'copy-handoff');
@@ -106,6 +108,8 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.match(afterVisitSection, /對方答應後[\s\S]*?虛構例子：[\s\S]*?今晚 8 點[\s\S]*?原本 7 點的安排取消/);
   hasId(followUp, 'home-note');
   const fullTrial = trial.match(/<section aria-labelledby="journey">([\s\S]+?)<\/section>/)?.[1];
+  assert.ok(fullTrial, 'missing full journey trial');
+  hasLink(fullTrial, paths.trial, paths.ride + '#pickup-change');
   const homeNoteSection = followUp.match(/<div class="home-note screen-only" id="home-note">([\s\S]+?)<\/li>/)?.[1];
   assert.ok(fullTrial && prepExample && homeNoteSection, 'missing pre-visit trial or destination section');
   for (const [label, destination] of [
