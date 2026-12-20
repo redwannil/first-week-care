@@ -137,9 +137,13 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.ok(lineTrial, 'missing LINE trial instructions');
   hasLink(lineTrial, paths.trial, paths.hub);
   hasLink(lineTrial, paths.trial, paths.trial + '#feedback');
+  hasId(lineTrial, 'line-pickup');
+  hasLink(lineTrial, paths.trial, paths.ride + '#pickup-change');
+  assert.match(lineTrial, /取消舊安排[^<]*不[用必]填寫或送給家人/);
   for (const [label, target] of [
     ['開啟手機文字版', hub], ['開啟回診後交接模板', hub],
     ['複製空白模板', handoff], ['複製回診後交接', followUp],
+    ['複製「新時間待確認」', ride], ['複製「新時間已確定」', ride],
     ['手動選取文字', handoff], ['手動選取文字', followUp],
   ]) {
     assert.ok(lineTrial.includes(label) && target.includes(label), 'LINE trial label should match the live control: ' + label);
