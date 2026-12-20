@@ -79,6 +79,8 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(discharge, paths.discharge, paths.ride);
   hasId(ride, 'ride-note');
   hasId(ride, 'pickup-change');
+  assert.match(ride, /id="pickup-pending"[^>]*readonly>[^<]*接送取消/);
+  assert.match(ride, /id="pickup-confirmed"[^>]*readonly>[^<]*原本＿＿的安排取消[^<]*接送時間：＿＿[^<]*碰面地點：＿＿[^<]*分別回覆/);
   assert.match(ride, /舊時間取消[\s\S]*新時間還沒定[\s\S]*分別回覆/);
   hasLink(ride, paths.ride, paths.discharge);
   hasLink(ride, paths.ride, paths.handoff + '#copy-handoff');

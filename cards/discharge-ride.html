@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#edf2ec">
 <style>
 :root{color-scheme:light;font:100%/1.65 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#153228;background:#edf2ec}
-*,*::before,*::after{box-sizing:border-box}body{margin:0}.wrap{width:min(100% - 2rem,38rem);margin:auto}header,footer{padding:1.2rem 0}a{color:#154d3c;text-underline-offset:.18em}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:.35rem 0 .7rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.4rem 0}section{background:#fff;border:1px solid #c6d6ca;border-radius:.8rem;padding:1rem;margin:1rem 0}label{display:block;font-weight:700;margin:.65rem 0 .3rem}textarea{display:block;width:100%;min-height:15rem;padding:.65rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:inherit;font:inherit;resize:vertical}button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44px;padding:.4rem .85rem;font:inherit;font-weight:800;cursor:pointer}button.secondary{background:white;color:#154d3c;border:1px solid #788e81}.controls{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.7rem}.controls[hidden]{display:none}a:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #16715a;outline-offset:3px}.print-only{display:none}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}.wrap{width:min(100% - 2rem,38rem);margin:auto}header,footer{padding:1.2rem 0}a{color:#154d3c;text-underline-offset:.18em}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:.35rem 0 .7rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.4rem 0}section{background:#fff;border:1px solid #c6d6ca;border-radius:.8rem;padding:1rem;margin:1rem 0}label{display:block;font-weight:700;margin:.65rem 0 .3rem}textarea{display:block;width:100%;min-height:15rem;padding:.65rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:inherit;font:inherit;resize:vertical}button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44px;padding:.4rem .85rem;font:inherit;font-weight:800;cursor:pointer}button.secondary{background:white;color:#154d3c;border:1px solid #788e81}.controls{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.7rem}.controls[hidden]{display:none}a:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #16715a;outline-offset:3px}.change-note{min-height:0;field-sizing:content}.print-only{display:none}
 @media print{body{background:white;color:black}.wrap{width:100%}header,footer,.screen-only,.controls,textarea,noscript{display:none!important}.print-only{display:grid;gap:1rem}section{border:1px solid black;break-inside:avoid}.print-only div{border-bottom:1px solid black;padding-bottom:.4rem}}
 </style>
 </head>
@@ -45,6 +45,23 @@
 <p><strong>虛構例子｜還在等：</strong>「原本下午 2 點接送取消，新的時間待確認，先不用出發。小宇確認後會通知。」</p>
 <p><strong>虛構例子｜時間確定：</strong>「改成下午 3 點在原地點碰面。接送的人請回能不能來；阿青也回一下到家後能不能接手。」</p>
 <p>原接送人不能來，再聯絡備援。還沒收到回覆的人先標「待確認」。</p>
+<p>選一則空白訊息，貼到私訊再填；收到回覆才更新分工。</p>
+<label for="pickup-pending">新時間還沒定</label>
+<textarea id="pickup-pending" class="change-note" rows="4" readonly>出院接送異動｜新時間待確認
+原本＿＿的接送取消，請先不用出發。
+由＿＿確認新時間後再通知。</textarea>
+<div class="controls" hidden><button type="button" data-copy-for="pickup-pending">複製「新時間待確認」</button></div>
+<p id="pickup-pending-status" role="status"></p>
+<label for="pickup-confirmed">新時間已確定</label>
+<textarea id="pickup-confirmed" class="change-note" rows="7" readonly>出院接送異動｜新時間已定
+請以這則為準，原本＿＿的安排取消。
+接送時間：＿＿
+碰面地點：＿＿
+到家接手／時間：＿＿
+請接送的人和接手的人分別回覆「可以」或「不行」。</textarea>
+<div class="controls" hidden><button type="button" data-copy-for="pickup-confirmed">複製「新時間已確定」</button></div>
+<p id="pickup-confirmed-status" role="status"></p>
+<p>也可長按上方文字，選取後自行複製。</p>
 </section>
 <p class="screen-only">只在私訊分享接送需要的資訊，不必傳病歷或證件。網頁沒有填寫欄位，不會替你儲存或傳送這些資料。</p>
 </main>
@@ -59,16 +76,24 @@ const blank = document.getElementById("ride-note");
 const status = document.getElementById("status");
 document.getElementById("controls").hidden = false;
 document.getElementById("print").addEventListener("click", () => window.print());
-document.getElementById("copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(blank.value);
-    status.textContent = "已複製空白卡。";
-  } catch {
-    blank.focus();
-    blank.select();
-    status.textContent = "無法自動複製。請長按文字，選「全選」，再選「複製」。";
-  }
-});
+function enableCopy(button, text, message, success) {
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text.value);
+      message.textContent = success;
+    } catch {
+      text.focus();
+      text.select();
+      message.textContent = "無法自動複製。請長按文字，選「全選」，再選「複製」。";
+    }
+  });
+}
+enableCopy(document.getElementById("copy"), blank, status, "已複製空白卡。");
+for (const button of document.querySelectorAll("[data-copy-for]")) {
+  const id = button.dataset.copyFor;
+  enableCopy(button, document.getElementById(id), document.getElementById(id + "-status"), "已複製空白訊息。");
+  button.parentElement.hidden = false;
+}
 </script>
 </body>
 </html>
