@@ -53,6 +53,10 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const reuse = hub.match(/<section[^>]*aria-labelledby="reuse">([\s\S]+?)<\/section>/)?.[1];
   assert.ok(reuse, 'missing the reuse guide');
   hasLink(reuse, paths.hub, paths.guide);
+  const editable = '/tools/first-night-handoff.txt';
+  hasLink(reuse, paths.hub, editable);
+  const editableText = (await read(editable, 'text/plain')).toString('utf8');
+  assert.match(editableText, /^回家第一晚｜交接單（空白文字版）[\s\S]*白天｜窗口／電話：＿＿[\s\S]*夜間／假日｜窗口／電話：＿＿[\s\S]*請勿公開[\s\S]*Telemed.tw／redwannil[\s\S]*CC BY 4.0/);
   hasLink(reuse, paths.hub, 'https://github.com/redwannil/first-week-care');
   hasLink(reuse, paths.hub, 'https://github.com/redwannil/first-week-care/blob/main/cards/first-night.md');
   hasLink(reuse, paths.hub, 'https://github.com/redwannil/first-week-care/blob/main/print/build-first-week-guide.py');
