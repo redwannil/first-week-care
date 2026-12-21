@@ -49,6 +49,14 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, paths.followUp + '#after-visit');
   hasLink(hub, paths.hub, paths.trial);
   hasLink(hub, paths.hub, paths.guide);
+  hasId(hub, 'reuse');
+  const reuse = hub.match(/<section[^>]*aria-labelledby="reuse">([\s\S]+?)<\/section>/)?.[1];
+  assert.ok(reuse, 'missing the reuse guide');
+  hasLink(reuse, paths.hub, paths.guide);
+  hasLink(reuse, paths.hub, 'https://github.com/redwannil/first-week-care');
+  hasLink(reuse, paths.hub, 'https://creativecommons.org/licenses/by/4.0/deed.zh-hant');
+  hasLink(reuse, paths.hub, paths.hub);
+  assert.match(reuse, /署名範例[\s\S]*Telemed.tw／redwannil[\s\S]*修改：＿＿[\s\S]*只放空白版/);
   hasLink(hub, paths.hub, paths.backup);
   hasId(backup, 'outside-help');
   hasLink(backup, paths.backup, 'https://1966.gov.tw/LTC/cp-6455-86147-207.html');

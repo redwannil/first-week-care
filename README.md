@@ -48,5 +48,9 @@ python print/build-first-week-guide.py --font /path/to/NotoSansCJK-Regular.ttc
 
 [照顧第一週分享預覽圖](assets/first-week-share-v1.jpg)為 AI 輔助生成，延續藍色資料夾的交接意象；圖中人物不是實際使用者。預覽圖以外的工具名稱、步驟和可列印表單仍可正常閱讀，不必載入圖片。
 
+## 想轉發或改成自己的版本？
+
+[轉發、列印及署名範例](https://telemed.tw/tools/first-week-care#reuse) 有可直接分享的 A4 入口卡，以及改編時怎麼標示來源。公開分享請只放空白版。
+
 ## 授權
 網頁原始碼（HTML、CSS、JavaScript）採 [MIT](LICENSE)；原創文字、可編輯表單和空白 PDF 採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)，請署名「Telemed.tw／redwannil」。外部引用與連結不在此授權範圍內。
