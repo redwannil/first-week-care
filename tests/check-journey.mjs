@@ -54,6 +54,9 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.ok(reuse, 'missing the reuse guide');
   hasLink(reuse, paths.hub, paths.guide);
   hasLink(reuse, paths.hub, 'https://github.com/redwannil/first-week-care');
+  hasLink(reuse, paths.hub, 'https://github.com/redwannil/first-week-care/blob/main/cards/first-night.md');
+  hasLink(reuse, paths.hub, 'https://github.com/redwannil/first-week-care/blob/main/print/build-first-week-guide.py');
+  assert.match(reuse, /第一晚交接單文字[\s\S]*A4 入口卡產生程式（Python）/);
   hasLink(reuse, paths.hub, 'https://creativecommons.org/licenses/by/4.0/deed.zh-hant');
   hasLink(reuse, paths.hub, paths.hub);
   assert.match(reuse, /署名範例[\s\S]*Telemed.tw／redwannil[\s\S]*修改：＿＿[\s\S]*只放空白版/);
