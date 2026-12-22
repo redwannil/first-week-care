@@ -50,7 +50,7 @@ python print/build-first-week-guide.py --font /path/to/NotoSansCJK-Regular.ttc
 
 ## 想轉發或改成自己的版本？
 
-[轉發、列印及署名範例](https://telemed.tw/tools/first-week-care#reuse) 有可直接分享的 A4 入口卡，以及改編時怎麼標示來源。公開分享請只放空白版。
+[轉發、列印及署名範例](https://telemed.tw/tools/first-week-care#reuse) 有可直接分享的 A4 入口卡，以及改編時怎麼標示來源。公開分享請只放空白版。 [回報工具取用或改編](https://github.com/redwannil/first-week-care/issues/new?template=tool-reuse.md)時，只需說哪份工具、做到哪一步；請勿上傳填過的表單。
 
 ## 授權
 網頁原始碼（HTML、CSS、JavaScript）採 [MIT](LICENSE)；原創文字、可編輯表單和空白 PDF 採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)，請署名「Telemed.tw／redwannil」。外部引用與連結不在此授權範圍內。

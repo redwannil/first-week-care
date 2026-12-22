@@ -63,6 +63,8 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.match(reuse, /第一晚交接單文字[\s\S]*A4 入口卡產生程式（Python）/);
   hasLink(reuse, paths.hub, 'https://creativecommons.org/licenses/by/4.0/deed.zh-hant');
   hasLink(reuse, paths.hub, paths.hub);
+  hasLink(reuse, paths.hub, 'https://github.com/redwannil/first-week-care/issues/new?template=tool-reuse.md');
+  assert.match(reuse, /公開 GitHub，需帳號[\s\S]*不要上傳填過的表單或截圖/);
   assert.match(reuse, /署名範例[\s\S]*Telemed.tw／redwannil[\s\S]*修改：＿＿[\s\S]*只放空白版/);
   hasLink(hub, paths.hub, paths.backup);
   hasId(backup, 'outside-help');
