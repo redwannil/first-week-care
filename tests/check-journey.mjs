@@ -43,6 +43,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
     assert.equal(ids.filter(v => v === id).length, 1, 'expected one #' + id);
   }
   hasLink(hub, paths.hub, paths.discharge);
+  hasLink(hub, paths.hub, paths.discharge + "#remote-questions");
   hasLink(hub, paths.hub, paths.followUp);
   hasLink(hub, paths.hub, paths.followUp + '#home-note');
   hasLink(hub, paths.hub, paths.handoff + '#copy-handoff');
@@ -95,6 +96,11 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(discharge, paths.discharge, paths.handoff + '#copy-handoff');
   hasLink(discharge, paths.discharge, paths.pdf);
   hasLink(discharge, paths.discharge, paths.ride);
+  hasId(discharge, 'remote-questions');
+  const remote = discharge.match(/<section class="handoff screen-only" aria-labelledby="remote-questions">([\s\S]+?)<\/section>/)?.[1];
+  assert.ok(remote, 'remote questions are screen-only to preserve A4');
+  hasLink(remote, paths.discharge, paths.handoff + '#copy-handoff');
+  assert.match(remote, /受照顧人的意願[\s\S]*待確認[\s\S]*再向醫護確認[\s\S]*不用在群組貼完整病歷或證件/);
   hasId(ride, 'ride-note');
   hasId(ride, 'pickup-change');
   assert.match(ride, /id="pickup-pending"[^>]*readonly>[^<]*接送取消/);
