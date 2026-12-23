@@ -11,6 +11,8 @@
 - [從出院到回診後的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 - [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)・[還沒人接手時，直接開分工邀請](https://telemed.tw/tools/caregiver-backup#help-relay)
 
+**原型｜[照顧隨身夾](cards/care-log.html)**：把出院到第一次回診的提問和紀錄合成一頁，內容只存在使用者自己的瀏覽器。尚未公開部署；用 `node tests/check-care-log.mjs` 檢查。
+
 **想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可從出院試到回診後交接](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。也可以[用手機從 LINE 選一張交接模板，試跳轉和複製](https://telemed.tw/tools/try-first-week#line-check)，或[直接試接送改時間的訊息](https://telemed.tw/tools/try-first-week#line-pickup)，只用空白範本。
 
 歡迎在 Issues 告訴我們哪個字不好懂、哪格用不上、哪個連結失效；也可提交 Pull Request。
