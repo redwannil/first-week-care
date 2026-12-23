@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>出院前 60 秒｜Telemed.tw</title>
-<meta name="description" content="離院前可以問醫護的四件事。手機直接看、一鍵複製，或列印成一頁 A4 留筆記。不用登入，不收個人資料。">
+<meta name="description" content="離院前可以問醫護的五件事。手機直接看、一鍵複製，或列印成一頁 A4 留筆記。不用登入，不收個人資料。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="出院前 60 秒｜Telemed.tw">
-<meta property="og:description" content="離院前問清楚四件事：回家要做什麼、有問題找誰。不用登入，可複製或列印。">
+<meta property="og:description" content="離院前問清楚五件事：回家要做什麼、有問題找誰。不用登入，可複製或列印。">
 <meta name="theme-color" content="#edf2ec">
 <style>
 :root{color-scheme:light;--ink:#153228;--muted:#45574f;--deep:#154d3c;--page:#edf2ec;--paper:#fff;--line:#c7d8cc;--accent:#d4ecdb;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
@@ -27,7 +27,7 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
 .badge{display:grid;place-items:center;align-self:start;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);font-size:.9rem;font-weight:800}
 .q{margin:0;color:var(--muted);font-size:1rem}
 .handoff{margin:1rem 0 0;padding:1rem 1.05rem;background:#e3eee5;border:1px solid var(--line);border-radius:.85rem}.handoff .intro{margin:.3rem 0 .65rem}.pdf-link{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
-.notes,.print-only{display:none}.foot{margin:.9rem 0 0;font-size:.875rem;color:var(--muted)}
+.urgent{margin:.9rem 0 0;font-weight:750}.notes,.print-only{display:none}.foot{margin:.9rem 0 0;font-size:.875rem;color:var(--muted)}
 #manual-copy{margin:.5rem 0}textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;color:var(--ink);resize:vertical}
 @media(max-width:360px){.wrap{width:calc(100% - 1.5rem)}.questions li{padding:.75rem;gap:.6rem}}
 @page{size:A4;margin:15mm}
@@ -40,18 +40,20 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
   <section class="hero" aria-labelledby="title">
     <p class="kicker">照顧第一週 · 出院交接</p>
     <h1 id="title">出院前 60 秒</h1>
-    <p class="intro">如果回家主要由你照顧，離院前可以先和醫護確認這四件事。</p>
+    <p class="intro">如果回家主要由你照顧，離院前可以先和醫護確認這五件事。</p>
   </section>
   <div class="actions"><button class="primary" id="copy" type="button" hidden>複製提問卡</button><button id="print" type="button" hidden>列印／存成 PDF</button></div>
   <p id="card-controls-fallback" class="foot screen-only">可直接選取下方提問文字來複製；需要紙本時，從瀏覽器選單選「列印」。</p>
   <p role="status" id="status"></p>
-  <div id="manual-copy" hidden><label for="copy-text">可以長按下面的文字，選取後複製。</label><textarea id="copy-text" readonly rows="5"></textarea></div>
+  <div id="manual-copy" hidden><label for="copy-text">可以長按下面的文字，選取後複製。</label><textarea id="copy-text" readonly rows="7"></textarea></div>
   <ol class="questions">
     <li><span aria-hidden="true" class="badge">1</span><div><h2>離院前</h2><p class="q">有哪些事要先學或先準備？能不能示範一次？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
     <li><span aria-hidden="true" class="badge">2</span><div><h2>回家第一晚</h2><p class="q">需要先做哪幾件事？能請你們寫在出院說明上嗎？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
-    <li><span aria-hidden="true" class="badge">3</span><div><h2>遇到問題時</h2><p class="q">哪些情況要聯絡院方？白天、晚上或假日要找誰？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
-    <li><span aria-hidden="true" class="badge">4</span><div><h2>只有我一個人時</h2><p class="q">如果我一個人照顧不來，院內有哪個窗口能幫忙安排後續支援？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+    <li><span aria-hidden="true" class="badge">3</span><div><h2>用藥</h2><p class="q">哪些藥是新加、停用或改量？家裡原本的藥還要吃嗎？下一次何時吃？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+    <li><span aria-hidden="true" class="badge">4</span><div><h2>遇到問題時</h2><p class="q">哪些情況要聯絡院方？白天、晚上或假日要找誰？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+    <li><span aria-hidden="true" class="badge">5</span><div><h2>只有我一個人時</h2><p class="q">如果我一個人照顧不來，院內有哪個窗口能幫忙安排後續支援？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
   </ol>
+  <p class="urgent" id="urgent">情況緊急時，直接打 119，不用先找窗口。</p>
   <section class="handoff screen-only" aria-labelledby="remote-questions">
     <h2 id="remote-questions">不在醫院，也能幫忙準備提問</h2>
     <p class="intro">如果接送的人和回家後主要照顧的人不同，先在家人私訊約好誰負責向醫護確認、誰在家接手。尊重受照顧人的意願，依院方安排取得需要的說明。</p>
@@ -91,7 +93,7 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
 const statusEl=document.getElementById("status");
 document.getElementById("copy").addEventListener("click",async()=>{
   const lines=[...document.querySelectorAll(".questions li")].map((item,i)=>`${i+1}. ${item.querySelector("h2").textContent}：${item.querySelector(".q").textContent}`);
-  const text=["出院前 60 秒",...lines].join("\n");
+  const text=["出院前 60 秒",...lines,document.getElementById("urgent").textContent].join("\n");
   const panel=document.getElementById("manual-copy");
   try {await navigator.clipboard.writeText(text);statusEl.textContent="提問卡已複製。";panel.hidden=true;}
   catch {const area=document.getElementById("copy-text");area.value=text;panel.hidden=false;area.focus();area.select();statusEl.textContent="這個瀏覽器無法自動複製，可手動選取下方文字。";}

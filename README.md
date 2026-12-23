@@ -29,7 +29,7 @@ node tests/check-journey.mjs
 
 程式只用 GET 讀 Telemed.tw 已公開的照顧頁面，確認交接入口及段落、PDF、插畫與分享預覽圖都可開啟。不需要帳號或額外套件，也不讀取病人資料；不檢查實體列印、手機 LINE 或剪貼簿互動。改的是閱讀或複製體驗，請另外走一次上方試用清單。
 
-第一晚交接可用 `node tests/check-first-night-copy.mjs` 檢查自動複製與手動選取，並比對原七行模板。
+第一晚交接可用 `node tests/check-first-night-copy.mjs` 檢查自動複製與手動選取，並比對九行模板。
 
 回診後交接另有本機測試：`node tests/check-follow-up-copy.mjs`。模擬自動複製成功、被拒絕、未提供剪貼簿與主動選取，並確認四行文字不變；不等於手機 LINE 實測。
 
@@ -42,6 +42,8 @@ python print/build-first-week-guide.py --font /path/to/NotoSansCJK-Regular.ttc
 ```
 
 輸出 `print/first-week-guide.pdf`。卡片只列工具入口，不要求填寫姓名或照護資料。
+
+回家第一晚 A4 交接單用 `print/build-first-night-handoff.py` 重做，參數相同，輸出 `print/first-night-handoff.pdf`。
 
 ## 插畫
 [藍色資料夾三格插畫](assets/first-week-handoff-v1.webp)是 AI 輔助生成的虛構情境，未使用實際病人資料；可讀文字和步驟保留在 HTML。就本專案持有的權利，插畫依下方的 CC BY 4.0 條件提供。
