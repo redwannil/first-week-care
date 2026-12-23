@@ -15,7 +15,13 @@ for (const path of process.argv.slice(2).length ? process.argv.slice(2) : ['card
   const control = id=>({hidden:true,addEventListener(type,fn){assert.equal(type,'click');handlers[id]=fn;}});
   const nodes={copy:control('copy'),print:control('print'),'card-controls-fallback':{hidden:false},status,'manual-copy':{}};
   const questions=[...html.matchAll(/<li><span[^>]*class="badge"[^>]*>[^<]*<\/span><div><h2>([^<]+)<\/h2><p class="q">([^<]+)<\/p>/g)];
-  assert.equal(questions.length,4);
+  const urgent=html.match(/<p class="urgent" id="urgent">([^<]+)<\/p>/)?.[1];
+  if(path.endsWith('discharge-60.html')){
+    assert.equal(questions.length,5);
+    assert.ok(questions.some(([,h])=>h==='用藥'));
+    assert.match(urgent,/119/);
+    nodes.urgent={textContent:urgent};
+  } else assert.equal(questions.length,4);
   runInNewContext(script,{
     document:{getElementById:id=>nodes[id],querySelectorAll:()=>questions.map(([,heading,body])=>({querySelector:s=>({textContent:s==='h2'?heading:body})}))},
     window:{print(){printed=true;}},navigator:{clipboard:{async writeText(t){copied=t;}}},
@@ -26,6 +32,6 @@ for (const path of process.argv.slice(2).length ? process.argv.slice(2) : ['card
   handlers.print();
   assert.equal(printed,true);
   await handlers.copy();
-  assert.deepEqual(copied.split('\n').slice(1),questions.map(([,h,q],i)=>`${i+1}. ${h}：${q}`));
+  assert.deepEqual(copied.split('\n').slice(1),questions.map(([,h,q],i)=>`${i+1}. ${h}：${q}`).concat(urgent??[]));
 }
-console.log('PASS two cards: no-script instructions, all four copy prompts and print handler');
+console.log('PASS two cards: no-script instructions, all copy prompts, medication and 119 and print handler');

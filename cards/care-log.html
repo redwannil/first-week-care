@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照顧隨身夾（試用版）｜Telemed.tw</title>
+<meta name="description" content="從出院到第一次回診，問題、用藥、聯絡方式和在家的變化都記在同一頁。內容只存在你的手機。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#edf2ec">
+<!-- 不允許任何對外連線：填寫的內容不會離開這支手機。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root{color-scheme:light;font:100%/1.6 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#153228;background:#edf2ec}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;padding-bottom:6.5rem}[hidden]{display:none!important}
+.wrap{width:min(100% - 2rem,38rem);margin:auto}header{padding:1rem 0 .3rem}a{color:#154d3c;text-underline-offset:.18em}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 .3rem}h2{font-size:1.15rem;margin:0 0 .3rem}p{margin:.35rem 0}.hint{color:#40564c;font-size:.92rem}
+.card{background:#fff;border:1px solid #c6d6ca;border-radius:.8rem;padding:.9rem 1rem;margin:.8rem 0}
+.warn{background:#fff6df;border-color:#d9b65c}.urgent{font-weight:800;margin:.6rem 0}
+label{display:block;font-weight:700;margin:.8rem 0 .25rem}
+input,textarea{display:block;width:100%;padding:.6rem .7rem;border:1px solid #788e81;border-radius:.5rem;background:#fff;color:inherit;font:inherit}
+textarea{min-height:4.4rem;resize:vertical;field-sizing:content}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.4rem .9rem;border:1px solid #154d3c;border-radius:.55rem;background:#fff;color:#154d3c;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+button.primary{background:#154d3c;color:#fff}button.plain{border-color:transparent;padding:.3rem .5rem}
+:focus-visible{outline:3px solid #16715a;outline-offset:2px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.7rem 0}.stages button{padding:.35rem .2rem;font-size:.95rem;line-height:1.25}
+.stages [aria-pressed=true]{background:#154d3c;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem}
+.log{list-style:none;margin:.6rem 0 0;padding:0}.log li{display:flex;gap:.5rem;align-items:start;justify-content:space-between;border-top:1px solid #dbe6de;padding:.5rem 0}.log p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.log time{font-size:.88rem;color:#40564c}
+.bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #c6d6ca;padding:.55rem 0 calc(.55rem + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:.7rem;align-items:center;justify-content:space-between}.bar p{margin:0;font-size:.9rem}
+dialog{width:min(100% - 2rem,36rem);border:0;border-radius:.9rem;padding:1.1rem;color:inherit}dialog::backdrop{background:#15322899}#share-text{min-height:14rem}
+#print-view{display:none}
+@page{size:A4;margin:15mm}
+@media print{:root,body{background:#fff;color:#000;padding:0}body>*{display:none!important}body>#print-view{display:block!important;white-space:pre-wrap;font-size:12pt}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>照顧隨身夾</h1>
+<p class="hint">試用版。邊問邊記，不用跳頁；填過的內容會帶到下一個階段。</p>
+</header>
+<main class="wrap">
+<noscript><p class="card warn">這一頁需要開啟 JavaScript 才能記錄。也可以改用<a href="https://telemed.tw/tools/first-week-care">不用填寫的照顧卡</a>。</p></noscript>
+<section class="card warn" id="line-warning" hidden>
+<h2>先換到手機瀏覽器再填</h2>
+<p>你現在是在 LINE 裡面開啟。在這裡填的內容，之後用 Safari 或 Chrome 會看不到。</p>
+<p><a class="button" id="open-external">用手機瀏覽器開啟</a></p>
+</section>
+<p class="card warn" id="storage-warning" role="alert" hidden></p>
+<div id="app" hidden>
+<nav class="stages" id="stages" aria-label="現在在哪個階段"></nav>
+<p class="urgent">情況緊急時，直接打 119，不用先找窗口。</p>
+<div id="sections"></div>
+<section class="card">
+<h2>備份這份紀錄</h2>
+<p>內容只存在這支手機的這個瀏覽器，不會傳到 Telemed.tw。換手機、清除瀏覽資料，或很久沒開，都可能不見。</p>
+<p id="backup-status"></p>
+<div class="row"><button type="button" id="backup" class="primary">存成備份檔</button><button type="button" id="restore">從備份檔還原</button><button type="button" id="print">列印全部</button></div>
+<input type="file" id="restore-file" accept=".json,application/json" aria-label="選擇備份檔" hidden>
+<p id="backup-message" role="status"></p>
+<button type="button" class="plain" id="clear">刪除這支手機上的全部紀錄</button>
+</section>
+<p class="hint">這一頁只幫忙記錄，不判斷病情，也不代替醫囑。照顧方式以醫護團隊的說明為準。備份檔和傳出的文字含有私人資料，只給需要接手的人。</p>
+</div>
+</main>
+<div class="bar" id="bar" hidden><div class="wrap"><p id="save-status" role="status">還沒有內容</p><button type="button" class="primary" id="share">傳給家人</button></div></div>
+<dialog id="share-dialog" aria-labelledby="share-title">
+<h2 id="share-title">傳出去前，先看一下</h2>
+<p class="hint">只整理目前階段有填的內容。這裡可以刪改，不會動到原本的紀錄。</p>
+<label for="share-text">要傳的文字</label>
+<textarea id="share-text"></textarea>
+<p id="share-status" role="status"></p>
+<div class="row"><button type="button" class="primary" id="share-send" hidden>選擇 LINE 或其他 App</button><button type="button" id="share-copy">複製文字</button><button type="button" class="plain" id="share-close">關閉</button></div>
+</dialog>
+<div id="print-view"></div>
+<script id="care-log-core">
+"use strict";
+// 同一個欄位可以出現在多個階段，內容只有一份。
+const FIELDS = {
+  who: {label: "這是誰的紀錄（寫稱呼就好）", short: "誰的紀錄", line: true},
+  learn: {label: "有哪些事要先學或先準備？能不能示範一次？", short: "要先學或準備"},
+  first: {label: "回家第一晚，先做哪幾件事？", short: "第一晚先做"},
+  meds: {label: "哪些藥是新加、停用或改量？原本的藥還要吃嗎？下一次何時吃？", short: "用藥（照出院說明或藥袋）"},
+  when: {label: "哪些情況要聯絡院方？", short: "何時聯絡院方"},
+  day: {label: "白天找誰／電話", short: "白天窗口", line: true},
+  night: {label: "夜間或假日找誰／電話", short: "夜間或假日窗口", line: true},
+  help: {label: "我一個人照顧不來時，院內哪個窗口能幫忙？", short: "照顧支援窗口"},
+  ride: {label: "誰來接、幾點、在哪裡碰面？", short: "出院接送"},
+  next: {label: "下一件事／誰接手／什麼時候（對方答應前先寫「待確認」）", short: "下一件事"},
+  pending: {label: "還沒問清楚的事", short: "還沒問清楚"},
+  visit: {label: "回診時間、科別、地點、要帶什麼", short: "回診資訊"},
+  ask: {label: "最想問醫護的問題（最重要的寫最前面）", short: "最想問"},
+  confirmed: {label: "醫護這次交代了什麼（已確認的）", short: "這次交代"},
+};
+const LOG = "log";
+const STAGES = [
+  {id: "ward", name: "還在醫院", sections: [
+    ["問醫護，直接記在下面", ["learn", "first", "meds", "when", "day", "night", "help"]],
+    ["還要處理的事", ["pending", "ride"]]]},
+  {id: "home", name: "剛回到家", sections: [
+    ["今晚", ["first", "meds", "next"]],
+    ["在家的變化", [LOG]],
+    ["有問題找誰", ["when", "day", "night", "pending"]]]},
+  {id: "before", name: "快要回診", sections: [
+    ["帶進診間", ["visit", "ask", "pending"]],
+    ["在家的變化", [LOG]],
+    ["目前用藥", ["meds"]]]},
+  {id: "after", name: "已經回診", sections: [
+    ["這次回診", ["confirmed", "meds", "pending"]],
+    ["接下來", ["next", "visit", "when", "day", "night"]]]},
+];
+const emptyRecord = () => ({version: 1, stage: "ward", fields: {}, log: [], draft: "", savedAt: null, backedUpAt: null});
+const hasContent = r => r.log.length > 0 || r.draft.trim() || Object.values(r.fields).some(v => v.trim());
+const pad = n => String(n).padStart(2, "0");
+const formatTime = iso => {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+// 還原檔可能被改過或選錯，只收認得的欄位；看不懂就回傳 null。
+function parseRecord(text) {
+  let raw;
+  try { raw = JSON.parse(text); } catch { return null; }
+  if (!raw || raw.version !== 1 || !raw.fields || typeof raw.fields !== "object" || !Array.isArray(raw.log)) return null;
+  const isTime = v => typeof v === "string" && !Number.isNaN(Date.parse(v));
+  const record = emptyRecord();
+  for (const key of Object.keys(FIELDS)) if (typeof raw.fields[key] === "string") record.fields[key] = raw.fields[key];
+  record.log = raw.log.filter(e => e && typeof e.text === "string" && isTime(e.at)).map(e => ({at: e.at, text: e.text}));
+  if (typeof raw.draft === "string") record.draft = raw.draft;
+  if (STAGES.some(s => s.id === raw.stage)) record.stage = raw.stage;
+  if (isTime(raw.savedAt)) record.savedAt = raw.savedAt;
+  if (isTime(raw.backedUpAt)) record.backedUpAt = raw.backedUpAt;
+  return record;
+}
+function fieldLines(record, keys) {
+  return keys.flatMap(key => {
+    if (key === LOG) return record.log.length ? ["在家的變化：", ...record.log.map(e => `・${formatTime(e.at)} ${e.text}`)] : [];
+    const value = (record.fields[key] || "").trim();
+    if (!value) return [];
+    return [`${FIELDS[key].short}：${value.includes("\n") ? "\n" : ""}${value}`];
+  });
+}
+const URGENT = "情況緊急時，直接打 119，不用先找窗口。";
+function stageText(record, stageId) {
+  const stage = STAGES.find(s => s.id === stageId);
+  const lines = fieldLines(record, stage.sections.flatMap(([, keys]) => keys));
+  if (!lines.length) return "";
+  const who = (record.fields.who || "").trim();
+  return [`照顧紀錄｜${who ? who + "｜" : ""}${stage.name}`, ...lines, URGENT].join("\n");
+}
+function fullText(record) {
+  return ["照顧隨身夾", ...fieldLines(record, [...Object.keys(FIELDS), LOG]), "", URGENT, "只協助記錄，不代替醫囑。"].join("\n");
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+// 儲存位置集中在這裡；之後要接使用者自己的 Google Drive，從這個物件擴充。
+const KEY = "telemed-care-log";
+const store = {
+  load: () => localStorage.getItem(KEY),
+  save: record => localStorage.setItem(KEY, JSON.stringify(record)),
+  clear: () => localStorage.removeItem(KEY),
+};
+let record = emptyRecord();
+let blocked = false; // 讀到看不懂的舊資料時，不覆蓋它
+
+function warn(message) {
+  $("storage-warning").textContent = message;
+  $("storage-warning").hidden = !message;
+}
+function load() {
+  try {
+    const text = store.load();
+    if (text === null) { record = emptyRecord(); return; }
+    const parsed = parseRecord(text);
+    if (parsed) { record = parsed; return; }
+    blocked = true;
+    warn("手機上原本的紀錄讀不出來，所以先不覆蓋它，現在填的內容不會自動儲存。可以從備份檔還原，或刪除紀錄後重新開始。");
+  } catch {
+    blocked = true;
+    warn("這個瀏覽器不允許儲存（可能是無痕模式）。關掉頁面後內容會不見，請改用一般模式開啟。");
+  }
+}
+function save() {
+  record.savedAt = new Date().toISOString();
+  if (!blocked) {
+    try { store.save(record); warn(""); }
+    catch { warn("儲存失敗，剛才的內容可能沒有留下。請先存成備份檔。"); $("save-status").textContent = "沒有存到"; return; }
+  }
+  showStatus();
+}
+function showStatus() {
+  $("save-status").textContent = blocked ? "沒有自動儲存"
+    : !hasContent(record) ? "還沒有內容" : `已存在這支手機 ${formatTime(record.savedAt)}`;
+  $("backup-status").textContent = !hasContent(record) ? ""
+    : record.backedUpAt ? `上次備份：${formatTime(record.backedUpAt)}` : "還沒有備份過。";
+}
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+function fieldNode(key) {
+  const field = FIELDS[key];
+  const input = el(field.line ? "input" : "textarea", {id: "f-" + key, value: record.fields[key] || "", autocomplete: "off"});
+  input.addEventListener("input", () => { record.fields[key] = input.value; save(); });
+  return [el("label", {htmlFor: input.id, textContent: field.label}), input];
+}
+function logNode() {
+  const list = el("ul", {className: "log"});
+  const input = el("textarea", {id: "log-text", value: record.draft, placeholder: "例如：早餐後走到餐桌，要人扶"});
+  input.addEventListener("input", () => { record.draft = input.value; save(); });
+  const showList = () => list.replaceChildren(...[...record.log].reverse().map(entry => {
+    const remove = el("button", {type: "button", className: "plain", textContent: "刪除"});
+    remove.setAttribute("aria-label", `刪除 ${formatTime(entry.at)} 的紀錄`);
+    remove.addEventListener("click", () => {
+      if (!confirm("刪除這一筆？")) return;
+      record.log = record.log.filter(e => e !== entry);
+      save(); showList(); input.focus();
+    });
+    return el("li", {}, el("div", {}, el("time", {dateTime: entry.at, textContent: formatTime(entry.at)}), el("p", {textContent: entry.text})), remove);
+  }));
+  const add = el("button", {type: "button", textContent: "記一筆"});
+  add.addEventListener("click", () => {
+    const text = input.value.trim();
+    if (text) { record.log.push({at: new Date().toISOString(), text}); input.value = record.draft = ""; save(); showList(); }
+    input.focus();
+  });
+  showList();
+  return [el("label", {htmlFor: input.id, textContent: "看到什麼變化？一句話就好，會自動記下時間"}), input, el("div", {className: "row"}, add), list];
+}
+function render() {
+  $("stages").replaceChildren(...STAGES.map(stage => {
+    const button = el("button", {type: "button", textContent: stage.name});
+    button.setAttribute("aria-pressed", String(stage.id === record.stage));
+    button.addEventListener("click", () => {
+      record.stage = stage.id;
+      if (hasContent(record)) save();
+      render();
+      $("stages").querySelector("[aria-pressed=true]").focus({preventScroll: true});
+    });
+    return button;
+  }));
+  const stage = STAGES.find(s => s.id === record.stage);
+  $("sections").replaceChildren(
+    el("section", {className: "card"}, ...fieldNode("who")),
+    ...stage.sections.map(([title, keys]) => el("section", {className: "card"}, el("h2", {textContent: title}),
+      ...keys.flatMap(key => key === LOG ? logNode() : fieldNode(key)))));
+  showStatus();
+}
+
+$("share").addEventListener("click", () => {
+  const text = stageText(record, record.stage);
+  $("share-text").value = text;
+  $("share-status").textContent = text ? "" : "這個階段還沒有填內容。";
+  $("share-send").hidden = !text || !navigator.share;
+  $("share-copy").hidden = !text;
+  $("share-dialog").showModal();
+});
+$("share-send").addEventListener("click", async () => {
+  try { await navigator.share({text: $("share-text").value}); $("share-dialog").close(); }
+  catch (error) { if (error.name !== "AbortError") $("share-status").textContent = "無法開啟分享，請改用「複製文字」。"; }
+});
+$("share-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("share-text").value); $("share-status").textContent = "已複製，可以貼到 LINE 私訊。"; }
+  catch { $("share-text").focus(); $("share-text").select(); $("share-status").textContent = "無法自動複製。請長按文字，選「全選」，再選「複製」。"; }
+});
+$("share-close").addEventListener("click", () => $("share-dialog").close());
+
+$("backup").addEventListener("click", () => {
+  if (!hasContent(record)) { $("backup-message").textContent = "還沒有內容可以備份。"; return; }
+  const now = new Date();
+  record.backedUpAt = now.toISOString();
+  save();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], {type: "application/json"}));
+  const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  el("a", {href: url, download: `care-log-${day}.json`}).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  $("backup-message").textContent = "已產生備份檔。請確認檔案有存到手機或你自己的雲端硬碟。";
+});
+$("restore").addEventListener("click", () => $("restore-file").click());
+$("restore-file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  const parsed = parseRecord(await file.text());
+  if (!parsed) { $("backup-message").textContent = "這個檔案不是照顧隨身夾的備份，沒有更動現在的紀錄。"; return; }
+  if (hasContent(record) && !confirm("還原會取代現在的全部紀錄，要繼續嗎？")) return;
+  record = parsed; blocked = false;
+  save(); render();
+  $("backup-message").textContent = "已還原。";
+});
+$("print").addEventListener("click", () => window.print());
+window.addEventListener("beforeprint", () => { $("print-view").textContent = fullText(record); });
+$("clear").addEventListener("click", () => {
+  if (!confirm("會刪除這支手機上的全部紀錄，無法復原。備份檔不受影響。確定刪除？")) return;
+  try { store.clear(); } catch { $("backup-message").textContent = "無法刪除，請從瀏覽器設定清除網站資料。"; return; }
+  record = emptyRecord(); blocked = false;
+  warn(""); render();
+  $("backup-message").textContent = "已刪除。";
+});
+// 另一個分頁改了紀錄就跟著更新，避免舊分頁蓋掉新內容。
+window.addEventListener("storage", event => { if (event.key === KEY || event.key === null) { load(); render(); } });
+
+if (/\bLine\//i.test(navigator.userAgent)) {
+  const url = new URL(location.href);
+  url.searchParams.set("openExternalBrowser", "1");
+  $("open-external").href = url.href;
+  $("line-warning").hidden = false;
+}
+load();
+render();
+$("app").hidden = false;
+$("bar").hidden = false;
+</script>
+</body>
+</html>

@@ -7,7 +7,8 @@ const page = await readFile(file, 'utf8');
 const field = page.match(/<textarea id="handoff-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
 assert.deepEqual(field?.split('\n'), [
   '回家第一晚｜照顧交接', '已完成：＿＿', '下一件事／誰接手／什麼時候：＿＿',
-  '還要向醫護確認：＿＿', '何時聯絡院方（依出院說明）：＿＿', '白天窗口／電話：＿＿', '夜間或假日窗口／電話：＿＿',
+  '下一次用藥（照出院說明或藥袋）／何時：＿＿', '還要向醫護確認：＿＿',
+  '何時聯絡院方（依出院說明）：＿＿', '情況緊急時，直接打 119，不用先找窗口。', '白天窗口／電話：＿＿', '夜間或假日窗口／電話：＿＿',
 ]);
 const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes('getElementById("select-handoff")'))?.[1];
 assert.ok(script);
@@ -28,4 +29,4 @@ for (const mode of ['success', 'denied', 'no-api', 'manual']) {
   assert.equal(copied,mode==='success'?field:'');
   assert.match(ids['copy-status'].textContent,mode==='success'?/已複製/:/若文字沒有反白/);
 }
-console.log('PASS first-night copy: exact seven lines, success, denied, no API, explicit selection');
+console.log('PASS first-night copy: exact nine lines, success, denied, no API, explicit selection');
