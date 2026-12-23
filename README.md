@@ -19,6 +19,8 @@
 請使用虛構例子。不要附姓名、手術日期、病歷、住院資訊或任何可識別的照片。
 工具只幫忙整理問題與記錄，不是醫囑，不代替醫護團隊的說明。
 
+新增的用藥提問及緊急求助提醒參考：[臺大醫院出院用藥紀錄說明](https://epaper.ntuh.gov.tw/health/202011/health_4.html)、[內政部消防署 119](https://www.nfa.gov.tw/cht/?code=list&ids=66)。
+
 **開發者實作**：[TW Core 血壓 Observation 結構快篩](https://telemed.tw/dev/fhir-bp-smoke)・[本機跑測試](dev/twcore-bp/)。開發者材料另放在 dev，不混在照顧卡中。
 
 ## 改了頁面？先重跑公開連結檢查
