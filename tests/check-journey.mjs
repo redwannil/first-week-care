@@ -103,6 +103,11 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const remote = discharge.match(/<section class="handoff screen-only" aria-labelledby="remote-questions">([\s\S]+?)<\/section>/)?.[1];
   assert.ok(remote, 'remote questions are screen-only to preserve A4');
   hasLink(remote, paths.discharge, paths.handoff + '#copy-handoff');
+  const afterReply = remote.split('id="remote-reply-status"')[1];
+  assert.ok(afterReply, 'remote reply status exists');
+  hasLink(afterReply, paths.discharge, paths.handoff + '#copy-handoff');
+  hasLink(afterReply, paths.discharge, paths.pdf);
+  assert.match(afterReply, /誰再問、何時問[\s\S]*還要向醫護確認/);
   assert.match(remote, /受照顧人的意願[\s\S]*待確認[\s\S]*再向醫護確認[\s\S]*不用在群組貼完整病歷或證件/);
   hasId(ride, 'ride-note');
   hasId(ride, 'pickup-change');
