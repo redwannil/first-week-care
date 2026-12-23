@@ -97,6 +97,9 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(discharge, paths.discharge, paths.pdf);
   hasLink(discharge, paths.discharge, paths.ride);
   hasId(discharge, 'remote-questions');
+  hasId(discharge, 'remote-reply');
+  assert.match(discharge, /<textarea id="remote-reply-text"[^>]*readonly>代問的問題：＿＿\s*醫護已確認：＿＿\s*還待確認：＿＿\s*誰再詢問／何時：＿＿<\/textarea>/);
+  assert.match(discharge, /<button id="remote-reply-copy" type="button" hidden>複製代問回覆<\/button>/);
   const remote = discharge.match(/<section class="handoff screen-only" aria-labelledby="remote-questions">([\s\S]+?)<\/section>/)?.[1];
   assert.ok(remote, 'remote questions are screen-only to preserve A4');
   hasLink(remote, paths.discharge, paths.handoff + '#copy-handoff');

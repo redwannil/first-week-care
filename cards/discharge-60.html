@@ -62,6 +62,16 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
     </ol>
     <p class="intro"><strong>可長按複製的私訊範例：</strong></p>
     <blockquote style="margin:.4rem 0;padding:.65rem .8rem;background:var(--paper);border-left:3px solid var(--deep)">我今晚在家接手，今天不在醫院。能幫我問一下回家第一晚先做哪件事、遇到問題找誰嗎？若還沒問到，就先註記待確認，我們再向醫護核對。不用在群組貼完整病歷或證件。</blockquote>
+    <h3 id="remote-reply" style="margin:.9rem 0 .3rem;font-size:1rem">代問完，怎麼回給不在場的家人？</h3>
+    <p class="intro">只記醫護已確認的回答；不確定的列在「待確認」。若還沒得到任何回答，就寫「尚未確認」，不要留給下一位家人猜。確認下一次由誰問、何時問。</p>
+    <label for="remote-reply-text">空白回覆（可長按全選、複製）</label>
+    <textarea id="remote-reply-text" rows="5" readonly>代問的問題：＿＿
+醫護已確認：＿＿
+還待確認：＿＿
+誰再詢問／何時：＿＿</textarea>
+    <div class="actions"><button id="remote-reply-copy" type="button" hidden>複製代問回覆</button></div>
+    <p class="foot" id="remote-reply-status" role="status"></p>
+    <p class="intro">貼到家人私訊後再填，不要把未確認的內容當成醫護說明；不必分享完整病歷。之後接回家的第一晚交接單，將已確認的事項和待確認的問題分開記。</p>
   </section>
   <section class="handoff screen-only" aria-labelledby="handoff-title">
     <h2 id="handoff-title">下一步：安排接送與到家交接</h2>
@@ -89,6 +99,20 @@ document.getElementById("print").addEventListener("click",()=>window.print());
 document.getElementById("copy").hidden = false;
 document.getElementById("print").hidden = false;
 document.getElementById("card-controls-fallback").hidden = true;
+const remoteReply = document.getElementById("remote-reply-text");
+const remoteReplyCopy = document.getElementById("remote-reply-copy");
+const remoteReplyStatus = document.getElementById("remote-reply-status");
+remoteReplyCopy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(remoteReply.value);
+    remoteReplyStatus.textContent = "已複製代問回覆。";
+  } catch {
+    remoteReply.focus();
+    remoteReply.select();
+    remoteReplyStatus.textContent = "無法自動複製，請手動選取並複製文字。";
+  }
+});
+remoteReplyCopy.hidden = false;
 </script>
 </body>
 </html>
