@@ -3,10 +3,12 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const html = readFileSync(process.argv[2] ?? new URL('../cards/care-log.html', import.meta.url), 'utf8');
-assert.match(html, /Content-Security-Policy" content="default-src 'none';/, 'page must not be able to send records out');
-assert.doesNotMatch(html, /connect-src|<script[^>]+src=/, 'no outbound requests or external scripts');
+assert.match(html, /Content-Security-Policy" content="default-src 'none';/, 'page starts from no access');
+assert.deepEqual(html.match(/connect-src [^;]*/g), ['connect-src https://www.googleapis.com'], 'only Google Drive may be contacted');
+assert.doesNotMatch(html, /<script[^>]+src=/, 'no external scripts');
+assert.equal(html.match(/googleapis\.com\/auth\/[\w.]+/g).join(), 'googleapis.com/auth/drive.file', 'request only per-file access');
 const core = html.match(/<script id="care-log-core">([\s\S]*?)<\/script>/)[1];
-const c = runInNewContext(core + ';({FIELDS, STAGES, LOG, emptyRecord, parseRecord, stageText, fullText})', {});
+const c = runInNewContext(core + ';({FIELDS, STAGES, LOG, emptyRecord, parseRecord, stageText, fullText, contentKey, docText, parseAuth, multipart})', {URLSearchParams});
 const same = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), b);
 
 for (const stage of c.STAGES) for (const [, keys] of stage.sections)
@@ -31,4 +33,20 @@ const cleaned = c.parseRecord('{"version":1,"stage":"x","fields":{"meds":5,"day"
 same(cleaned.fields, {day: 'a'});
 same(cleaned.log, []);
 assert.equal(cleaned.stage, 'ward');
-console.log('PASS care log: no outbound access, carried fields, share text, print text, backup validation');
+const other = c.parseRecord(JSON.stringify({...record, stage: 'after', savedAt: '2026-01-03T00:00:00.000Z'}));
+assert.equal(c.contentKey(record), c.contentKey(other), 'time and stage are not content');
+other.fields.meds = '不同';
+assert.notEqual(c.contentKey(record), c.contentKey(other));
+assert.match(c.docText(record), /請不要直接修改[\s\S]*新藥[\s\S]*走路要人扶/);
+
+const scope = 'https://www.googleapis.com/auth/drive.file';
+assert.equal(c.parseAuth('', 's'), null);
+assert.equal(c.parseAuth('#privacy', 's'), null);
+same(c.parseAuth(`#access_token=t&expires_in=3599&scope=${encodeURIComponent(scope)}&state=s`, 's'), {token: 't', seconds: 3599});
+assert.equal(c.parseAuth(`#access_token=t&scope=${scope}&state=x`, 's').error, 'state');
+assert.equal(c.parseAuth(`#access_token=t&scope=${scope}&state=s`, null).error, 'state');
+assert.equal(c.parseAuth('#access_token=t&scope=openid&state=s', 's').error, 'scope');
+assert.equal(c.parseAuth('#error=access_denied&state=s', 's').error, 'access_denied');
+assert.equal(c.multipart({name: 'a'}, 'text/plain', '內容', 'b'),
+  '--b\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{"name":"a"}\r\n--b\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n內容\r\n--b--\r\n');
+console.log('PASS care log: Drive-only access, sign-in checks, carried fields, share text, print text, backup validation');
