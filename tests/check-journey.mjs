@@ -126,6 +126,9 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const nightLines = nightText?.split('\n');
   assert.equal(nightLines?.length, 9, 'first-night handoff should retain nine lines');
   assert.equal(nightLines[2], '下一件事／誰接手／什麼時候：＿＿', 'first-night handoff should name the next owner');
+  assert.equal(nightLines[3], '下一次用藥（照出院說明或藥袋）／何時：＿＿');
+  assert.equal(nightLines[6], '情況緊急時，直接打 119，不用先找窗口。');
+  assert.ok(editableText.includes('下一次用藥（照出院說明或藥袋）') && editableText.includes(nightLines[6]), 'plain-text download must include medication and the emergency reminder');
   hasId(handoff, 'example-after-visit');
   hasLink(handoff, paths.handoff, paths.followUp);
   hasLink(handoff, paths.handoff, paths.followUp + '#after-visit');
@@ -155,6 +158,17 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
       'full-journey instructions must match the destination label: ' + label);
   }
   assert.ok(!fullTrial.includes('下一步：開啟第一次回診準備卡'), 'obsolete follow-up label');
+  hasId(trial, 'remote-trial');
+  hasLink(trial, paths.trial, paths.trial + '#remote-trial');
+  const remoteTrial = trial.match(/<section aria-labelledby="remote-trial">([\s\S]+?)<\/section>/)?.[1];
+  assert.ok(remoteTrial, 'missing remote handoff trial');
+  hasLink(remoteTrial, paths.trial, paths.discharge + '#remote-reply');
+  hasLink(remoteTrial, paths.trial, paths.trial + '#feedback');
+  for (const label of ['複製代問回覆', '第一晚手機交接模板', '第一晚 A4 交接單']) {
+    assert.ok(remoteTrial.includes('「' + label + '」') && discharge.includes('>' + label + '<'), 'remote trial control: ' + label);
+  }
+  assert.match(remoteTrial, /虛構練習[\s\S]*四行都在[\s\S]*夜間聯絡窗口待確認；阿青／離院前再問[\s\S]*還要向醫護確認[\s\S]*下一件事／誰接手／何時[\s\S]*代問交接＋完成/);
+  assert.match(trial, /是不是九行[\s\S]*下一次用藥、119 緊急提醒/);
   const feedback = trial.match(/<section aria-labelledby="feedback">([\s\S]+?)<\/section>/)?.[1];
   hasId(trial, 'feedback');
   hasLink(fullTrial, paths.trial, paths.trial + '#feedback');
