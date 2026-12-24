@@ -214,6 +214,7 @@ const store = {
 };
 let record = emptyRecord();
 let blocked = false; // 讀到看不懂的舊資料時，不覆蓋它
+let writeFailed = false; // 不讓重繪畫面把儲存失敗改成已儲存
 
 function warn(message) {
   $("storage-warning").textContent = message;
@@ -235,15 +236,15 @@ function load() {
 function save() {
   record.savedAt = new Date().toISOString();
   if (!blocked) {
-    try { store.save(record); warn(""); }
-    catch { warn("儲存失敗，剛才的內容可能沒有留下。請先存成備份檔。"); $("save-status").textContent = "沒有存到"; return false; }
+    try { store.save(record); writeFailed = false; warn(""); }
+    catch { writeFailed = true; warn("儲存失敗，剛才的內容可能沒有留下。請先存成備份檔。"); showStatus(); return false; }
     markDriveChanged();
   }
   showStatus();
   return !blocked;
 }
 function showStatus() {
-  $("save-status").textContent = blocked ? "沒有自動儲存"
+  $("save-status").textContent = (blocked || writeFailed) ? "沒有自動儲存"
     : !hasContent(record) ? "還沒有內容" : `已存在這支手機 ${formatTime(record.savedAt)}`;
   $("backup-status").textContent = !hasContent(record) ? ""
     : record.backedUpAt ? `上次備份：${formatTime(record.backedUpAt)}` : "還沒有備份過。";
@@ -336,19 +337,28 @@ $("restore-file").addEventListener("change", async event => {
   const file = event.target.files[0];
   event.target.value = "";
   if (!file) return;
-  const parsed = parseRecord(await file.text());
+  let parsed;
+  try { parsed = parseRecord(await file.text()); }
+  catch { $("backup-message").textContent = "讀不到備份檔，沒有更動現在的紀錄。"; return; }
   if (!parsed) { $("backup-message").textContent = "這個檔案不是照顧隨身夾的備份，沒有更動現在的紀錄。"; return; }
   if (hasContent(record) && !confirm("還原會取代現在的全部紀錄，要繼續嗎？")) return;
+  const previous = record, wasBlocked = blocked;
   record = parsed; blocked = false;
-  save(); render();
-  $("backup-message").textContent = "已還原。";
+  if (!save()) {
+    record = previous; blocked = wasBlocked;
+    render();
+    $("backup-message").textContent = "沒有還原：無法儲存到這個瀏覽器，原本紀錄未更動；請保留備份檔。";
+    return;
+  }
+  render();
+  $("backup-message").textContent = "已還原並儲存到這個瀏覽器。";
 });
 $("print").addEventListener("click", () => window.print());
 window.addEventListener("beforeprint", () => { $("print-view").textContent = fullText(record); });
 $("clear").addEventListener("click", () => {
   if (!confirm("會刪除這支手機上的全部紀錄，無法復原。備份檔和 Google Drive 裡的檔案不受影響。確定刪除？")) return;
   try { store.clear(); setLink(null); } catch { $("backup-message").textContent = "無法刪除，請從瀏覽器設定清除網站資料。"; return; }
-  record = emptyRecord(); blocked = false;
+  record = emptyRecord(); blocked = false; writeFailed = false;
   warn(""); render(); renderDrive();
   $("backup-message").textContent = "已刪除。";
 });
