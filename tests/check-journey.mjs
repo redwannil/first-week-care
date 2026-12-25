@@ -169,10 +169,17 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   }
   assert.match(remoteTrial, /虛構練習[\s\S]*四行都在[\s\S]*夜間聯絡窗口待確認；阿青／離院前再問[\s\S]*還要向醫護確認[\s\S]*下一件事／誰接手／何時[\s\S]*代問交接＋完成/);
   assert.match(trial, /是不是九行[\s\S]*下一次用藥、119 緊急提醒/);
+  hasId(trial, 'backup-trial');
+  hasLink(trial, paths.trial, paths.trial + '#backup-trial');
+  const backupTrial = trial.match(/<section aria-labelledby="backup-trial">([\s\S]+?)<\/section>/)?.[1];
+  assert.ok(backupTrial, 'missing backup trial');
+  hasLink(backupTrial, paths.trial, 'https://redwannil.github.io/first-week-care/cards/care-log.html');
+  hasLink(backupTrial, paths.trial, paths.trial + '#feedback');
+  assert.match(backupTrial, /先不要清除舊紀錄[\s\S]*兩個全新、互相獨立的瀏覽器設定檔[\s\S]*虛構待確認[\s\S]*先停止，不要確認覆蓋[\s\S]*重新整理頁面[\s\S]*不用提供檔案或畫面截圖/);
   const feedback = trial.match(/<section aria-labelledby="feedback">([\s\S]+?)<\/section>/)?.[1];
   hasId(trial, 'feedback');
   hasLink(fullTrial, paths.trial, paths.trial + '#feedback');
-  assert.match(feedback, /第一晚三步／完整旅程／LINE[\s\S]*完整旅程，第 3 步[\s\S]*請勿附姓名、病歷、電話或截圖/);
+  assert.match(feedback, /第一晚三步／完整旅程／LINE[\s\S]*完整旅程，第 3 步[\s\S]*請勿附姓名、病歷、電話、備份檔或截圖/);
   hasLink(feedback, paths.trial, 'https://github.com/redwannil/first-week-care/issues');
   const observation = followUp.match(/<textarea id="home-note-text"[^>]*readonly>([^<]+)<\/textarea>/)?.[1];
   assert.deepEqual(observation?.split('\n'), ['大約什麼時候：＿＿', '我看到的變化：＿＿', '回診最想問：＿＿']);
