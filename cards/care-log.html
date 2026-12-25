@@ -401,6 +401,7 @@ function renderDrive(message) {
   if (link?.docUrl) $("drive-doc").href = link.docUrl;
   $("drive-sync").hidden = !link || (!link.dirty && !!link.syncedAt);
   $("drive-status").textContent = message ?? (!link ? ""
+    : link.docPending ? "上次的還原資料已存，閱讀文件尚未更新；後續修改仍需再存。請先保留本機備份，再重試。"
     : link.dirty || !link.syncedAt ? (getToken() ? "有新內容，還沒存到 Google Drive。" : "有新內容還沒存上去。按「存到 Google Drive」，可能需要重新登入。")
     : `已存到 Google Drive ${formatTime(link.syncedAt)}`);
 }
@@ -474,7 +475,16 @@ async function syncDrive() {
         const answer = hasContent(record) ? await choose(remote) : "drive";
         if (!answer) { message = "兩邊都沒有更動。之後可以再按「存到 Google Drive」。"; return; }
         if (answer === "drive") {
-          store.save(remote);
+          try { store.save(remote); }
+          catch {
+            writeFailed = true;
+            warn("無法儲存到這個瀏覽器，原本紀錄未更動。請先保留備份檔。");
+            showStatus();
+            message = "沒有還原：無法儲存到這個瀏覽器，兩邊紀錄未更動。請先保留備份檔。";
+            return;
+          }
+          writeFailed = false;
+          warn("");
           record = remote;
           render();
         }
@@ -485,11 +495,24 @@ async function syncDrive() {
     const snapshot = JSON.stringify(record, null, 2), text = docText(record);
     const title = "照顧紀錄" + (record.fields.who?.trim() ? "｜" + record.fields.who.trim() : "");
     const data = await put(link.dataId, {name: "照顧隨身夾還原資料（請勿刪除）.json", mimeType: "application/json", appProperties: {careLog: "data"}}, "application/json", snapshot);
-    Object.assign(link, {dataId: data.id, rev: data.headRevisionId, dirty: true});
+    Object.assign(link, {dataId: data.id, rev: data.headRevisionId, dirty: true, docPending: true});
     if (!getLink()) return;
     setLink(link);
-    const doc = await put(link.docId, {name: title, mimeType: "application/vnd.google-apps.document", appProperties: {careLog: "doc"}}, "text/plain", text);
-    Object.assign(link, {docId: doc.id, docUrl: doc.webViewLink, dirty: changes !== version, syncedAt: new Date().toISOString()});
+    let doc;
+    try {
+      doc = await put(link.docId, {name: title, mimeType: "application/vnd.google-apps.document", appProperties: {careLog: "doc"}}, "text/plain", text);
+    } catch (error) {
+      // JSON 已成功寫入，保留它的 ID 和 revision。閱讀文件失敗不等於還原資料遺失。
+      if (error.status === 401) sessionStorage.removeItem(TOKEN_KEY);
+      if (error.status === 404 && getLink()) {
+        link.docUrl = null;
+        setLink(link);
+      }
+      message = "還原資料已存到 Google Drive，但閱讀文件尚未更新。請先保留本機備份，"
+        + (error.status === 401 ? "重新登入再試。" : error.status === 404 ? "確認閱讀文件仍可存取，再重試。" : "稍後再試。");
+      return;
+    }
+    Object.assign(link, {docId: doc.id, docUrl: doc.webViewLink, dirty: changes !== version, docPending: false, syncedAt: new Date().toISOString()});
     if (!getLink()) return;
     setLink(link);
     if (link.dirty) syncTimer = setTimeout(syncDrive, 3000);
