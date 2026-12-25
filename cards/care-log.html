@@ -43,9 +43,11 @@ dialog{width:min(100% - 2rem,36rem);border:0;border-radius:.9rem;padding:1.1rem;
 <main class="wrap">
 <noscript><p class="card warn">這一頁需要開啟 JavaScript 才能記錄。也可以改用<a href="https://telemed.tw/tools/first-week-care">不用填寫的照顧卡</a>。</p></noscript>
 <section class="card warn" id="line-warning" hidden>
-<h2>先換到手機瀏覽器再填</h2>
-<p>你現在是在 LINE 裡面開啟。在這裡填的內容，之後用 Safari 或 Chrome 會看不到。</p>
+<h2>從 LINE 外開前，先檢查紀錄</h2>
+<p>如果還沒填資料，可以先用 Safari 或 Chrome 開啟再填。從 LINE 外開不會自動帶著這裡的紀錄。</p>
+<p><strong>已經填過？</strong>先在這個 LINE 頁面<a href="#local-backup">存成備份檔</a>，確認 JSON 已在手機的「檔案／下載」中，再外開。若找不到檔案，先保留原頁，不要清除或覆蓋紀錄。</p>
 <p><a class="button" id="open-external">用手機瀏覽器開啟</a></p>
+<p class="hint">到外部瀏覽器後，先確認沒有其他紀錄，才從備份檔還原；有既有紀錄先不要覆蓋。需要查舊紀錄時，先回原本的 LINE 對話開啟原頁。</p>
 </section>
 <p class="card warn" id="storage-warning" role="alert" hidden></p>
 <div id="app" hidden>
@@ -57,7 +59,7 @@ dialog{width:min(100% - 2rem,36rem);border:0;border-radius:.9rem;padding:1.1rem;
 <div id="drive-off">
 <p>換手機也不會不見，還能用 Google 的分享功能讓家人看同一份。不連結也可以照常使用。</p>
 <p class="hint">會在你的 Google Drive 放兩個檔案：一份看得懂的文件，一份還原用的資料。這一頁看不到你 Drive 裡的其他檔案。</p>
-<p id="drive-in-line" hidden>在 LINE 裡面不能登入 Google，請先按上方「用手機瀏覽器開啟」。</p>
+<p id="drive-in-line" hidden>在 LINE 裡不能登入 Google；如果已填過資料，先確認備份檔已存好，再按上方「用手機瀏覽器開啟」。</p>
 <div class="row"><button type="button" class="primary" id="drive-connect">連結我的 Google Drive</button></div>
 </div>
 <div id="drive-on" hidden>
@@ -67,7 +69,7 @@ dialog{width:min(100% - 2rem,36rem);border:0;border-radius:.9rem;padding:1.1rem;
 </div>
 <p id="drive-status" role="status"></p>
 </section>
-<section class="card">
+<section class="card" id="local-backup">
 <h2>備份這份紀錄</h2>
 <p>內容存在這支手機的這個瀏覽器，不會傳到 Telemed.tw。換手機、清除瀏覽資料，或很久沒開，都可能不見。</p>
 <p id="backup-status"></p>

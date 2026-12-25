@@ -7,6 +7,10 @@ assert.match(html, /Content-Security-Policy" content="default-src 'none';/, 'pag
 assert.deepEqual(html.match(/connect-src [^;]*/g), ['connect-src https://www.googleapis.com'], 'only Google Drive may be contacted');
 assert.doesNotMatch(html, /<script[^>]+src=/, 'no external scripts');
 assert.equal(html.match(/googleapis\.com\/auth\/[\w.]+/g).join(), 'googleapis.com/auth/drive.file', 'request only per-file access');
+const lineWarning = html.match(/<section[^>]+id="line-warning"[^>]*>([\s\S]+?)<\/section>/)?.[1];
+assert.ok(lineWarning, 'LINE warning exists');
+assert.match(lineWarning, /外開不會自動帶著這裡的紀錄[\s\S]*已經填過[\s\S]*href="#local-backup"[\s\S]*確認 JSON 已在手機的「檔案／下載」中，再外開[\s\S]*先保留原頁[\s\S]*id="open-external"[\s\S]*有既有紀錄先不要覆蓋/);
+assert.match(html, /id="local-backup"[\s\S]*id="backup"[\s\S]*id="restore"/);
 const core = html.match(/<script id="care-log-core">([\s\S]*?)<\/script>/)[1];
 const c = runInNewContext(core + ';({FIELDS, STAGES, LOG, emptyRecord, parseRecord, stageText, fullText, contentKey, docText, parseAuth, multipart})', {URLSearchParams});
 const same = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), b);
