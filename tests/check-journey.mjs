@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
+import {readFileSync} from 'node:fs';
 
 const paths = {
   hub: '/tools/first-week-care',
@@ -177,6 +178,12 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(backupTrial, paths.trial, paths.trial + '#feedback');
   hasId(trial, 'line-backup');
   hasId(trial, 'drive-backup');
+  hasId(trial, 'backup-sample');
+  const samplePath = '/tools/care-log-fictional.json';
+  hasLink(backupTrial, paths.trial, samplePath);
+  const sample = await read(samplePath, 'application/json');
+  assert.deepEqual(sample, readFileSync(new URL('./fixtures/care-log-fictional.json', import.meta.url)));
+  assert.match(backupTrial, /全新、沒有既有紀錄[\s\S]*虛構待確認：夜間窗口[\s\S]*虛構分工：待確認[\s\S]*虛構觀察（測試用）[\s\S]*虛構草稿（未送出）/);
   assert.match(backupTrial, /閱讀用 Google 文件與還原用 JSON 是兩個檔案[\s\S]*不代表還原資料也遺失[\s\S]*不要刪除雲端還原資料/);
   assert.match(backupTrial, /原本的 LINE 對話開舊頁[\s\S]*同一個 LINE 頁面按「存成備份檔」[\s\S]*「檔案／下載」，再用 Safari 或 Chrome[\s\S]*不會自動搬紀錄[\s\S]*先保留原頁[\s\S]*目前尚未用實體手機驗證/);
   assert.match(backupTrial, /先不要清除舊紀錄[\s\S]*兩個全新、互相獨立的瀏覽器設定檔[\s\S]*虛構待確認[\s\S]*先停止，不要確認覆蓋[\s\S]*重新整理頁面[\s\S]*不用提供檔案或畫面截圖/);

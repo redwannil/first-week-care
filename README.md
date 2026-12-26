@@ -13,6 +13,8 @@
 
 **原型｜[照顧隨身夾](cards/care-log.html)**：把出院到第一次回診的提問和紀錄合成一頁，內容存在使用者自己的瀏覽器。[試用網址](https://redwannil.github.io/first-week-care/cards/care-log.html)。用 `node tests/check-care-log.mjs` 檢查。另可執行 `node tests/check-care-log-restore.mjs`，用虛構資料模擬跨瀏覽器儲存區的 JSON 匯出、還原、重新載入，以及無法讀檔、無法儲存或取消覆蓋。這不是實體手機或 Google Drive 測試。 另有 `node tests/check-care-log-drive.mjs` 使用虛構 Drive 回應，區分本機寫入被拒絕和 JSON 成功但閱讀文件失敗；確認保留還原資料連結。不是實際 Drive 帳號測試。 [搬移前的備份檢查](https://telemed.tw/tools/try-first-week#backup-trial)：舊紀錄保留；[原本在 LINE 裡填過？](https://telemed.tw/tools/try-first-week#line-backup)先在原頁確認備份，再外開。兩個空白瀏覽器設定檔用虛構資料測試，不上傳備份；Telemed.tw 新版尚未上線。可選擇連結使用者自己的 Google Drive：在檔案裡填入 `GOOGLE_CLIENT_ID` 才會出現，並在 Google Cloud 把頁面的完整網址登記為「已授權的重新導向 URI」。
 
+**還原練習資料：** [虛構測試 JSON](tests/fixtures/care-log-fictional.json) ／ [下載與預期結果](https://telemed.tw/tools/try-first-week#backup-sample)。只在全新、空白的瀏覽器設定檔使用；不需 Google Drive，不要覆蓋任何既有紀錄。原始測試檔為虛構文字，CC BY 4.0。
+
 **想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可從出院試到回診後交接](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。也可以[用手機從 LINE 選一張交接模板，試跳轉和複製](https://telemed.tw/tools/try-first-week#line-check)，或[直接試接送改時間的訊息](https://telemed.tw/tools/try-first-week#line-pickup)、[試代問接到第一晚](https://telemed.tw/tools/try-first-week#remote-trial)，只用空白範本和虛構練習。
 
 歡迎在 Issues 告訴我們哪個字不好懂、哪格用不上、哪個連結失效；也可提交 Pull Request。

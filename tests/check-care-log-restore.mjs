@@ -50,7 +50,14 @@ function page(storage, options = {}) {
 const key = 'telemed-care-log';
 const oldStore = new Map(), newStore = new Map();
 const old = page(oldStore);
-const synthetic = {version:1, stage:'home', fields:{who:'測試人物', pending:'虛構待確認'}, log:[{at:'2026-01-01T01:00:00Z',text:'虛構觀察'}], draft:'未送出的虛構草稿'};
+const fixture = readFileSync(new URL('./fixtures/care-log-fictional.json', import.meta.url), 'utf8');
+const synthetic = JSON.parse(fixture);
+// Use the exact published sample as an import into a fresh, isolated store.
+const sampleStore = new Map(), sample = page(sampleStore);
+await sample.restore({text: async () => fixture});
+assert.match(sample.receipt(), /已還原並儲存/);
+const sampleReload = JSON.parse(page(sampleStore).c.current());
+for (const field of ['stage','fields','log','draft']) assert.deepEqual(sampleReload[field], synthetic[field]);
 assert.equal(old.c.setRecord(JSON.stringify(synthetic)), true);
 const backup = await old.backup();
 const fresh = page(newStore);
