@@ -73,6 +73,12 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasId(backup, 'outside-help');
   hasLink(backup, paths.backup, 'https://1966.gov.tw/LTC/cp-6455-86147-207.html');
   hasId(backup, 'help-relay');
+  hasId(backup, 'rest-shift');
+  hasLink(hub, paths.hub, paths.backup + '#rest-shift');
+  const rest = backup.match(/<details id="rest-shift" open>([\s\S]+?)<\/details>/)?.[1];
+  assert.ok(rest, 'missing no-script rest-shift panel');
+  assert.match(rest, /<textarea id="rest" rows="9" readonly>[\s\S]*從＿＿點到＿＿點[\s\S]*結束時請跟我確認交回[\s\S]*能接／不能接／可改成＿＿[\s\S]*待確認[\s\S]*到場並確認交接/);
+  hasLink(backup, paths.backup, paths.backup + '#rest-shift');
   hasId(backup, 'handoff-return');
   const relay = backup.match(/<details id="help-relay" open>([\s\S]+?)<\/details>/)?.[1];
   assert.ok(relay, 'missing expandable family coordination panel');
