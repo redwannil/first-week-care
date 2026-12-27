@@ -179,6 +179,11 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasId(trial, 'line-backup');
   hasId(trial, 'drive-backup');
   hasId(trial, 'backup-sample');
+  hasId(trial, 'backup-invalid');
+  const invalid = trial.match(/<div id="backup-invalid" class="example">([\s\S]+?)<\/div>/)?.[1];
+  assert.ok(invalid, 'missing malformed backup guidance');
+  assert.match(invalid, /保留原本的紀錄和 JSON 檔[\s\S]*拒絕整份匯入[\s\S]*不要上傳 JSON[\s\S]*尚未完成實體手機選檔測試/);
+  hasLink(invalid, paths.trial, 'https://github.com/redwannil/first-week-care/blob/main/tests/check-care-log-restore.mjs');
   const samplePath = '/tools/care-log-fictional.json';
   hasLink(backupTrial, paths.trial, samplePath);
   const sample = await read(samplePath, 'application/json');

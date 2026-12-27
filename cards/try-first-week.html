@@ -87,6 +87,11 @@ section{background:white;border:1px solid #c6d6ca;border-radius:.8rem;padding:1r
 </ol>
 <p>這是原型的虛構還原練習，並非 Telemed.tw 新版或實體 LINE 測試。</p>
 </div>
+<div id="backup-invalid" class="example">
+<p><strong>還原時顯示「格式有誤」？</strong>先保留原本的紀錄和 JSON 檔，不要刪除、清空手機或自行改寫備份內容。若原本的頁面仍能開啟，可在同一個瀏覽器重新產生一份備份，確認下載完成。</p>
+<p>新版原型若遇到損壞的照顧欄位、觀察紀錄或草稿，會拒絕整份匯入，不會只留下一部分卻顯示成功。若原本的紀錄讀不出來，還原前也會詢問是否取代舊資料。<a href="https://github.com/redwannil/first-week-care/blob/main/tests/check-care-log-restore.mjs">開發者：虛構資料的還原防護測試</a>。</p>
+<p>只回報「格式有誤」或「原本紀錄讀不出來」即可，不要上傳 JSON。此防護以程式模擬驗證，尚未完成實體手機選檔測試。</p>
+</div>
 <p id="drive-backup"><strong>若之前用過原型的 Google Drive：</strong>閱讀用 Google 文件與還原用 JSON 是兩個檔案。閱讀文件無法開啟或更新，不代表還原資料也遺失；先保留原本的本機紀錄與備份檔，不要刪除雲端還原資料。若要回報問題，只說哪個檔案類型失敗，不提供任何檔案。</p>
 <p>這只驗證原型本機備份，不需要登入 Google 或連結 Drive，不代表 Telemed.tw 新版已上線。<a href="#feedback">回報第一個卡點</a>，不用提供檔案或畫面截圖。</p>
 </section>

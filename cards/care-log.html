@@ -152,12 +152,21 @@ const formatTime = iso => {
 function parseRecord(text) {
   let raw;
   try { raw = JSON.parse(text); } catch { return null; }
-  if (!raw || raw.version !== 1 || !raw.fields || typeof raw.fields !== "object" || !Array.isArray(raw.log)) return null;
+  if (!raw || raw.version !== 1 || !raw.fields || typeof raw.fields !== "object" || Array.isArray(raw.fields) || !Array.isArray(raw.log)) return null;
   const isTime = v => typeof v === "string" && !Number.isNaN(Date.parse(v));
   const record = emptyRecord();
-  for (const key of Object.keys(FIELDS)) if (typeof raw.fields[key] === "string") record.fields[key] = raw.fields[key];
-  record.log = raw.log.filter(e => e && typeof e.text === "string" && isTime(e.at)).map(e => ({at: e.at, text: e.text}));
-  if (typeof raw.draft === "string") record.draft = raw.draft;
+  // 已知欄位、觀察或草稿若損壞，整份拒絕；不能靜默刪掉一部分後顯示成功。
+  for (const key of Object.keys(FIELDS)) {
+    if (!Object.hasOwn(raw.fields, key)) continue;
+    if (typeof raw.fields[key] !== "string") return null;
+    record.fields[key] = raw.fields[key];
+  }
+  if (raw.log.some(e => !e || typeof e.text !== "string" || !isTime(e.at))) return null;
+  record.log = raw.log.map(e => ({at: e.at, text: e.text}));
+  if (Object.hasOwn(raw, "draft")) {
+    if (typeof raw.draft !== "string") return null;
+    record.draft = raw.draft;
+  }
   if (STAGES.some(s => s.id === raw.stage)) record.stage = raw.stage;
   if (isTime(raw.savedAt)) record.savedAt = raw.savedAt;
   if (isTime(raw.backedUpAt)) record.backedUpAt = raw.backedUpAt;
@@ -342,8 +351,9 @@ $("restore-file").addEventListener("change", async event => {
   let parsed;
   try { parsed = parseRecord(await file.text()); }
   catch { $("backup-message").textContent = "讀不到備份檔，沒有更動現在的紀錄。"; return; }
-  if (!parsed) { $("backup-message").textContent = "這個檔案不是照顧隨身夾的備份，沒有更動現在的紀錄。"; return; }
-  if (hasContent(record) && !confirm("還原會取代現在的全部紀錄，要繼續嗎？")) return;
+  if (!parsed) { $("backup-message").textContent = "這個檔案不是照顧隨身夾的備份，或內容格式有誤，沒有更動現在的紀錄。請保留原檔。"; return; }
+  if (blocked && !confirm("原本的紀錄無法讀取；還原可能取代舊資料，確定要繼續嗎？")) return;
+  if (!blocked && hasContent(record) && !confirm("還原會取代現在的全部紀錄，要繼續嗎？")) return;
   const previous = record, wasBlocked = blocked;
   record = parsed; blocked = false;
   if (!save()) {

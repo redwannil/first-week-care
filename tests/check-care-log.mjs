@@ -33,10 +33,18 @@ record.draft = '打到一半';
 assert.doesNotMatch(c.stageText(record, 'home'), /打到一半/, 'unfinished note is kept but not sent');
 same(c.parseRecord(JSON.stringify(record)), JSON.parse(JSON.stringify(record)));
 for (const bad of ['', '{', 'null', '[]', '{"version":2,"fields":{},"log":[]}', '{"version":1,"fields":{}}']) assert.equal(c.parseRecord(bad), null);
-const cleaned = c.parseRecord('{"version":1,"stage":"x","fields":{"meds":5,"day":"a","zzz":"b"},"log":[{"text":"no time"},null]}');
+// Unknown v1 fields and missing optional metadata stay compatible; damaged known content is rejected.
+const cleaned = c.parseRecord('{"version":1,"stage":"x","fields":{"day":"a","zzz":"b"},"log":[]}');
 same(cleaned.fields, {day: 'a'});
 same(cleaned.log, []);
 assert.equal(cleaned.stage, 'ward');
+for (const damaged of [
+  {...record,fields:[]},
+  {...record,fields:{day:"a",meds:5}},
+  {...record,log:[...record.log,{text:"no time"}]},
+  {...record,log:[null]},
+  {...record,draft:42},
+]) assert.equal(c.parseRecord(JSON.stringify(damaged)), null, "never silently discard damaged known content");
 const other = c.parseRecord(JSON.stringify({...record, stage: 'after', savedAt: '2026-01-03T00:00:00.000Z'}));
 assert.equal(c.contentKey(record), c.contentKey(other), 'time and stage are not content');
 other.fields.meds = '不同';

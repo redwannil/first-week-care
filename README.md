@@ -15,6 +15,8 @@
 
 **還原練習資料：** [虛構測試 JSON](tests/fixtures/care-log-fictional.json) ／ [下載與預期結果](https://telemed.tw/tools/try-first-week#backup-sample)。只在全新、空白的瀏覽器設定檔使用；不需 Google Drive，不要覆蓋任何既有紀錄。原始測試檔為虛構文字，CC BY 4.0。 [手機志工五分鐘測試](https://telemed.tw/tools/try-first-week#line-transfer-trial) 分別回報 LINE 匯出、外部瀏覽器匯入與重載；公開練習檔只是匯入控制組，不能當作 LINE 匯出通過。
 
+**備份檔格式有誤？** [處理方式](https://telemed.tw/tools/try-first-week#backup-invalid)：保留原檔；已知欄位、觀察、草稿格式損壞時整份拒絕，不會靜默遺漏資料。還原無法讀取的舊紀錄也需明確確認。虛構資料模擬測試已涵蓋；不代表實體手機選檔通過。
+
 **想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可從出院試到回診後交接](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。也可以[用手機從 LINE 選一張交接模板，試跳轉和複製](https://telemed.tw/tools/try-first-week#line-check)，或[直接試接送改時間的訊息](https://telemed.tw/tools/try-first-week#line-pickup)、[試代問接到第一晚](https://telemed.tw/tools/try-first-week#remote-trial)，只用空白範本和虛構練習。
 
 歡迎在 Issues 告訴我們哪個字不好懂、哪格用不上、哪個連結失效；也可提交 Pull Request。

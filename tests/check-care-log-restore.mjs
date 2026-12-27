@@ -20,6 +20,7 @@ function page(storage, options = {}) {
   };
   let file;
   let dirtyCount = 0;
+  let confirmCount = 0;
   const c = runInNewContext(core + '\n' + ui + `
     function markDriveChanged() { noteDirty(); }
     function setLink() {}
@@ -39,11 +40,11 @@ function page(storage, options = {}) {
       setItem(key, value) { if (options.failWrite) throw Error('quota'); storage.set(key, value); },
       removeItem: key => storage.delete(key),
     },
-    confirm: () => options.confirm ?? true,
+    confirm: () => {confirmCount++; return options.confirm ?? true;},
     noteDirty: () => dirtyCount++,
   });
   return {c, status: () => getNode('save-status').textContent, receipt: () => getNode('backup-message').textContent,
-    warning: () => getNode('storage-warning').textContent, dirty: () => dirtyCount,
+    warning: () => getNode('storage-warning').textContent, dirty: () => dirtyCount, confirmations: () => confirmCount,
     async backup() {handlers['backup:click'](); return file && file.text();},
     async restore(file) { await handlers['restore-file:change']({target: {files: [file], value: 'synthetic'}}); }};
 }
@@ -80,6 +81,25 @@ await bad.restore({text: async () => '{'});
 assert.match(bad.receipt(), /不是照顧隨身夾的備份/);
 assert.equal(newStore.get(key), before);
 assert.equal(bad.dirty(), 0);
+// A partly damaged file must not import only its surviving pieces or prompt to replace data.
+for (const damaged of [
+  {...synthetic,fields:[]},
+  {...synthetic,fields:{...synthetic.fields,pending:99}},
+  {...synthetic,log:[...synthetic.log,{text:'虛構缺少時間'}]},
+  {...synthetic,draft:7},
+]) {
+  await bad.restore({text: async () => JSON.stringify(damaged)});
+  assert.match(bad.receipt(), /內容格式有誤.*沒有更動.*保留原檔/);
+  assert.equal(newStore.get(key), before);
+  assert.equal(bad.dirty(), 0);
+  assert.equal(bad.confirmations(), 0);
+}
+const unreadableStore = new Map([[key,'{broken']]);
+const unreadable = page(unreadableStore,{confirm:false});
+await unreadable.restore({text: async () => backup});
+assert.equal(unreadable.confirmations(), 1, 'unreadable previous record still requires confirmation');
+assert.equal(unreadableStore.get(key),'{broken');
+assert.equal(unreadable.dirty(),0);
 const cancel = page(newStore,{confirm:false});
 await cancel.restore({text: async () => backup});
 assert.equal(newStore.get(key), before);
