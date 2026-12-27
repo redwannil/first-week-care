@@ -187,6 +187,15 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.match(backupTrial, /閱讀用 Google 文件與還原用 JSON 是兩個檔案[\s\S]*不代表還原資料也遺失[\s\S]*不要刪除雲端還原資料/);
   assert.match(backupTrial, /原本的 LINE 對話開舊頁[\s\S]*同一個 LINE 頁面按「存成備份檔」[\s\S]*「檔案／下載」，再用 Safari 或 Chrome[\s\S]*不會自動搬紀錄[\s\S]*先保留原頁[\s\S]*目前尚未用實體手機驗證/);
   assert.match(backupTrial, /先不要清除舊紀錄[\s\S]*兩個全新、互相獨立的瀏覽器設定檔[\s\S]*虛構待確認[\s\S]*先停止，不要確認覆蓋[\s\S]*重新整理頁面[\s\S]*不用提供檔案或畫面截圖/);
+  hasId(trial, 'line-transfer-trial');
+  hasLink(trial, paths.trial, paths.trial + '#line-transfer-trial');
+  const deviceTrial = trial.match(/<section aria-labelledby="line-transfer-trial">([\s\S]+?)<\/section>/)?.[1];
+  assert.ok(deviceTrial, 'missing phone transfer trial');
+  hasLink(deviceTrial, paths.trial, 'https://redwannil.github.io/first-week-care/cards/care-log.html');
+  hasLink(deviceTrial, paths.trial, paths.trial + '#backup-sample');
+  hasLink(deviceTrial, paths.trial, paths.trial + '#feedback');
+  assert.match(deviceTrial, /沒有既有照顧紀錄[\s\S]*虛構 LINE 觀察[\s\S]*虛構 LINE 草稿[\s\S]*確認手機的「檔案／下載」[\s\S]*若出現覆蓋確認，停止[\s\S]*重新整理[\s\S]*不算 LINE 匯出成功/);
+  assert.match(deviceTrial, /LINE 匯出：成功／失敗／未試[\s\S]*外部瀏覽器匯入：成功／失敗／未試[\s\S]*重新整理後[\s\S]*手機實測結果尚待回饋/);
   const feedback = trial.match(/<section aria-labelledby="feedback">([\s\S]+?)<\/section>/)?.[1];
   hasId(trial, 'feedback');
   hasLink(fullTrial, paths.trial, paths.trial + '#feedback');

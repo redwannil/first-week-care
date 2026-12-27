@@ -24,7 +24,7 @@ section{background:white;border:1px solid #c6d6ca;border-radius:.8rem;padding:1r
 <p class="label">照顧第一週 · 公開試用</p>
 <h1>三分鐘試用：交接模板好找嗎？</h1>
 <p>想像你剛把家人接回家，今天晚上要把下一件事交給別人。用空白範本試就好，不用填任何真實資料。</p>
-<p><a href="#line-check">手邊有手機？用 LINE 試任一張交接模板</a>。<a href="#remote-trial">不在醫院？試代問接到第一晚</a>。<a href="#backup-trial">已用過隨身夾原型？搬移前的備份檢查</a>。</p>
+<p><a href="#line-check">手邊有手機？用 LINE 試任一張交接模板</a>。<a href="#remote-trial">不在醫院？試代問接到第一晚</a>。<a href="#backup-trial">已用過隨身夾原型？搬移前的備份檢查</a>。<a href="#line-transfer-trial">有 iPhone 或 Android？五分鐘試 LINE 備份移轉</a>。</p>
 <section aria-labelledby="walk">
 <h2 id="walk">試三步，卡住就可以停</h2>
 <ol>
@@ -90,9 +90,22 @@ section{background:white;border:1px solid #c6d6ca;border-radius:.8rem;padding:1r
 <p id="drive-backup"><strong>若之前用過原型的 Google Drive：</strong>閱讀用 Google 文件與還原用 JSON 是兩個檔案。閱讀文件無法開啟或更新，不代表還原資料也遺失；先保留原本的本機紀錄與備份檔，不要刪除雲端還原資料。若要回報問題，只說哪個檔案類型失敗，不提供任何檔案。</p>
 <p>這只驗證原型本機備份，不需要登入 Google 或連結 Drive，不代表 Telemed.tw 新版已上線。<a href="#feedback">回報第一個卡點</a>，不用提供檔案或畫面截圖。</p>
 </section>
+<section aria-labelledby="line-transfer-trial">
+<h2 id="line-transfer-trial">五分鐘手機試用：LINE 的紀錄帶得走嗎？</h2>
+<p>協助測試者：用 iPhone 或 Android，測試原型在 LINE 裡記錄後能否轉到手機瀏覽器。不需登入 Google，也不用真的傳給別人；只在 LINE 和外部瀏覽器都沒有既有照顧紀錄時試用。</p>
+<ol>
+<li><strong>LINE 內填寫。</strong>把<a href="https://redwannil.github.io/first-week-care/cards/care-log.html">隨身夾原型網址</a>複製到自己的私人記事聊天，從 LINE 裡開啟。若已經有紀錄，停止試用，不清除舊資料。切到「剛回到家」，輸入「虛構 LINE 觀察」，按「記一筆」；再輸入「虛構 LINE 草稿」，這次不按「記一筆」。</li>
+<li><strong>確認下載。</strong>同一頁按「存成備份檔」，確認手機的「檔案／下載」可以找到剛才的 JSON。若找不到，先停在這一步並保留原頁；不要直接外開當作已搬移。</li>
+<li><strong>外開與還原。</strong>用「用手機瀏覽器開啟」（或手機自己的開啟方式）到 Safari／Chrome。確認外部瀏覽器沒有既有紀錄，按「從備份檔還原」選剛才從 LINE 下載的 JSON；若出現覆蓋確認，停止。</li>
+<li><strong>重新整理。</strong>確認「剛回到家」、「虛構 LINE 觀察」、「虛構 LINE 草稿」都還在，再切到「快要回診」，確認觀察與草稿仍在。</li>
+</ol>
+<p><strong>如果第 2 步卡住：</strong>可另用空白外部瀏覽器試<a href="#backup-sample">公開的虛構 JSON 練習檔</a>，但這只能驗證匯入，不算 LINE 匯出成功；兩種結果分開回報。</p>
+<p class="example"><strong>回報格式：</strong>iPhone／Android｜LINE 匯出：成功／失敗／未試｜外部瀏覽器匯入：成功／失敗／未試｜重新整理後：觀察與草稿皆在／缺少哪項／未試｜第一個卡點。若另試公開練習檔，標記「練習檔」即可。</p>
+<p>只把這句回給邀請你的人，或<a href="#feedback">回報第一個卡點</a>。請勿提供實際紀錄、備份檔或截圖。手機實測結果尚待回饋。</p>
+</section>
 <section aria-labelledby="feedback">
 <h2 id="feedback">一句話就能幫忙</h2>
-<p>試的是哪條路線（第一晚三步／完整旅程／LINE，請註明試哪一張／代問交接／隨身夾虛構備份）｜第幾步｜預期看到什麼｜實際發生什麼。手機或瀏覽器可選填；全部順利也可以只寫「路線＋完成」。</p>
+<p>試的是哪條路線（第一晚三步／完整旅程／LINE，請註明試哪一張／代問交接／隨身夾虛構備份／LINE 備份移轉）｜第幾步｜預期看到什麼｜實際發生什麼。手機或瀏覽器可選填；全部順利也可以只寫「路線＋完成」。</p>
 <p class="example"><strong>虛構回報：</strong>完整旅程，第 3 步｜預期貼出三行空白範本｜自動複製貼出空白，長按手動複製後才貼出三行（手機瀏覽器）。</p>
 <p>可以把這一句回給邀請你試用的人；有 GitHub 帳號也可留在公開 Issues。請勿附姓名、病歷、電話、備份檔或截圖。</p>
 <a class="action" href="https://github.com/redwannil/first-week-care/issues">前往公開 GitHub Issues</a>
