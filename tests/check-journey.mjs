@@ -74,6 +74,11 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(backup, paths.backup, 'https://1966.gov.tw/LTC/cp-6455-86147-207.html');
   hasId(backup, 'help-relay');
   hasId(backup, 'rest-shift');
+  hasId(backup, 'week-plan');
+  const weekPlanPath = '/tools/caregiver-week-plan.pdf';
+  hasLink(backup, paths.backup, weekPlanPath);
+  const weekPlan = await read(weekPlanPath, 'application/pdf');
+  assert.ok(weekPlan.equals(readFileSync(new URL('../print/caregiver-week-plan.pdf', import.meta.url))), 'published caregiver plan must equal the open-source PDF');
   hasLink(hub, paths.hub, paths.backup + '#rest-shift');
   const rest = backup.match(/<details id="rest-shift" open>([\s\S]+?)<\/details>/)?.[1];
   assert.ok(rest, 'missing no-script rest-shift panel');

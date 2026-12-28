@@ -9,7 +9,7 @@
 - [回家第一晚 A4 交接單](print/first-night-handoff.pdf)・[可編輯文字](cards/first-night.md)・[下載純文字空白版](https://telemed.tw/tools/first-night-handoff.txt)（[原檔](cards/first-night-handoff.txt)）・[手機可複製模板](https://telemed.tw/tools/handoff-example#copy-handoff)
 - [第一次回診準備卡](https://telemed.tw/tools/first-follow-up)・[在家觀察三行範本](https://telemed.tw/tools/first-follow-up#home-note)・[回診後可複製的交接模板](https://telemed.tw/tools/first-follow-up#after-visit)
 - [從出院到回診後的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
-- [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)・[還沒人接手時，直接開分工邀請](https://telemed.tw/tools/caregiver-backup#help-relay)・[休息交班邀請](https://telemed.tw/tools/caregiver-backup#rest-shift)：確認一段時間、能接的事與交回時間。
+- [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)・[還沒人接手時，直接開分工邀請](https://telemed.tw/tools/caregiver-backup#help-relay)・[休息交班邀請](https://telemed.tw/tools/caregiver-backup#rest-shift)：確認一段時間、能接的事與交回時間。・[本週後援安排表 A4](https://telemed.tw/tools/caregiver-week-plan.pdf)（[PDF 原檔](print/caregiver-week-plan.pdf)／[產生程式](print/build-caregiver-week-plan.py)）：七個分工空格，未答應先記待確認。
 
 **原型｜[照顧隨身夾](cards/care-log.html)**：把出院到第一次回診的提問和紀錄合成一頁，內容存在使用者自己的瀏覽器。[試用網址](https://redwannil.github.io/first-week-care/cards/care-log.html)。用 `node tests/check-care-log.mjs` 檢查。另可執行 `node tests/check-care-log-restore.mjs`，用虛構資料模擬跨瀏覽器儲存區的 JSON 匯出、還原、重新載入，以及無法讀檔、無法儲存或取消覆蓋。這不是實體手機或 Google Drive 測試。 另有 `node tests/check-care-log-drive.mjs` 使用虛構 Drive 回應，區分本機寫入被拒絕和 JSON 成功但閱讀文件失敗；確認保留還原資料連結。不是實際 Drive 帳號測試。 [搬移前的備份檢查](https://telemed.tw/tools/try-first-week#backup-trial)：舊紀錄保留；[原本在 LINE 裡填過？](https://telemed.tw/tools/try-first-week#line-backup)先在原頁確認備份，再外開。兩個空白瀏覽器設定檔用虛構資料測試，不上傳備份；Telemed.tw 新版尚未上線。可選擇連結使用者自己的 Google Drive：在檔案裡填入 `GOOGLE_CLIENT_ID` 才會出現，並在 Google Cloud 把頁面的完整網址登記為「已授權的重新導向 URI」。
 
@@ -51,7 +51,7 @@ python print/build-first-week-guide.py --font /path/to/NotoSansCJK-Regular.ttc
 
 輸出 `print/first-week-guide.pdf`。卡片只列工具入口，不要求填寫姓名或照護資料。
 
-回家第一晚 A4 交接單用 `print/build-first-night-handoff.py` 重做，參數相同，輸出 `print/first-night-handoff.pdf`。
+回家第一晚 A4 交接單用 `print/build-first-night-handoff.py` 重做，參數相同，輸出 `print/first-night-handoff.pdf`。本週後援安排表用 `python print/build-caregiver-week-plan.py --font /path/to/NotoSansCJK-Regular.ttc` 重做。
 
 ## 插畫
 [藍色資料夾三格插畫](assets/first-week-handoff-v1.webp)是 AI 輔助生成的虛構情境，未使用實際病人資料；可讀文字和步驟保留在 HTML。就本專案持有的權利，插畫依下方的 CC BY 4.0 條件提供。
