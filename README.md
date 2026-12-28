@@ -51,7 +51,7 @@ python print/build-first-week-guide.py --font /path/to/NotoSansCJK-Regular.ttc
 
 輸出 `print/first-week-guide.pdf`。卡片只列工具入口，不要求填寫姓名或照護資料。
 
-回家第一晚 A4 交接單用 `print/build-first-night-handoff.py` 重做，參數相同，輸出 `print/first-night-handoff.pdf`。本週後援安排表用 `python print/build-caregiver-week-plan.py --font /path/to/NotoSansCJK-Regular.ttc` 重做。
+回家第一晚 A4 交接單用 `print/build-first-night-handoff.py` 重做，參數相同，輸出 `print/first-night-handoff.pdf`。本週後援安排表用 `python print/build-caregiver-week-plan.py --font /path/to/NotoSansCJK-Regular.ttc` 重做。 用 `python tests/check-caregiver-week-plan.py` 驗證單頁 A4、七格與頁底可點擊的休息交班網址；不等於實體手機或列印測試。
 
 ## 插畫
 [藍色資料夾三格插畫](assets/first-week-handoff-v1.webp)是 AI 輔助生成的虛構情境，未使用實際病人資料；可讀文字和步驟保留在 HTML。就本專案持有的權利，插畫依下方的 CC BY 4.0 條件提供。

@@ -75,6 +75,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasId(backup, 'help-relay');
   hasId(backup, 'rest-shift');
   hasId(backup, 'week-plan');
+  assert.match(backup, /手機開啟 PDF 時，可以點頁底網址回到休息交班邀請範本/);
   const weekPlanPath = '/tools/caregiver-week-plan.pdf';
   hasLink(backup, paths.backup, weekPlanPath);
   const weekPlan = await read(weekPlanPath, 'application/pdf');

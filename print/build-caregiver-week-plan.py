@@ -13,6 +13,7 @@ NOTE = (0.32,) * 3
 LINE = (0.55,) * 3
 LIGHT = (0.96,) * 3
 LEFT, RIGHT = 42, 553
+REST_SHIFT_URL = "https://telemed.tw/tools/caregiver-backup#rest-shift"
 TEXT = [
     (42, 57, 11, NOTE, "照顧第一週　／　家庭後援"),
     (42, 99, 30, INK, "本週照顧後援安排表"),
@@ -26,7 +27,7 @@ TEXT = [
     (42, 739, 11, NOTE, "先確認對方答應；若需有人在場，等對方到場並交接後再離開。"),
     (42, 759, 11, NOTE, "有異動就重新確認。只寫分工，不記病歷、診斷或個人聯絡資料。"),
     (42, 784, 10, NOTE, "Telemed.tw／redwannil　CC BY 4.0　只分享空白表"),
-    (42, 802, 10, NOTE, "手機邀請範本：https://telemed.tw/tools/caregiver-backup#rest-shift"),
+    (42, 802, 10, NOTE, "手機邀請範本：" + REST_SHIFT_URL),
 ]
 
 def font_bytes(path):
@@ -57,6 +58,14 @@ def draw(output, font):
     page.draw_line((LEFT,725),(RIGHT,725),color=LINE,width=.8)
     for x, y, size, color, text in TEXT:
         page.insert_text((x,y),text,fontname="CareFont",fontsize=size,color=color)
+    # A PDF viewer need not guess the URL or fragment. Mark the printed address explicitly.
+    matches = page.search_for(REST_SHIFT_URL)
+    if len(matches) != 1:
+        raise ValueError("Expected one visible rest-shift link")
+    address = matches[0]
+    page.draw_line((address.x0, 806), (address.x1, 806), color=NOTE, width=.5)
+    page.insert_link({"kind": fitz.LINK_URI, "from": fitz.Rect(address.x0-2, address.y0-1,
+                      address.x1+2, address.y1+2), "uri": REST_SHIFT_URL})
     doc.set_metadata({"title":"本週照顧後援安排表","author":"Telemed.tw／redwannil","subject":"照顧第一週：家庭後援分工"})
     doc.save(output,garbage=4,deflate=True)
 
