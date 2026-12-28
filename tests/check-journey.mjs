@@ -75,6 +75,13 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasId(backup, 'help-relay');
   hasId(backup, 'rest-shift');
   hasId(backup, 'week-plan');
+  hasId(backup, 'week-plan-example');
+  hasLink(backup, paths.backup, paths.backup + '#week-plan-example');
+  const weeklyExample = backup.match(/<div id="week-plan-example"[\s\S]+?(?=<\/section>)/)?.[0];
+  assert.ok(weeklyExample, 'missing fictional weekly support example');
+  assert.match(weeklyExample, /虛構示範[\s\S]*第一列｜已確認[\s\S]*小安（已答應）[\s\S]*第二列｜待確認[\s\S]*小林（尚未回覆）[\s\S]*週五 20:00 再確認[\s\S]*新時間記為待確認[\s\S]*雙方確認可行[\s\S]*全為虛構/);
+  hasLink(weeklyExample, paths.backup, '/tools/caregiver-week-plan.pdf');
+  hasLink(weeklyExample, paths.backup, paths.backup + '#rest-shift');
   assert.match(backup, /手機開啟 PDF 時，可以點頁底網址回到休息交班邀請範本/);
   const weekPlanPath = '/tools/caregiver-week-plan.pdf';
   hasLink(backup, paths.backup, weekPlanPath);

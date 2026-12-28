@@ -17,6 +17,7 @@ h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:.35rem 0 .7rem}h2{font
 details{background:#fff;border:1px solid #c6d6ca;border-radius:.8rem;margin:.65rem 0;overflow:hidden}summary{cursor:pointer;font-weight:800;padding:.7rem .9rem;min-height:44px}details[open] summary{border-bottom:1px solid #c6d6ca}.body{padding:.75rem .9rem}
 label{display:block;font-weight:700;margin:.55rem 0 .25rem}textarea{display:block;width:100%;min-height:10rem;padding:.65rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:inherit;font:inherit;resize:vertical}
 button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44px;padding:.4rem .85rem;margin-top:.65rem;font:inherit;font-weight:800;cursor:pointer}a:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #16715a;outline-offset:3px}summary:focus-visible{outline:3px solid #16715a;outline-offset:-4px}[role=status]:empty{margin:0}
+h3{font-size:1.05rem;margin:1rem 0 .5rem}.week-example{padding:.8rem .9rem;background:#fff;border:1px solid #c6d6ca;border-radius:.8rem}.example-row{margin:.7rem 0;padding:.6rem .75rem;background:#f4f7f3;border-left:3px solid #788e81}.example-row strong{display:block}.example-row dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.15rem .7rem;margin:.4rem 0}.example-row dt{font-weight:700}.example-row dd{margin:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -25,7 +26,7 @@ button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44
 <h1>照顧後援卡：請親友接一件事</h1>
 <p>「有事跟我說」很難接話。可以先挑一件事或一段可交班的時間，講清楚要做到什麼、何時要完成，請對方回覆能不能接。</p>
 <h2>挑一件，複製到私訊再填</h2>
-<p>想先休息一小段？<a href="#rest-shift">直接開啟休息交班邀請</a>。</p>
+<p>想先休息一小段？<a href="#rest-shift">直接開啟休息交班邀請</a>。<a href="#week-plan-example">看看一週後援表怎麼填</a>。</p>
 <details open>
 <summary>請人買日用品</summary>
 <div class="body">
@@ -79,6 +80,21 @@ button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44
 <section aria-labelledby="week-plan">
 <h2 id="week-plan">想把這週的幫忙時間寫在一張紙上？</h2>
 <p><a href="https://telemed.tw/tools/caregiver-week-plan.pdf">開啟本週照顧後援安排表（A4 PDF）</a>。每列寫日期、起訖時間、接手的事、誰接，以及待確認或已確認。未答應先寫待確認，不必每天排滿。留在自己家中；只公開分享空白版。手機開啟 PDF 時，可以點頁底網址回到休息交班邀請範本。</p>
+<div id="week-plan-example" class="week-example">
+<h3>虛構示範：不用排滿，先確認兩件事</h3>
+<p>阿青在家照顧家人，朋友能遠端訂餐，另一位親友可能週六到家接手。先在紙上寫兩列就好。</p>
+<div class="example-row">
+<strong>第一列｜已確認</strong>
+<dl><dt>日期／時間</dt><dd>週三 18:00 至 18:30</dd><dt>接手的事</dt><dd>替阿青訂晚餐</dd><dt>誰接</dt><dd>小安（已答應）</dd><dt>狀態</dt><dd>已確認</dd></dl>
+</div>
+<div class="example-row">
+<strong>第二列｜待確認</strong>
+<dl><dt>日期／時間</dt><dd>週六 15:00 至 16:00</dd><dt>接手的事</dt><dd>到家陪伴一小段，讓阿青休息</dd><dt>誰接</dt><dd>小林（尚未回覆）</dd><dt>狀態</dt><dd>待確認</dd></dl>
+</div>
+<p>表格下方「還沒人接的事／下一次確認時間」：<strong>週六休息交班，週五 20:00 再確認。</strong></p>
+<p>如果小林說只能 16:00 至 17:00，先把新時間記為待確認；等雙方確認可行，才把原時段改為新時段並寫「已確認」。若需有人在場，等到場並確認交接後再離開。</p>
+<p><a href="https://telemed.tw/tools/caregiver-week-plan.pdf">使用空白 A4 安排表</a> · <a href="#rest-shift">複製休息交班邀請</a>。上方例子全為虛構，不需填病歷或在群組分享填好的表。</p>
+</div>
 </section>
 <noscript><p>可以長按範本內容，手動選取並複製。</p></noscript>
 <nav id="handoff-return" aria-label="有人接手後，回到交接模板">
