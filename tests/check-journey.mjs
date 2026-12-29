@@ -52,6 +52,10 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, paths.trial);
   hasLink(hub, paths.hub, paths.guide);
   hasId(hub, 'reuse');
+  hasId(hub, 'share-intro');
+  const shareIntro = hub.match(/<section id="share-intro"[\s\S]+?<\/section>/)?.[0];
+  assert.ok(shareIntro);
+  assert.match(shareIntro, /<textarea id="share-note" readonly[\s\S]*免費、免登入[\s\S]*https:\/\/telemed.tw\/tools\/first-week-care<\/textarea>[\s\S]*複製介紹和連結[\s\S]*不含病人資料/);
   const reuse = hub.match(/<section[^>]*aria-labelledby="reuse">([\s\S]+?)<\/section>/)?.[1];
   assert.ok(reuse, 'missing the reuse guide');
   hasLink(reuse, paths.hub, paths.guide);

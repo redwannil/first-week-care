@@ -1,7 +1,7 @@
 # 照顧第一週｜台灣出院照顧工具
 給第一次接手照顧的家屬。從「離院前、回家第一晚、回診前、回診後」選現在用得到的工具。
 
-**[照顧第一週：四階段工具入口](https://telemed.tw/tools/first-week-care)** · [入口頁原始檔](cards/first-week-care.html)
+**[照顧第一週：四階段工具入口](https://telemed.tw/tools/first-week-care)** · [可複製公開介紹與連結](https://telemed.tw/tools/first-week-care#share-intro) · [入口頁原始檔](cards/first-week-care.html)
 
 - [照顧第一週 A4 工具入口卡](print/first-week-guide.pdf)・[可編輯產生程式](print/build-first-week-guide.py)，紙本可掃碼開啟工具。
 - [出院前 60 秒](https://telemed.tw/tools/discharge-60)・[不在院內，先對齊提問](https://telemed.tw/tools/discharge-60#remote-questions)・[代問回覆空白範本](https://telemed.tw/tools/discharge-60#remote-reply)

@@ -6,14 +6,22 @@ const shareUrl = 'https://telemed.tw/tools/first-week-care';
 assert.match(html, /<button id="copy" type="button" hidden>複製這頁連結<\/button>/);
 assert.match(html, /<div id="fallback"><label for="page-link">[^<]*長按[^<]*<\/label><input id="page-link" readonly value="([^"]+)">/);
 assert.equal(html.match(/<input id="page-link" readonly value="([^"]+)">/)[1], shareUrl);
+const introduction = html.match(/<textarea id="share-note" readonly rows="6">([\s\S]+?)<\/textarea>/)?.[1];
+assert.ok(introduction);
+assert.match(introduction, /免費、免登入[\s\S]*照顧方式以醫護說明為準/);
+assert.equal(introduction.split('\n').at(-1), shareUrl);
+assert.match(html, /<button id="share-note-copy" type="button" hidden>複製介紹和連結<\/button>/);
 const script = html.match(/<script>\s*"use strict";([\s\S]*?link\.select\(\);[\s\S]*?)<\/script>/)?.[1];
 assert.ok(script);
 for (const mode of ['ok', 'denied', 'unavailable']) {
-  let copied, click; let focused=false, selected=false;
+  let copied, click, introClick; let focused=false, selected=false, introFocused=false, introSelected=false;
   const copy={hidden:true, addEventListener(type,handler){assert.equal(type,'click');click=handler;}};
   const fallback={hidden:false}, status={textContent:''};
   const link={value:shareUrl,focus(){focused=true;},select(){selected=true;}};
-  const nodes={copy,fallback,'page-link':link,status};
+  const shareNote={value:introduction,focus(){introFocused=true;},select(){introSelected=true;}};
+  const shareNoteCopy={hidden:true,addEventListener(type,handler){assert.equal(type,'click');introClick=handler;}};
+  const shareNoteStatus={textContent:''};
+  const nodes={copy,fallback,'page-link':link,status,'share-note':shareNote,'share-note-copy':shareNoteCopy,'share-note-status':shareNoteStatus};
   const navigator=mode==='unavailable'?{}:{clipboard:{async writeText(value){if(mode==='denied')throw Error('denied');copied=value;}}};
   runInNewContext(script,{document:{getElementById(id){return nodes[id];}},navigator});
   assert.equal(copy.hidden,false);
@@ -23,5 +31,12 @@ for (const mode of ['ok', 'denied', 'unavailable']) {
   assert.equal(fallback.hidden,mode==='ok');
   assert.equal(focused,mode!=='ok');
   assert.equal(selected,mode!=='ok');
+  copied=undefined;
+  assert.equal(shareNoteCopy.hidden,false);
+  await introClick();
+  assert.equal(copied,mode==='ok'?introduction:undefined);
+  assert.equal(introFocused,mode!=='ok');
+  assert.equal(introSelected,mode!=='ok');
+  assert.match(shareNoteStatus.textContent,mode==='ok'?/已複製/:/長按文字全選、複製/);
 }
 console.log('PASS hub share: no-JS markup, copy and denied/unavailable fallback');

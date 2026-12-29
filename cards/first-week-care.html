@@ -19,7 +19,7 @@
 <style>
 :root{color-scheme:light;--text:#153228;--dark:#154d3c;--muted:#42564d;--bg:#edf2ec;--border:#bdcfc3;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.56}.wrap{width:min(100% - 2rem,48rem);margin:auto}
-header{padding:1.3rem 0}.brand{font-weight:800}a{color:var(--dark);text-underline-offset:.19em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #16715a;outline-offset:4px}
+header{padding:1.3rem 0}.brand{font-weight:800}a{color:var(--dark);text-underline-offset:.19em}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #16715a;outline-offset:4px}
 .hero{padding:.6rem 0 1.5rem}.eyebrow,.stage{font-weight:800;color:var(--dark);margin:0 0 .25rem;font-size:.9rem}
 h1{margin:0 0 .55rem;font-size:clamp(2rem,8vw,3.4rem);letter-spacing:-.045em;line-height:1.2}
 h2{margin:0 0 .3rem;font-size:1.22rem}p{margin:.25rem 0;color:var(--muted)}.intro{font-size:1.06rem}
@@ -28,6 +28,7 @@ h2{margin:0 0 .3rem;font-size:1.22rem}p{margin:.25rem 0;color:var(--muted)}.intr
 .share,.notes{padding:1rem 0}.notes{border-top:1px solid var(--border);font-size:.9rem;margin-top:.25rem;padding-bottom:2.5rem}
 button{border:1px solid var(--dark);background:var(--dark);color:white;font:inherit;font-weight:750;min-height:44px;padding:.5rem .85rem;border-radius:.58rem;cursor:pointer}
 #status{font-size:.9rem;margin-top:.35rem}#fallback{margin-top:.5rem}#fallback input{width:100%;font:inherit;color:var(--text);padding:.45rem;border:1px solid var(--border);border-radius:.3rem}
+#share-note{width:100%;min-height:9rem;resize:vertical;font:inherit;line-height:1.55;padding:.6rem;border:1px solid var(--border);border-radius:.4rem;color:var(--text);background:white}#share-note-status{font-size:.9rem;margin-top:.35rem}#share-note-copy{margin-top:.4rem}#share-intro{margin-top:.65rem;padding:.8rem;border:1px solid var(--border);border-radius:.65rem;background:#f4f7f3}
 @media(min-width:680px){.entries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -51,6 +52,17 @@ button{border:1px solid var(--dark);background:var(--dark);color:white;font:inhe
   <button id="copy" type="button" hidden>複製這頁連結</button>
   <p id="status" role="status"></p>
   <div id="fallback"><label for="page-link">分享給家人：長按或選取下面的網址，複製後貼到 LINE。</label><input id="page-link" readonly value="https://telemed.tw/tools/first-week-care"></div>
+  <section id="share-intro" aria-labelledby="share-intro-title">
+    <h2 id="share-intro-title">想轉給剛接手照顧的人？</h2>
+    <p><label for="share-note">不只傳網址，也可以一起傳這段簡短介紹：</label></p>
+    <textarea id="share-note" readonly rows="6">照顧第一週：給第一次接手出院照顧的家屬。
+從出院前、回家第一晚、回診前或回診後，選現在用得到的提問卡和交接範本。
+免費、免登入，手機可看，也有空白 A4 可列印。照顧方式以醫護說明為準。
+https://telemed.tw/tools/first-week-care</textarea>
+    <button id="share-note-copy" type="button" hidden>複製介紹和連結</button>
+    <p id="share-note-status" role="status"></p>
+    <p>只複製這段公開介紹，不含病人資料；也可長按文字全選、複製，再自行貼到私訊或群組。</p>
+  </section>
 </div>
 <p>要給不方便看長訊息的家人？<a href="https://telemed.tw/tools/first-week-guide.pdf">下載 A4 工具入口卡（含 QR Code）</a>。</p>
 <div class="notes">
@@ -90,6 +102,20 @@ copy.addEventListener("click", async () => {
 });
 copy.hidden = false;
 fallback.hidden = true;
+const shareNote = document.getElementById("share-note");
+const shareNoteCopy = document.getElementById("share-note-copy");
+const shareNoteStatus = document.getElementById("share-note-status");
+shareNoteCopy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(shareNote.value);
+    shareNoteStatus.textContent = "介紹和連結已複製，可自行貼到訊息。";
+  } catch {
+    shareNote.focus();
+    shareNote.select();
+    shareNoteStatus.textContent = "無法自動複製，請長按文字全選、複製。";
+  }
+});
+shareNoteCopy.hidden = false;
 </script>
 </body>
 </html>
