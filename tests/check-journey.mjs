@@ -60,6 +60,10 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.ok(fixedShare && lineHref);
   assert.equal(fixedShare.split('\n').at(-1), 'https://telemed.tw/tools/first-week-care');
   assert.equal(lineHref, 'https://line.me/R/share?text='+encodeURIComponent(fixedShare));
+  const phoneShare = shareIntro.match(/<details id="phone-share">[\s\S]+?<\/details>/)?.[0];
+  assert.ok(phoneShare);
+  hasLink(phoneShare, paths.hub, paths.hub+'#share-intro');
+  assert.match(phoneShare, /<svg id="share-qr-code"[^>]+aria-labelledby="share-qr-title"[^>]+>[\s\S]*<title id="share-qr-title">掃碼開啟照顧第一週分享區<\/title>[\s\S]*<path fill="#000"/);
   assert.match(shareIntro, /<textarea id="share-note" readonly[\s\S]*免費、免登入[\s\S]*https:\/\/telemed.tw\/tools\/first-week-care<\/textarea>[\s\S]*複製介紹和連結[\s\S]*不含病人資料/);
   const reuse = hub.match(/<section[^>]*aria-labelledby="reuse">([\s\S]+?)<\/section>/)?.[1];
   assert.ok(reuse, 'missing the reuse guide');

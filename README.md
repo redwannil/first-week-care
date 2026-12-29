@@ -17,7 +17,7 @@
 
 **備份檔格式有誤？** [處理方式](https://telemed.tw/tools/try-first-week#backup-invalid)：保留原檔；已知欄位、觀察、草稿格式損壞時整份拒絕，不會靜默遺漏資料。還原無法讀取的舊紀錄也需明確確認。虛構資料模擬測試已涵蓋；不代表實體手機選檔通過。
 
-**[可複製公開介紹與連結](https://telemed.tw/tools/first-week-care#share-intro)**：手機可用 LINE 選擇分享對象，或複製固定公開文字。依 [LINE 官方 URL scheme 說明](https://developers.line.biz/en/docs/line-login/using-line-url-scheme/#sending-text-messages)，僅傳公開介紹；不使用使用者紀錄或網址參數。實體手機 LINE 尚未驗證。
+**[可複製公開介紹與連結](https://telemed.tw/tools/first-week-care#share-intro)**：手機可用 LINE 選擇分享對象，或複製固定公開文字。依 [LINE 官方 URL scheme 說明](https://developers.line.biz/en/docs/line-login/using-line-url-scheme/#sending-text-messages)，僅傳公開介紹；不使用使用者紀錄或網址參數。實體手機 LINE 尚未驗證。 電腦可展開同區 QR，固定指向分享區；重製或驗證內嵌 QR：`python assets/build-share-qr.py --check cards/first-week-care.html`（需 ReportLab）。
 
 **想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可從出院試到回診後交接](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。也可以[用手機從 LINE 選一張交接模板，試跳轉和複製](https://telemed.tw/tools/try-first-week#line-check)，或[直接試接送改時間的訊息](https://telemed.tw/tools/try-first-week#line-pickup)、[試代問接到第一晚](https://telemed.tw/tools/try-first-week#remote-trial)，只用空白範本和虛構練習。
 
