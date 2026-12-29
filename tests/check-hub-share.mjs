@@ -10,6 +10,16 @@ const introduction = html.match(/<textarea id="share-note" readonly rows="6">([\
 assert.ok(introduction);
 assert.match(introduction, /免費、免登入[\s\S]*照顧方式以醫護說明為準/);
 assert.equal(introduction.split('\n').at(-1), shareUrl);
+const lineHref = html.match(/<a class="line-share" id="share-line" href="([^"]+)" rel="noreferrer" referrerpolicy="no-referrer">用 LINE 分享公開介紹<\/a>/)?.[1];
+assert.ok(lineHref, 'LINE share is a static link even without scripts');
+const line = new URL(lineHref);
+assert.equal(line.origin,'https://line.me');
+assert.equal(line.pathname,'/R/share');
+assert.deepEqual([...line.searchParams.keys()],['text']);
+assert.equal(line.searchParams.get('text'),introduction, 'exact fixed public introduction');
+assert.equal(lineHref, 'https://line.me/R/share?text='+encodeURIComponent(introduction));
+assert.match(html,/由你選對象及送出；網頁不會自動發訊息/);
+
 assert.match(html, /<button id="share-note-copy" type="button" hidden>複製介紹和連結<\/button>/);
 const script = html.match(/<script>\s*"use strict";([\s\S]*?link\.select\(\);[\s\S]*?)<\/script>/)?.[1];
 assert.ok(script);
