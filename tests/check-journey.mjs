@@ -249,6 +249,15 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.match(deviceTrial, /沒有既有照顧紀錄[\s\S]*虛構 LINE 觀察[\s\S]*虛構 LINE 草稿[\s\S]*確認手機的「檔案／下載」[\s\S]*若出現覆蓋確認，停止[\s\S]*重新整理[\s\S]*不算 LINE 匯出成功/);
   assert.match(deviceTrial, /LINE 匯出：成功／失敗／未試[\s\S]*外部瀏覽器匯入：成功／失敗／未試[\s\S]*重新整理後[\s\S]*手機實測結果尚待回饋/);
   const feedback = trial.match(/<section aria-labelledby="feedback">([\s\S]+?)<\/section>/)?.[1];
+  hasId(trial, 'print-trial');
+  hasLink(hub, paths.hub, paths.trial + '#print-trial');
+  hasLink(trial, paths.trial, paths.trial + '#print-trial');
+  const printTrial = trial.match(/<section aria-labelledby="print-trial">([\s\S]+?)<\/section>/)?.[1];
+  assert.ok(printTrial);
+  hasLink(printTrial, paths.trial, paths.guide);
+  hasLink(printTrial, paths.trial, paths.hub + '#store-print');
+  hasLink(printTrial, paths.trial, paths.trial + '#feedback');
+  assert.match(printTrial, /掃紙上 QR[\s\S]*手動網址[\s\S]*請勿附表單、取件碼或照片[\s\S]*尚沒有實體列印與手機掃描結果/);
   hasId(trial, 'feedback');
   hasLink(fullTrial, paths.trial, paths.trial + '#feedback');
   assert.match(feedback, /第一晚三步／完整旅程／LINE[\s\S]*完整旅程，第 3 步[\s\S]*請勿附姓名、病歷、電話、備份檔或截圖/);

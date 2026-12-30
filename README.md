@@ -49,6 +49,8 @@ node tests/check-journey.mjs
 
 家中沒有印表機時，可參考[超商列印方式](https://telemed.tw/tools/first-week-care#store-print)，只上傳公開空白 PDF；如僅需一張，直接下載單張原檔。本站不代為上傳或產生代碼。
 
+可用 `python tests/check-print-qr.py`（PyMuPDF、Pillow、系統 libzbar；Debian／Ubuntu 套件 libzbar0）驗證入口卡及紙本包第一頁在 150、300 dpi 灰階及 90% 縮小黑白點陣模擬下仍解碼為正確入口。這不是實際印表機或手機測試；實體測試請用[一張黑白紙試 QR](https://telemed.tw/tools/try-first-week#print-trial)。
+
 ## 重做 A4 工具入口卡
 
 安裝 PyMuPDF、fontTools 與 ReportLab，以 Noto Sans CJK TC 字型執行：
