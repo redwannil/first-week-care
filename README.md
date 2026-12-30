@@ -43,6 +43,10 @@ node tests/check-journey.mjs
 
 回診後交接另有本機測試：`node tests/check-follow-up-copy.mjs`。模擬自動複製成功、被拒絕、未提供剪貼簿與主動選取，並確認四行文字不變；不等於手機 LINE 實測。
 
+## 一次列印三張紙本
+
+[三張 A4 紙本包](https://telemed.tw/tools/first-week-print-pack.pdf)（[原檔](print/first-week-print-pack.pdf)）包含入口卡、第一晚交接單、本週後援安排表；各頁仍保留原版空白內容及原有連結。可按需要選頁列印。用 `python print/build-first-week-print-pack.py` 重製，`python print/build-first-week-print-pack.py --check` 檢查頁面順序、尺寸、文字、渲染與連結（需 PyMuPDF）。
+
 ## 重做 A4 工具入口卡
 
 安裝 PyMuPDF、fontTools 與 ReportLab，以 Noto Sans CJK TC 字型執行：

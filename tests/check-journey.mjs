@@ -51,6 +51,11 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, paths.followUp + '#after-visit');
   hasLink(hub, paths.hub, paths.trial);
   hasLink(hub, paths.hub, paths.guide);
+  hasId(hub, 'print-pack');
+  const packPath='/tools/first-week-print-pack.pdf';
+  hasLink(hub, paths.hub, packPath);
+  const pack=await read(packPath,'application/pdf');
+  assert.ok(pack.equals(readFileSync(new URL('../print/first-week-print-pack.pdf',import.meta.url))), 'published print pack must equal the open-source PDF');
   hasId(hub, 'reuse');
   hasId(hub, 'share-intro');
   const shareIntro = hub.match(/<section id="share-intro"[\s\S]+?<\/section>/)?.[0];
@@ -281,7 +286,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   const share = await read(paths.share, 'image/jpeg');
   assert.deepEqual([...share.subarray(0, 3)], [0xff, 0xd8, 0xff], 'share image must be JPEG');
   assert.ok(share.length < 200 * 1024, 'share image should stay under 200 KiB');
-  return 'PASS seven public pages, handoff links, both PDFs, WebP and share preview';
+  return 'PASS seven public pages, handoff links, all PDF checks, WebP and share preview';
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {console.log(await verifyJourney(process.argv[2]));}
