@@ -56,6 +56,16 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, packPath);
   const pack=await read(packPath,'application/pdf');
   assert.ok(pack.equals(readFileSync(new URL('../print/first-week-print-pack.pdf',import.meta.url))), 'published print pack must equal the open-source PDF');
+  const storePrint = hub.match(/<details id="store-print"[\s\S]+?<\/details>/)?.[0];
+  assert.ok(storePrint, 'store printing guidance must be accessible without JavaScript');
+  for (const path of [paths.guide, '/tools/first-night-handoff.pdf', '/tools/caregiver-week-plan.pdf']) {
+    hasLink(storePrint, paths.hub, path);
+  }
+  for (const url of ['https://www.ibon.com.tw/printscan_ie.aspx', 'https://www.family.com.tw/Marketing/zh/Convenience/Photographic']) {
+    assert.ok(storePrint.includes(`href="${url}" rel="noreferrer" referrerpolicy="no-referrer"`));
+  }
+  assert.match(storePrint, /只上傳公開空白表[\s\S]*已填寫的表單、病歷、照顧隨身夾備份都不要上傳/);
+  assert.doesNotMatch(storePrint, /<form\b|<input\b|<script\b|<iframe\b/i);
   hasId(hub, 'reuse');
   hasId(hub, 'share-intro');
   const shareIntro = hub.match(/<section id="share-intro"[\s\S]+?<\/section>/)?.[0];

@@ -47,6 +47,8 @@ node tests/check-journey.mjs
 
 [三張 A4 紙本包](https://telemed.tw/tools/first-week-print-pack.pdf)（[原檔](print/first-week-print-pack.pdf)）包含入口卡、第一晚交接單、本週後援安排表；各頁仍保留原版空白內容及原有連結。可按需要選頁列印。用 `python print/build-first-week-print-pack.py` 重製，`python print/build-first-week-print-pack.py --check` 檢查頁面順序、尺寸、文字、渲染與連結（需 PyMuPDF）。
 
+家中沒有印表機時，可參考[超商列印方式](https://telemed.tw/tools/first-week-care#store-print)，只上傳公開空白 PDF；如僅需一張，直接下載單張原檔。本站不代為上傳或產生代碼。
+
 ## 重做 A4 工具入口卡
 
 安裝 PyMuPDF、fontTools 與 ReportLab，以 Noto Sans CJK TC 字型執行：
