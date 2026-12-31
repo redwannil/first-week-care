@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyWeekNote } from './week-note.mjs';
 import {pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 
@@ -51,6 +52,12 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, paths.followUp + '#after-visit');
   hasLink(hub, paths.hub, paths.trial);
   hasLink(hub, paths.hub, paths.guide);
+  hasId(hub, 'week-note');
+  hasLink(hub, paths.hub, paths.hub + '#week-note');
+  const weekPath = '/tools/first-week-note.txt';
+  hasLink(hub, paths.hub, weekPath);
+  const weekDownload = await read(weekPath, 'text/plain');
+  verifyWeekNote(hub, discharge, handoff, followUp, weekDownload.toString('utf8'));
   hasId(hub, 'print-pack');
   const packPath='/tools/first-week-print-pack.pdf';
   hasLink(hub, paths.hub, packPath);

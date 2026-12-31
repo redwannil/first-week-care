@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { verifyWeekNote } from './week-note.mjs';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 const html = readFileSync(process.argv[2] ?? 'cards/first-week-care.html', 'utf8');
+const getCard = name => readFileSync(new URL('../cards/' + name + '.html', import.meta.url), 'utf8');
+const blank = verifyWeekNote(html, getCard('discharge-60'), getCard('handoff-example'), getCard('first-follow-up'));
 const shareUrl = 'https://telemed.tw/tools/first-week-care';
 assert.match(html, /<button id="copy" type="button" hidden>複製這頁連結<\/button>/);
 assert.match(html, /<div id="fallback"><label for="page-link">[^<]*長按[^<]*<\/label><input id="page-link" readonly value="([^"]+)">/);
@@ -32,6 +35,11 @@ for (const mode of ['ok', 'denied', 'unavailable']) {
   const shareNoteCopy={hidden:true,addEventListener(type,handler){assert.equal(type,'click');introClick=handler;}};
   const shareNoteStatus={textContent:''};
   const nodes={copy,fallback,'page-link':link,status,'share-note':shareNote,'share-note-copy':shareNoteCopy,'share-note-status':shareNoteStatus};
+  let weekClick, weekFocused=false, weekSelected=false;
+  const weekCopy={hidden:true,addEventListener(type,handler){assert.equal(type,'click');weekClick=handler;}};
+  const weekText={defaultValue:blank,value:'虛構測試值，不應被複製',focus(){weekFocused=true;},select(){weekSelected=true;}};
+  const weekPreview={open:false}, weekStatus={textContent:''};
+  Object.assign(nodes,{'week-text':weekText,'week-copy':weekCopy,'week-preview':weekPreview,'week-status':weekStatus});
   const navigator=mode==='unavailable'?{}:{clipboard:{async writeText(value){if(mode==='denied')throw Error('denied');copied=value;}}};
   runInNewContext(script,{document:{getElementById(id){return nodes[id];}},navigator});
   assert.equal(copy.hidden,false);
@@ -48,5 +56,17 @@ for (const mode of ['ok', 'denied', 'unavailable']) {
   assert.equal(introFocused,mode!=='ok');
   assert.equal(introSelected,mode!=='ok');
   assert.match(shareNoteStatus.textContent,mode==='ok'?/已複製/:/長按文字全選、複製/);
+  copied=undefined;
+  assert.equal(weekCopy.hidden,false);
+  await weekClick();
+  assert.equal(copied,mode==='ok'?blank:undefined);
+  assert.equal(weekPreview.open,mode!=='ok');
+  assert.equal(weekFocused,mode!=='ok');
+  assert.equal(weekSelected,mode!=='ok');
+  assert.match(weekStatus.textContent,mode==='ok'?/已複製空白範本/:/長按下方文字全選、複製/);
+  copied=undefined;
+  await introClick();
+  assert.equal(copied,mode==='ok'?introduction:undefined, 'LINE introduction stays separate');
+
 }
-console.log('PASS hub share: no-JS markup, copy and denied/unavailable fallback');
+console.log('PASS four-stage blank note, hub share: no-JS markup, copy and denied/unavailable fallback');

@@ -29,6 +29,14 @@ h2{margin:0 0 .3rem;font-size:1.22rem}p{margin:.25rem 0;color:var(--muted)}.intr
 button{border:1px solid var(--dark);background:var(--dark);color:white;font:inherit;font-weight:750;min-height:44px;padding:.5rem .85rem;border-radius:.58rem;cursor:pointer}
 #status{font-size:.9rem;margin-top:.35rem}#fallback{margin-top:.5rem}#fallback input{width:100%;font:inherit;color:var(--text);padding:.45rem;border:1px solid var(--border);border-radius:.3rem}
 #share-note{width:100%;min-height:9rem;resize:vertical;font:inherit;line-height:1.55;padding:.6rem;border:1px solid var(--border);border-radius:.4rem;color:var(--text);background:white}#share-note-status{font-size:.9rem;margin-top:.35rem}#share-note-copy{margin-top:.4rem}#phone-share{margin-top:.8rem;border-top:1px solid var(--border);padding-top:.5rem}#phone-share summary{min-height:44px;display:list-item;cursor:pointer;font-weight:750;padding:.55rem 0}#phone-share svg{display:block;max-width:100%;height:auto;margin:.4rem 0;background:white}#phone-share a{overflow-wrap:anywhere}.line-share{display:inline-flex;align-items:center;min-height:44px;margin:.4rem .35rem 0;font-weight:800}#share-intro{margin-top:.65rem;padding:.8rem;border:1px solid var(--border);border-radius:.65rem;background:#f4f7f3}
+
+.week-link{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
+#week-note{margin:1rem 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--border);border-inline-start:.28rem solid var(--dark);border-radius:.85rem;scroll-margin-top:1rem}
+.week-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;margin-top:.7rem}
+#week-note summary{cursor:pointer;min-height:44px;padding:.6rem 0;color:var(--dark);font-weight:750}
+#week-note summary:focus-visible{outline:3px solid #16715a;outline-offset:2px}
+#week-text{display:block;width:100%;font:inherit;line-height:1.6;padding:.65rem;resize:vertical;background:#f4f7f3;color:var(--text);border:1px solid #788e81;border-radius:.45rem;overflow-wrap:anywhere;margin:.35rem 0 .65rem}
+#week-note .fine{font-size:.91rem}#week-status:not(:empty){margin:.5rem 0;font-weight:700;color:var(--dark)}
 @media(min-width:680px){.entries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -39,6 +47,7 @@ button{border:1px solid var(--dark);background:var(--dark);color:white;font:inhe
   <p class="eyebrow">給第一次接手照顧的家屬</p>
   <h1 id="page-title">照顧第一週</h1>
   <p class="intro">從你現在的階段選一張卡就好。不必從頭開始，也不用登入。</p>
+  <a class="week-link" href="#week-note">不想換頁？一次複製四段空白筆記</a>
 </section>
 <ol class="entries" aria-label="依現在的照顧階段選擇工具">
   <li><p class="stage">我還在醫院</p><h2>出院前 60 秒</h2><p>跟醫護問清楚：回家先做什麼、遇到問題找誰。</p><div class="actions"><a href="https://telemed.tw/tools/discharge-60">開啟出院提問卡</a><a href="https://telemed.tw/tools/discharge-ride">安排出院接送分工</a><a href="https://telemed.tw/tools/discharge-60#remote-questions">不在院內？先準備提問</a></div></li>
@@ -46,6 +55,55 @@ button{border:1px solid var(--dark);background:var(--dark);color:white;font:inhe
   <li><p class="stage">我快要回診</p><h2>第一次回診</h2><p>把在家的變化和最想問的問題帶進診間。</p><div class="actions"><a href="https://telemed.tw/tools/first-follow-up">開啟回診準備卡</a><a href="https://telemed.tw/tools/first-follow-up#home-note">先記一件在家的變化</a></div></li>
   <li><p class="stage">我已經回診</p><h2>回診後交接</h2><p>把確認的事項、誰接手、何時要做，留給下一位家人。</p><div class="actions"><a href="https://telemed.tw/tools/first-follow-up#after-visit">開啟回診後交接模板</a></div></li>
 </ol>
+<section id="week-note" aria-labelledby="week-title">
+  <h2 id="week-title">出院到回診，記在同一則備忘錄</h2>
+  <p>把四段空白範本貼到自己的私人備忘錄。今天只填用得到的那一段，下次打開同一則接著記。</p>
+  <div class="week-actions">
+    <button id="week-copy" type="button" hidden>複製四段空白範本</button>
+    <a class="week-link" href="https://telemed.tw/tools/first-week-note.txt" download>下載純文字檔（.txt）</a>
+  </div>
+  <p id="week-status" role="status"></p>
+  <details id="week-preview">
+    <summary>看完整範本或手動複製</summary>
+    <label for="week-text">長按文字，選「全選」再複製。這裡只供閱讀。</label>
+    <textarea id="week-text" readonly rows="10">照顧第一週｜我的交接筆記
+從今天用得到的那一段開始。沒問清楚或還沒有人答應，先寫「待確認」。
+照顧與用藥請依醫護說明；這份筆記不代替醫囑。
+
+01｜離院前，請家人代問或自己問
+代問的問題：＿＿
+醫護已確認：＿＿
+還待確認：＿＿
+誰再詢問／何時：＿＿
+
+02｜回家第一晚｜照顧交接
+已完成：＿＿
+下一件事／誰接手／什麼時候：＿＿
+下一次用藥（照出院說明或藥袋）／何時：＿＿
+還要向醫護確認：＿＿
+何時聯絡院方（依出院說明）：＿＿
+情況緊急時，直接打 119，不用先找窗口。
+白天窗口／電話：＿＿
+夜間或假日窗口／電話：＿＿
+
+03｜回診前，記一件在家的變化
+大約什麼時候：＿＿
+我看到的變化：＿＿
+回診最想問：＿＿
+
+04｜回診後｜照顧交接
+醫護這次交代（已確認）：＿＿
+下一件事／誰接手／什麼時候：＿＿
+還沒問清楚／要找哪個窗口：＿＿
+
+只私下分享接手者需要的段落，請勿公開整份筆記。
+空白版：Telemed.tw／redwannil「照顧第一週」
+https://telemed.tw/tools/first-week-care#week-note
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.zh-hant</textarea>
+    <p class="fine">參考：<a href="https://epaper.ntuh.gov.tw/health/202011/health_4.html">臺大醫院出院用藥紀錄說明</a>、<a href="https://www.nfa.gov.tw/cht/?code=list&amp;ids=66">消防署 119</a>。</p>
+  </details>
+  <p class="fine">這頁不會替你保存筆記。交班時，請只私下傳給接手者需要的那幾行，不要公開整份紀錄。</p>
+</section>
 <p style="margin-top:1rem">想看各階段怎麼接在一起？<a href="https://telemed.tw/tools/handoff-example">看一次從出院到回診後交接的示範</a>。</p>
 <p>一個人忙不過來？<a href="https://telemed.tw/tools/caregiver-backup">用照顧後援卡請親友接一件事</a>。 想休息一小段？<a href="https://telemed.tw/tools/caregiver-backup#rest-shift">請親友確認接班時間</a>。</p>
 <div class="share">
@@ -139,6 +197,22 @@ shareNoteCopy.addEventListener("click", async () => {
   }
 });
 shareNoteCopy.hidden = false;
+const weekText = document.getElementById("week-text");
+const weekCopy = document.getElementById("week-copy");
+const weekStatus = document.getElementById("week-status");
+const weekPreview = document.getElementById("week-preview");
+weekCopy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(weekText.defaultValue);
+    weekStatus.textContent = "已複製空白範本，請貼到自己的私人備忘錄再填寫。";
+  } catch {
+    weekPreview.open = true;
+    weekStatus.textContent = "無法自動複製，請長按下方文字全選、複製，或下載純文字檔。";
+    weekText.focus();
+    weekText.select();
+  }
+});
+weekCopy.hidden = false;
 </script>
 </body>
 </html>

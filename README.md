@@ -11,6 +11,8 @@
 - [從出院到回診後的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 - [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)・[還沒人接手時，直接開分工邀請](https://telemed.tw/tools/caregiver-backup#help-relay)・[休息交班邀請](https://telemed.tw/tools/caregiver-backup#rest-shift)：確認一段時間、能接的事與交回時間。・[本週後援安排表 A4](https://telemed.tw/tools/caregiver-week-plan.pdf)（[PDF 原檔](print/caregiver-week-plan.pdf)／[產生程式](print/build-caregiver-week-plan.py)）：七個分工空格，未答應先記待確認。 [兩列虛構填寫示範](https://telemed.tw/tools/caregiver-backup#week-plan-example)區分已確認、未回覆與改時間。
 
+**[一則備忘錄，從出院用到回診](https://telemed.tw/tools/first-week-care#week-note)**：一次複製離院代問、第一晚交接、回診前觀察、回診後交接四段空白文字，貼到自己的私人備忘錄接著記；也可[下載 TXT](https://telemed.tw/tools/first-week-note.txt)（[可編輯原稿](cards/first-week-note.txt)）。本站不保存筆記，這不是隨身夾的備份檔。請勿公開填好的內容。
+
 **原型｜[照顧隨身夾](cards/care-log.html)**：把出院到第一次回診的提問和紀錄合成一頁，內容存在使用者自己的瀏覽器。[試用網址](https://redwannil.github.io/first-week-care/cards/care-log.html)。用 `node tests/check-care-log.mjs` 檢查。另可執行 `node tests/check-care-log-restore.mjs`，用虛構資料模擬跨瀏覽器儲存區的 JSON 匯出、還原、重新載入，以及無法讀檔、無法儲存或取消覆蓋。這不是實體手機或 Google Drive 測試。 另有 `node tests/check-care-log-drive.mjs` 使用虛構 Drive 回應，區分本機寫入被拒絕和 JSON 成功但閱讀文件失敗；確認保留還原資料連結。不是實際 Drive 帳號測試。 [搬移前的備份檢查](https://telemed.tw/tools/try-first-week#backup-trial)：舊紀錄保留；[原本在 LINE 裡填過？](https://telemed.tw/tools/try-first-week#line-backup)先在原頁確認備份，再外開。兩個空白瀏覽器設定檔用虛構資料測試，不上傳備份；Telemed.tw 新版尚未上線。可選擇連結使用者自己的 Google Drive：在檔案裡填入 `GOOGLE_CLIENT_ID` 才會出現，並在 Google Cloud 把頁面的完整網址登記為「已授權的重新導向 URI」。
 
 **還原練習資料：** [虛構測試 JSON](tests/fixtures/care-log-fictional.json) ／ [下載與預期結果](https://telemed.tw/tools/try-first-week#backup-sample)。只在全新、空白的瀏覽器設定檔使用；不需 Google Drive，不要覆蓋任何既有紀錄。原始測試檔為虛構文字，CC BY 4.0。 [手機志工五分鐘測試](https://telemed.tw/tools/try-first-week#line-transfer-trial) 分別回報 LINE 匯出、外部瀏覽器匯入與重載；公開練習檔只是匯入控制組，不能當作 LINE 匯出通過。
@@ -38,6 +40,8 @@ node tests/check-journey.mjs
 ```
 
 程式只用 GET 讀 Telemed.tw 已公開的照顧頁面，確認交接入口及段落、PDF、插畫與分享預覽圖都可開啟。不需要帳號或額外套件，也不讀取病人資料；不檢查實體列印、手機 LINE 或剪貼簿互動。改的是閱讀或複製體驗，請另外走一次上方試用清單。
+
+四段空白筆記：修改單張範本時，同步更新 `cards/first-week-note.txt` 及入口頁的唯讀文字。執行 `node tests/check-hub-share.mjs` 核對四段與單張一致，並模擬複製成功、被拒及無剪貼簿時展開手動選取。正式站連結檢查也會核對下載檔及各段文字。
 
 第一晚交接可用 `node tests/check-first-night-copy.mjs` 檢查自動複製與手動選取，並比對九行模板。
 
