@@ -122,6 +122,20 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(backup, paths.backup, 'https://1966.gov.tw/LTC/cp-6455-86147-207.html');
   hasId(backup, 'help-relay');
   hasId(backup, 'rest-shift');
+  hasId(backup, 'handoff-reply');
+  hasId(backup, 'reply-title');
+  const replies = backup.match(/<section id="handoff-reply"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(replies, 'missing handoff recipient replies');
+  const notePanel = hub.match(/<section id="week-note"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  hasLink(notePanel, paths.hub, paths.backup + '#handoff-reply');
+  hasLink(backup, paths.backup, paths.backup + '#handoff-reply');
+  hasLink(replies, paths.backup, paths.backup + '#help-relay');
+  hasLink(replies, paths.backup, paths.hub + '#week-note');
+  assert.match(replies, /只回「收到」[\s\S]*新時間要雙方都同意[\s\S]*不要貼整份筆記[\s\S]*第一晚用 02，回診後用 04/);
+  const replySource = readFileSync(new URL('../cards/caregiver-backup.html',import.meta.url),'utf8');
+  const sourceReplies=replySource.match(/<section id="handoff-reply"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(replies===sourceReplies,'public reply card and editable source differ');
+  for (const id of ['reply-yes','reply-time','reply-no']) hasId(replies, id);
   hasId(backup, 'week-plan');
   hasId(backup, 'week-plan-example');
   hasLink(backup, paths.backup, paths.backup + '#week-plan-example');
@@ -155,6 +169,7 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
     const section = html.match(new RegExp('<section\\b[^>]*\\sid="' + id + '"[^>]*>([\\s\\S]+?)<\\/section>'))?.[1];
     assert.ok(section, 'missing template section #' + id);
     hasLink(section, path, paths.backup + '#help-relay');
+    hasLink(section, path, paths.backup + '#handoff-reply');
     if (id === 'copy-handoff') {
       hasLink(section.split('<textarea')[0], path, paths.pdf);
     }

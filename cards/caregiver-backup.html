@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>照顧後援卡：請親友接一件事｜Telemed.tw</title>
-<meta name="description" content="一個人照顧時，可以先請親友幫一件事或接一段時間。四則可複製的私訊範本，不用填資料給網站。">
+<meta name="description" content="一個人照顧時，可以先請親友幫一件事或接一段時間。四則邀請、三則回覆可直接複製，不用填資料給網站。">
 <link rel="canonical" href="https://telemed.tw/tools/caregiver-backup">
 <meta property="og:title" content="照顧後援卡：請親友接一件事">
 <meta property="og:description" content="住得遠也能接手一件事：採買、訂餐、更新家人分工，或安排一小段休息交班。">
@@ -18,6 +18,9 @@ details{background:#fff;border:1px solid #c6d6ca;border-radius:.8rem;margin:.65r
 label{display:block;font-weight:700;margin:.55rem 0 .25rem}textarea{display:block;width:100%;min-height:10rem;padding:.65rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:inherit;font:inherit;resize:vertical}
 button{background:#154d3c;color:white;border:0;border-radius:.5rem;min-height:44px;padding:.4rem .85rem;margin-top:.65rem;font:inherit;font-weight:800;cursor:pointer}a:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #16715a;outline-offset:3px}summary:focus-visible{outline:3px solid #16715a;outline-offset:-4px}[role=status]:empty{margin:0}
 h3{font-size:1.05rem;margin:1rem 0 .5rem}.week-example{padding:.8rem .9rem;background:#fff;border:1px solid #c6d6ca;border-radius:.8rem}.example-row{margin:.7rem 0;padding:.6rem .75rem;background:#f4f7f3;border-left:3px solid #788e81}.example-row strong{display:block}.example-row dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.15rem .7rem;margin:.4rem 0}.example-row dt{font-weight:700}.example-row dd{margin:0;overflow-wrap:anywhere}
+#handoff-reply{scroll-margin-top:1rem;border-top:1px solid #bdcfc3;margin-top:1.4rem;padding-bottom:.5rem}
+#handoff-reply textarea{min-height:7rem}
+.reply-link{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
 </style>
 </head>
 <body>
@@ -25,6 +28,7 @@ h3{font-size:1.05rem;margin:1rem 0 .5rem}.week-example{padding:.8rem .9rem;backg
 <main class="wrap">
 <h1>照顧後援卡：請親友接一件事</h1>
 <p>「有事跟我說」很難接話。可以先挑一件事或一段可交班的時間，講清楚要做到什麼、何時要完成，請對方回覆能不能接。</p>
+<a class="reply-link" href="#handoff-reply">收到邀請？選一句回覆家人</a>
 <h2>挑一件，複製到私訊再填</h2>
 <p>想先休息一小段？<a href="#rest-shift">直接開啟休息交班邀請</a>。<a href="#week-plan-example">看看一週後援表怎麼填</a>。</p>
 <details open>
@@ -74,9 +78,46 @@ h3{font-size:1.05rem;margin:1rem 0 .5rem}.week-example{padding:.8rem .9rem;backg
 如果時間不行或會晚到，先告訴我，我們再調整。
 你可以回我「能接／不能接／可改成＿＿」，謝謝！</textarea>
 <button type="button" hidden>複製休息交班邀請</button><p role="status"></p>
-<p><strong>有收到回覆，才算約好。</strong>對方未確認前先記「待確認」；若需有人在場，等對方到場並確認交接後再離開。有變動就重新確認，不把未答應的人當成已接手。</p>
+<p><strong>雙方都確認時間和要做的事，才算約好。</strong>對方未確認前先記「待確認」；若需有人在場，等對方到場並確認交接後再離開。有變動就重新確認，不把未答應的人當成已接手。</p>
 </div>
 </details>
+<section id="handoff-reply" aria-labelledby="reply-title">
+<h2 id="reply-title">家人問你能不能接手，怎麼回？</h2>
+<p>選一句最符合的，複製到私訊再填。只回「收到」，對方還不知道你能不能接。</p>
+<details>
+<summary>能接，說清楚哪一件事</summary>
+<div class="body">
+<label for="reply-yes">確認接手</label>
+<textarea id="reply-yes" rows="4" readonly>我可以接。我會在＿＿月＿＿日＿＿點負責＿＿。
+如果有變動，我會先跟你說。</textarea>
+<button type="button" hidden>複製確認接手的回覆</button><p role="status"></p>
+<p>虛構例子：我明天早上 9 點前可以幫忙確認誰去接送，但沒辦法自己開車去接。</p>
+</div>
+</details>
+<details>
+<summary>能幫忙，但要換時間</summary>
+<div class="body">
+<label for="reply-time">另約時間，等對方確認</label>
+<textarea id="reply-time" rows="5" readonly>原本＿＿月＿＿日＿＿點，我沒辦法接＿＿。
+我可以改在＿＿月＿＿日＿＿點，這樣可以嗎？
+先記「待確認」，等你回覆再定。</textarea>
+<button type="button" hidden>複製另約時間的回覆</button><p role="status"></p>
+<p>原時段若仍需要人，請另外安排。新時間要雙方都同意才算約好。</p>
+</div>
+</details>
+<details>
+<summary>這次沒辦法接</summary>
+<div class="body">
+<label for="reply-no">婉拒這次安排</label>
+<textarea id="reply-no" rows="4" readonly>這次＿＿月＿＿日＿＿點的＿＿，我沒辦法接。
+先跟你說一聲，請另外找人，不用等我。</textarea>
+<button type="button" hidden>複製婉拒的回覆</button><p role="status"></p>
+<p>不用解釋私事。需要再找人時，可用<a href="#help-relay">分工邀請</a>。</p>
+</div>
+</details>
+<p>如果是接一段時間，請把開始和結束時間都寫上。只私下傳必要的安排，不要貼整份筆記。</p>
+<p>約好後，請回到自己的備忘錄，在原本那則筆記寫下誰接、何時接、做什麼。第一晚用 02，回診後用 04。還沒開始記？可用<a href="https://telemed.tw/tools/first-week-care#week-note">四階段空白範本</a>。</p>
+</section>
 <section aria-labelledby="week-plan">
 <h2 id="week-plan">想把這週的幫忙時間寫在一張紙上？</h2>
 <p><a href="https://telemed.tw/tools/caregiver-week-plan.pdf">開啟本週照顧後援安排表（A4 PDF）</a>。每列寫日期、起訖時間、接手的事、誰接，以及待確認或已確認。未答應先寫待確認，不必每天排滿。留在自己家中；只公開分享空白版。手機開啟 PDF 時，可以點頁底網址回到休息交班邀請範本。</p>
@@ -124,19 +165,26 @@ const revealPanel = () => {
   }
 };
 window.addEventListener("hashchange", revealPanel);
+let currentStatus;
+let copyAttempt = 0;
 for (const panel of document.querySelectorAll("details")) {
   const template = panel.querySelector("textarea");
   const status = panel.querySelector("[role=status]");
   const button = panel.querySelector("button");
   button.hidden = false;
   button.addEventListener("click", async () => {
+    const attempt = ++copyAttempt;
+    if (currentStatus) currentStatus.textContent = "";
+    currentStatus = status;
     try {
       await navigator.clipboard.writeText(template.value);
+      if (attempt !== copyAttempt) return;
       status.textContent = "已複製，可貼到私訊再修改。";
     } catch {
+      if (attempt !== copyAttempt) return;
+      status.textContent = "無法自動複製，請先別貼上。長按文字，選「全選」，再選「複製」。";
       template.focus();
       template.select();
-      status.textContent = "無法自動複製。請長按文字，選「全選」，再選「複製」。";
     }
   });
 }
