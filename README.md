@@ -21,6 +21,8 @@
 
 **[可複製公開介紹與連結](https://telemed.tw/tools/first-week-care#share-intro)**：手機可用 LINE 選擇分享對象，或複製固定公開文字。依 [LINE 官方 URL scheme 說明](https://developers.line.biz/en/docs/line-login/using-line-url-scheme/#sending-text-messages)，僅傳公開介紹；不使用使用者紀錄或網址參數。實體手機 LINE 尚未驗證。 電腦可展開同區 QR，固定指向分享區；重製或驗證內嵌 QR：`python assets/build-share-qr.py --check cards/first-week-care.html`（需 ReportLab）。
 
+**[找回同一則筆記](https://telemed.tw/tools/try-first-week#note-trial)**：開一則新的私人備忘錄，只貼一次空白範本。第 01 段留虛構記號，離開後再從備忘錄找回，續填第 04 段，確認第 02 段的同名欄位沒被改到。只回報第一個卡點，不附筆記、截圖或檔案。執行 `node tests/check-note-trial.mjs` 可檢查指引與欄位是否相符，並用虛構文字區分填對、誤填與漏記；不代表已在手機實測。
+
 **想幫忙試用？** [三分鐘找出交接模板的第一個卡點，也可從出院試到回診後交接](https://telemed.tw/tools/try-first-week)・[試用清單原始檔](cards/try-first-week.html)。也可以[用手機從 LINE 選一張交接模板，試跳轉和複製](https://telemed.tw/tools/try-first-week#line-check)，或[直接試接送改時間的訊息](https://telemed.tw/tools/try-first-week#line-pickup)、[試代問接到第一晚](https://telemed.tw/tools/try-first-week#remote-trial)，只用空白範本和虛構練習。
 
 歡迎在 Issues 告訴我們哪個字不好懂、哪格用不上、哪個連結失效；也可提交 Pull Request。

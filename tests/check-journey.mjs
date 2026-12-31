@@ -1,3 +1,4 @@
+import { checkNoteTrial } from './check-note-trial.mjs';
 import assert from 'node:assert/strict';
 import { verifyWeekNote } from './week-note.mjs';
 import {pathToFileURL} from 'node:url';
@@ -58,6 +59,18 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(hub, paths.hub, weekPath);
   const weekDownload = await read(weekPath, 'text/plain');
   verifyWeekNote(hub, discharge, handoff, followUp, weekDownload.toString('utf8'));
+  checkNoteTrial(hub, trial, weekDownload.toString('utf8'));
+  const noteTrial = trial.match(/<section aria-labelledby="note-trial">([\s\S]+?)<\/section>/)?.[1];
+  hasLink(hub, paths.hub, paths.trial + '#note-trial');
+  hasLink(noteTrial, paths.trial, paths.hub + '#week-note');
+  hasLink(noteTrial, paths.trial, weekPath);
+  hasLink(noteTrial, paths.trial, paths.trial + '#feedback');
+  const nav = trial.match(/<nav class="routes"[^>]*>([\s\S]+?)<\/nav>/)?.[1];
+  assert.ok(nav, 'missing trial navigation');
+  for (const id of ['walk','note-trial','journey','remote-trial','line-check','print-trial','backup-trial','line-transfer-trial']) {
+    hasId(trial, id);
+    hasLink(nav, paths.trial, paths.trial + '#' + id);
+  }
   hasId(hub, 'print-pack');
   const packPath='/tools/first-week-print-pack.pdf';
   hasLink(hub, paths.hub, packPath);

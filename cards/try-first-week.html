@@ -16,6 +16,13 @@
 h1{font-size:clamp(2rem,7vw,3rem);line-height:1.17;margin:.35rem 0 .7rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.4rem 0}
 section{background:white;border:1px solid #c6d6ca;border-radius:.8rem;padding:1rem;margin:1rem 0}ol{padding-inline-start:1.4rem;margin:.65rem 0 .15rem}li+li{margin-top:.7rem}
 .label{font-weight:800;color:#154d3c}.action{display:inline-flex;align-items:center;min-height:44px;font-weight:800}.example{margin:.65rem 0 .4rem;padding:.55rem .7rem;border-inline-start:.23rem solid #3d8064;background:#f4f7f3}.summary{color:#40564c}a:focus-visible{outline:3px solid #16715a;outline-offset:3px}
+
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:1rem 0}
+.routes a{display:flex;align-items:center;min-height:44px;padding:.55rem .7rem;border:1px solid #bdcfc3;border-radius:.55rem;background:#fff;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+.routes a:hover,.routes a:focus-visible{background:#f4f7f3}
+section:target,section:has(>h2:target){border-color:#3d8064}
+h2[id]{scroll-margin-top:1.5rem}
+@media(max-width:21rem){.routes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -24,7 +31,16 @@ section{background:white;border:1px solid #c6d6ca;border-radius:.8rem;padding:1r
 <p class="label">照顧第一週 · 公開試用</p>
 <h1>三分鐘試用：交接模板好找嗎？</h1>
 <p>想像你剛把家人接回家，今天晚上要把下一件事交給別人。用空白範本試就好，不用填任何真實資料。</p>
-<p><a href="#line-check">手邊有手機？用 LINE 試任一張交接模板</a>。<a href="#remote-trial">不在醫院？試代問接到第一晚</a>。<a href="#backup-trial">已用過隨身夾原型？搬移前的備份檢查</a>。<a href="#line-transfer-trial">有 iPhone 或 Android？五分鐘試 LINE 備份移轉</a>。 <a href="#print-trial">有印表機？一張黑白紙試 QR</a>。</p>
+<nav class="routes" aria-label="挑一條試用路線">
+<a href="#walk">第一晚：試三步</a>
+<a href="#note-trial">找回同一則筆記</a>
+<a href="#journey">出院到回診後</a>
+<a href="#remote-trial">遠端幫忙代問</a>
+<a href="#line-check">LINE 開啟與複製</a>
+<a href="#print-trial">黑白紙本掃 QR</a>
+<a href="#backup-trial">隨身夾備份檢查</a>
+<a href="#line-transfer-trial">LINE 備份移轉</a>
+</nav>
 <section aria-labelledby="walk">
 <h2 id="walk">試三步，卡住就可以停</h2>
 <ol>
@@ -32,6 +48,18 @@ section{background:white;border:1px solid #c6d6ca;border-radius:.8rem;padding:1r
 <li>點「複製空白模板」，貼到自己的備忘錄。若貼不出來，點「手動選取文字」再自行複製。看看是不是九行：包括「回家第一晚｜照顧交接」標題、下一次用藥、119 緊急提醒，以及白天、夜間或假日聯絡窗口。不用貼到群組，也不用真的發送。</li>
 <li>只記第一個卡點。找不到入口、按完沒看到提示，或貼上後是空的，都值得回報。若順利，寫「三步都完成」就好。<a href="#feedback">看一句話回報格式</a>。</li>
 </ol>
+</section>
+<section aria-labelledby="note-trial">
+<h2 id="note-trial">離開畫面後，還找得到那則筆記嗎？</h2>
+<p>先看完三步，再用手機試。只用下方的虛構文字，請勿改動既有紀錄。</p>
+<ol>
+<li><strong>貼一次。</strong>開啟<a href="https://telemed.tw/tools/first-week-care#week-note">四階段空白筆記</a>，按「複製四段空白範本」，在備忘錄裡<strong>新增一則不共享的筆記</strong>，再貼上。若複製失敗，可展開「看完整範本或手動複製」，或下載<a href="https://telemed.tw/tools/first-week-note.txt" download>純文字檔</a>，從檔案複製到新筆記。</li>
+<li><strong>留下記號。</strong>在第 01 段「還待確認」填入「誰拿空白表（演練）」。儲存後回到筆記列表，再離開備忘錄。</li>
+<li><strong>找回來，接著寫。</strong>重新打開備忘錄，找「誰拿空白表（演練）」，不要回 LINE 或重開網頁。確認第 01 段的記號還在，再到「04｜回診後｜照顧交接」，在「下一件事／誰接手／什麼時候」填「整理空白紙／小安／今晚（演練）」。</li>
+</ol>
+<p class="example"><strong>完成時：</strong>同一則筆記裡，01 有記號、04 有新安排，02「回家第一晚」的同名欄位仍是空白。中途不用重新複製。</p>
+<p>卡住就可以停。<a href="#feedback">只回報第一個卡點</a>：iPhone／Android｜從 LINE 或瀏覽器開啟｜無法貼上、找不回來、找不到 04、誤填 02 或無卡點。不要附筆記內容、檔案或截圖。</p>
+<p class="summary">這是在試自己的備忘錄，不是隨身夾還原。網站不會替你保存筆記。</p>
 </section>
 <section aria-labelledby="journey">
 <h2 id="journey">想走完整段？從出院走到回診後</h2>
@@ -121,7 +149,7 @@ section{background:white;border:1px solid #c6d6ca;border-radius:.8rem;padding:1r
 </section>
 <section aria-labelledby="feedback">
 <h2 id="feedback">一句話就能幫忙</h2>
-<p>試的是哪條路線（第一晚三步／完整旅程／LINE，請註明試哪一張／代問交接／隨身夾虛構備份／LINE 備份移轉／紙本 QR）｜第幾步｜預期看到什麼｜實際發生什麼。手機或瀏覽器可選填；全部順利也可以只寫「路線＋完成」。</p>
+<p>試的是哪條路線（第一晚三步／完整旅程／LINE，請註明試哪一張／代問交接／隨身夾虛構備份／LINE 備份移轉／紙本 QR／找回筆記）｜第幾步｜預期看到什麼｜實際發生什麼。手機或瀏覽器可選填；全部順利也可以只寫「路線＋完成」。</p>
 <p class="example"><strong>虛構回報：</strong>完整旅程，第 3 步｜預期貼出三行空白範本｜自動複製貼出空白，長按手動複製後才貼出三行（手機瀏覽器）。</p>
 <p>可以把這一句回給邀請你試用的人；有 GitHub 帳號也可留在公開 Issues。請勿附姓名、病歷、電話、備份檔或截圖。</p>
 <a class="action" href="https://github.com/redwannil/first-week-care/issues">前往公開 GitHub Issues</a>
