@@ -211,6 +211,17 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   assert.ok(readFileSync(new URL('../cards/handoff-example.html', import.meta.url),'utf8').includes(holiday), 'holiday card differs from public source');
   assert.match(holiday, /直接打 119，不要等回電或查門診[\s\S]*出院說明[\s\S]*院所服務時段查詢[\s\S]*維護或查不到[\s\S]*打電話確認再出門/);
   assert.match(holiday, /<textarea id="holiday-text"[^>]*readonly>假日窗口[\s\S]*沒接通[\s\S]*掛號截止[\s\S]*誰再問[\s\S]*直接打 119/);
+  const holidayPdf = '/tools/holiday-contact.pdf';
+  hasLink(holiday, paths.handoff, holidayPdf);
+  hasLink(storePrint, paths.hub, holidayPdf);
+  const printPanel = hub.match(/<section class="notes" aria-labelledby="print-pack">([\s\S]*?)<details/)?.[1];
+  assert.ok(printPanel, 'missing visible print options');
+  hasLink(printPanel, paths.hub, holidayPdf);
+  assert.match(printPanel, /沿虛線剪開[\s\S]*不在三張紙本包內/);
+  assert.match(holiday, /最後確認時間[\s\S]*電話先留白[\s\S]*誰再問、何時問/);
+  const twoCards = await read(holidayPdf, 'application/pdf');
+  assert.ok(twoCards.equals(readFileSync(new URL('../print/holiday-contact.pdf', import.meta.url))),
+    'both cut cards must match the public PDF');
   hasLink(holiday, paths.handoff, paths.handoff+'#copy-handoff');
   // Verify public destinations, but do not send clinic queries during a smoke test.
   const links = [...holiday.matchAll(/<a href="(https:[^"]+)" rel="noreferrer">/g)].map(m=>m[1].replaceAll('&amp;','&'));

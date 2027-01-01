@@ -15,6 +15,10 @@
 
 查核來源（2027-01-01）：[健保署院所查詢](https://www.nhi.gov.tw/ch/np-2926-1.html)、[新竹縣衛生局查詢提醒](https://www.hcshb.gov.tw/News_Content.aspx?n=78&s=89505)、[消防署 119](https://www.nfa.gov.tw/cht/?code=list&ids=66)。衛生局提醒先致電確認；查詢系統若維護，仍可用小抄電洽。各院聯絡方式以自己的出院說明為準。
 
+**[出院後的假日聯絡卡｜一張 A4 剪成兩份](https://telemed.tw/tools/holiday-contact.pdf)**（[空白 PDF](print/holiday-contact.pdf)／[可編輯原稿](print/build-holiday-contact.py)）：一份家中留存、一份交給接手人。兩張都記最後確認時間、院方窗口、接聽時段與沒人接時的做法。未確認的電話留白，另記誰再問、何時問。每次變更請更新兩份；只公開分享空白卡。兩個 QR Code 都只含公開小抄網址。這是獨立單張，不改動三頁紙本包。參考：[臺大醫院出院準備服務](https://www.ntuh.gov.tw/nurse/Fpage.action?fid=5480)、[消防署 119](https://www.nfa.gov.tw/cht/?code=list&ids=66)。
+
+重建：`python print/build-holiday-contact.py`（Python 3.9+、PyMuPDF、fontTools、ReportLab、Noto Sans CJK TC，字型路徑可用 `--font` 指定）。檢查：`python tests/check-holiday-print.py`（另需 Pillow、libzbar）。分別檢查兩半的文字、手寫空間、連結及 QR 灰階與縮印黑白辨識；不代表實體列印或手機實測。
+
 [假日代問練習](https://telemed.tw/tools/try-first-week#holiday-trial)：門診時段確認了，出院後假日找誰還沒問到。試著在第一晚交接保留問題、誰再問和時間，別把門診填進聯絡欄。
 
 **[收到邀請怎麼回？](https://telemed.tw/tools/caregiver-backup#handoff-reply)** 可選確認接手、另約時間或婉拒。只回「收到」不代表答應；時間變更要雙方確認。執行 `node tests/check-caregiver-backup.mjs` 可檢查四則邀請與三則回覆的複製、手動選取和頁內跳轉。
