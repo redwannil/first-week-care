@@ -15,6 +15,8 @@
 
 查核來源（2027-01-01）：[健保署院所查詢](https://www.nhi.gov.tw/ch/np-2926-1.html)、[新竹縣衛生局查詢提醒](https://www.hcshb.gov.tw/News_Content.aspx?n=78&s=89505)、[消防署 119](https://www.nfa.gov.tw/cht/?code=list&ids=66)。衛生局提醒先致電確認；查詢系統若維護，仍可用小抄電洽。各院聯絡方式以自己的出院說明為準。
 
+[假日代問練習](https://telemed.tw/tools/try-first-week#holiday-trial)：門診時段確認了，出院後假日找誰還沒問到。試著在第一晚交接保留問題、誰再問和時間，別把門診填進聯絡欄。
+
 **[收到邀請怎麼回？](https://telemed.tw/tools/caregiver-backup#handoff-reply)** 可選確認接手、另約時間或婉拒。只回「收到」不代表答應；時間變更要雙方確認。執行 `node tests/check-caregiver-backup.mjs` 可檢查四則邀請與三則回覆的複製、手動選取和頁內跳轉。
 
 **[一則備忘錄，從出院用到回診](https://telemed.tw/tools/first-week-care#week-note)**：一次複製離院代問、第一晚交接、回診前觀察、回診後交接四段空白文字，貼到自己的私人備忘錄接著記；也可[下載 TXT](https://telemed.tw/tools/first-week-note.txt)（[可編輯原稿](cards/first-week-note.txt)）。本站不保存筆記，這不是隨身夾的備份檔。請勿公開填好的內容。

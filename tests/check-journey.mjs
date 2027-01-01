@@ -270,6 +270,20 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
     assert.ok(remoteTrial.includes('「' + label + '」') && discharge.includes('>' + label + '<'), 'remote trial control: ' + label);
   }
   assert.match(remoteTrial, /虛構練習[\s\S]*四行都在[\s\S]*夜間聯絡窗口待確認；阿青／離院前再問[\s\S]*還要向醫護確認[\s\S]*下一件事／誰接手／何時[\s\S]*代問交接＋完成/);
+  hasLink(holiday, paths.handoff, paths.trial + '#holiday-trial');
+  hasId(trial, 'holiday-trial');
+  const holidayTrial = remoteTrial.match(/<div class="example" id="holiday-trial">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(holidayTrial, 'holiday exercise belongs in the remote handoff trial');
+  hasLink(holidayTrial, paths.trial, paths.handoff + '#holiday-contact');
+  assert.match(holidayTrial, /虛構回覆[\s\S]*週六上午有門診[\s\S]*不用真的打電話[\s\S]*還不能確定出院後要找誰/);
+  assert.doesNotMatch(holidayTrial, /<form|<input|tel:|<textarea/i);
+  // Compare the answer with the actual mobile template, also shared by the four-stage note.
+  const answer = holidayTrial.match(/<p>(還要向醫護確認：[^<]*)<br>([^<]*)<\/p>/);
+  assert.ok(answer, 'missing two-line handoff example');
+  assert.equal(nightLines[4], '還要向醫護確認：＿＿');
+  assert.equal(nightLines[8], '夜間或假日窗口／電話：＿＿');
+  assert.equal(answer[1], nightLines[4].replace('＿＿', '假日找誰？沒人接怎麼辦？阿青離院前再問。'));
+  assert.equal(answer[2], nightLines[8], 'a clinic opening is not a confirmed discharge contact');
   assert.match(trial, /是不是九行[\s\S]*下一次用藥、119 緊急提醒/);
   hasId(trial, 'backup-trial');
   hasLink(trial, paths.trial, paths.trial + '#backup-trial');
