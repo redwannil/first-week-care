@@ -200,6 +200,25 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   hasLink(ride, paths.ride, paths.discharge);
   hasLink(ride, paths.ride, paths.handoff + '#copy-handoff');
   hasId(handoff, 'copy-handoff');
+  for(const [page,path] of [[hub,paths.hub],[discharge,paths.discharge],[handoff,paths.handoff]]) {
+    hasLink(page, path, paths.handoff + '#holiday-contact');
+  }
+  hasId(handoff, 'holiday-contact');
+  hasId(handoff, 'holiday-text');
+  hasId(handoff, 'holiday-copy');
+  const holiday = handoff.match(/<section class="card handoff-copy" id="holiday-contact"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(holiday, 'missing holiday contact card');
+  assert.ok(readFileSync(new URL('../cards/handoff-example.html', import.meta.url),'utf8').includes(holiday), 'holiday card differs from public source');
+  assert.match(holiday, /直接打 119，不要等回電或查門診[\s\S]*出院說明[\s\S]*院所服務時段查詢[\s\S]*維護或查不到[\s\S]*打電話確認再出門/);
+  assert.match(holiday, /<textarea id="holiday-text"[^>]*readonly>假日窗口[\s\S]*沒接通[\s\S]*掛號截止[\s\S]*誰再問[\s\S]*直接打 119/);
+  hasLink(holiday, paths.handoff, paths.handoff+'#copy-handoff');
+  // Verify public destinations, but do not send clinic queries during a smoke test.
+  const links = [...holiday.matchAll(/<a href="(https:[^"]+)" rel="noreferrer">/g)].map(m=>m[1].replaceAll('&amp;','&'));
+  assert.deepEqual(links, [
+    'https://www.nfa.gov.tw/cht/?code=list&ids=66',
+    'https://www.nhi.gov.tw/ch/np-2926-1.html',
+    'https://www.hcshb.gov.tw/News_Content.aspx?n=78&s=89505'
+  ]);
   hasId(handoff, 'pending-example');
   const home = handoff.match(/<section class="card" aria-labelledby="home">([\s\S]+?)<\/section>/)?.[1];
   assert.match(home, /還沒回覆：[\s\S]*?接手人待確認[\s\S]*?阿青答應後：[\s\S]*?阿青｜明天 9 點前/);

@@ -15,6 +15,7 @@
 *,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65}.wrap{width:min(100% - 2rem,40rem);margin:auto}header{padding:1.3rem 0 1rem}a{color:var(--accent);text-underline-offset:.19em}a:focus-visible{outline:3px solid #16715a;outline-offset:4px}.label{font-weight:800;color:var(--accent);font-size:.92rem;margin:0 0 .2rem}h1{font-size:clamp(2rem,8vw,3.1rem);line-height:1.18;letter-spacing:-.04em;margin:0 0 .65rem}h2{font-size:1.2rem;margin:0 0 .5rem}p{margin:.3rem 0;color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:.8rem;padding:.9rem 1rem;margin:.8rem 0}ul{margin:.4rem 0;padding-inline-start:1.35rem}li+li{margin-top:.36rem}.sample{border-inline-start:.25rem solid #3d8064;background:#f0f5ef;margin:.65rem 0 .2rem;padding:.6rem .85rem}.sample p{color:var(--ink)}.actions{margin:.8rem 0 1.15rem;display:flex;flex-wrap:wrap;gap:.5rem 1.05rem}.actions a{min-height:44px;display:inline-flex;align-items:center;font-weight:800}.foot{padding:0 0 2rem;font-size:.9rem}@media print{body{background:white;color:#000}.wrap{width:100%}header,.actions,.foot{display:none}.card{break-inside:avoid}}
 .handoff-copy{scroll-margin-top:1rem}.handoff-copy label{display:block;font-weight:700;margin:.65rem 0 .3rem}.handoff-copy textarea{display:block;width:100%;min-height:13.5rem;padding:.65rem .75rem;border:1px solid #788e81;border-radius:.5rem;background:#f4f7f3;color:var(--ink);font:inherit;resize:vertical}.handoff-copy button{min-height:44px;padding:.4rem .85rem;margin:.75rem 0 .15rem;border:0;border-radius:.5rem;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}#select-handoff{margin-inline-start:.35rem;background:white;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.handoff-copy :focus-visible{outline:3px solid #16715a;outline-offset:3px}.copy-note{margin-top:.6rem}@media print{.handoff-copy{display:none}}
 .journey-nav{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .65rem;margin:.55rem 0 .6rem}.journey-nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:750}.journey-art{margin:.5rem 0 1.1rem}.journey-art img{display:block;width:100%;max-width:28rem;height:auto;border-radius:.8rem;border:1px solid var(--line)}.journey-art figcaption{color:var(--muted);font-size:.9rem;margin:.35rem 0 0}@media print{.journey-nav,.journey-art{display:none}}
+#holiday-contact h3{font-size:1.04rem;margin:1rem 0 .25rem}#holiday-contact .sample{margin-bottom:.6rem}#holiday-contact label{margin-top:1rem}
 </style>
 </head>
 <body>
@@ -76,6 +77,7 @@
 <p id="copy-status" role="status"></p>
 <noscript><p>可長按上方文字，全選後複製。</p></noscript>
 <p class="copy-note">這個網頁沒有填寫欄位，不儲存或傳送資料。只分享接手者需要知道的事，不要把病歷、證件或可識別的照片貼到公開群組或 GitHub。</p>
+<p class="actions"><a href="#holiday-contact">假日聯絡窗口和門診，怎麼確認？</a></p>
 <p class="actions"><a href="https://telemed.tw/tools/caregiver-backup#help-relay">還沒人接手？請親友幫忙確認</a></p>
 <p class="actions"><a href="https://telemed.tw/tools/caregiver-backup#handoff-reply">我是收到邀請的人：選一句回覆</a></p>
 </section>
@@ -97,6 +99,28 @@
 <p><strong>還沒問清楚：</strong>下次要帶哪份資料？另外記著，向回診單上的窗口確認。</p>
 </blockquote>
 <div class="actions"><a href="https://telemed.tw/tools/first-follow-up#after-visit">開啟回診後交接模板</a></div>
+</section>
+<section class="card handoff-copy" id="holiday-contact" aria-labelledby="holiday-title">
+<h2 id="holiday-title">放假遇到問題，打哪支電話？</h2>
+<p><strong>情況緊急時，直接打 119，不要等回電或查門診。</strong> <a href="https://www.nfa.gov.tw/cht/?code=list&amp;ids=66" rel="noreferrer">消防署說明</a></p>
+<h3>想問出院後的照顧安排</h3>
+<p>先看出院說明上的夜間或假日聯絡方式。還在病房時，可以這樣問：</p>
+<blockquote class="sample">「假日要找哪個窗口？電話、分機和接聽時間是什麼？如果沒人接，還能找誰？」</blockquote>
+<p>把院方確認的答案留給接手的人。沒問清楚就標「待確認」，別把平日電話當成假日專線。</p>
+<h3>想確認一般門診有沒有開</h3>
+<p>到<a href="https://www.nhi.gov.tw/ch/np-2926-1.html" rel="noreferrer">健保署院所查詢</a>，選「院所服務時段查詢」。網頁維護或查不到時，可直接電洽院所。查到時段也請先打電話確認再出門。<a href="https://www.hcshb.gov.tw/News_Content.aspx?n=78&amp;s=89505" rel="noreferrer">衛生局提醒</a></p>
+<blockquote class="sample">「請問＿＿月＿＿日的＿＿科有看診嗎？幾點停止掛號？當天要到哪裡報到？」</blockquote>
+<label for="holiday-text">假日聯絡小抄｜只記用得到的那幾行</label>
+<textarea id="holiday-text" rows="8" readonly>假日窗口：＿＿　電話／分機：＿＿
+接聽時段：＿＿　沒接通時院方交代的做法：＿＿
+門診日期：＿＿　院所／科別：＿＿
+確認結果：＿＿　掛號截止：＿＿　報到地點：＿＿
+尚待確認的事／誰再問／何時：＿＿
+情況緊急時，直接打 119，不用等回電。</textarea>
+<button id="holiday-copy" type="button" hidden>複製假日聯絡小抄</button>
+<p id="holiday-status" role="status"></p>
+<p>也可長按文字全選複製，貼到自己的備忘錄再填。交班時只私下分享必要資訊，不要附病歷。</p>
+<p class="actions"><a href="#copy-handoff">回到第一晚交接模板</a></p>
 </section>
 <div class="actions">
 <a href="https://telemed.tw/tools/discharge-60">開啟出院提問卡</a>
@@ -127,6 +151,24 @@ button.addEventListener("click", async () => {
     selectHandoff("無法自動複製。請在選單點「複製」；若文字沒有反白，可以長按後全選。");
   }
 });
+</script>
+<script>
+(() => {
+  const card = document.getElementById("holiday-text");
+  const control = document.getElementById("holiday-copy");
+  const result = document.getElementById("holiday-status");
+  control.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(card.defaultValue);
+      result.textContent = "已複製空白小抄，貼到自己的備忘錄再填。";
+    } catch {
+      result.textContent = "無法自動複製，請長按上方文字，全選後複製。";
+      card.focus();
+      card.select();
+    }
+  });
+  control.hidden = false;
+})();
 </script>
 </body>
 </html>

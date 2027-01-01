@@ -11,6 +11,10 @@
 - [從出院到回診後的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 - [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)・[還沒人接手時，直接開分工邀請](https://telemed.tw/tools/caregiver-backup#help-relay)・[休息交班邀請](https://telemed.tw/tools/caregiver-backup#rest-shift)：確認一段時間、能接的事與交回時間。・[本週後援安排表 A4](https://telemed.tw/tools/caregiver-week-plan.pdf)（[PDF 原檔](print/caregiver-week-plan.pdf)／[產生程式](print/build-caregiver-week-plan.py)）：七個分工空格，未答應先記待確認。 [兩列虛構填寫示範](https://telemed.tw/tools/caregiver-backup#week-plan-example)區分已確認、未回覆與改時間。
 
+**[假日聯絡小抄](https://telemed.tw/tools/handoff-example#holiday-contact)**：分開記院方交代的假日聯絡方式與一般門診時段。可照著問窗口、未接通時的備案、掛號截止時間與報到地點。只提供空白文字，不代查或保證開診；測試：`node tests/check-holiday-contact.mjs`。
+
+查核來源（2027-01-01）：[健保署院所查詢](https://www.nhi.gov.tw/ch/np-2926-1.html)、[新竹縣衛生局查詢提醒](https://www.hcshb.gov.tw/News_Content.aspx?n=78&s=89505)、[消防署 119](https://www.nfa.gov.tw/cht/?code=list&ids=66)。衛生局提醒先致電確認；查詢系統若維護，仍可用小抄電洽。各院聯絡方式以自己的出院說明為準。
+
 **[收到邀請怎麼回？](https://telemed.tw/tools/caregiver-backup#handoff-reply)** 可選確認接手、另約時間或婉拒。只回「收到」不代表答應；時間變更要雙方確認。執行 `node tests/check-caregiver-backup.mjs` 可檢查四則邀請與三則回覆的複製、手動選取和頁內跳轉。
 
 **[一則備忘錄，從出院用到回診](https://telemed.tw/tools/first-week-care#week-note)**：一次複製離院代問、第一晚交接、回診前觀察、回診後交接四段空白文字，貼到自己的私人備忘錄接著記；也可[下載 TXT](https://telemed.tw/tools/first-week-note.txt)（[可編輯原稿](cards/first-week-note.txt)）。本站不保存筆記，這不是隨身夾的備份檔。請勿公開填好的內容。
