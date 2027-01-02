@@ -49,6 +49,16 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   // Each large-print question is the original list item, not a second copy.
   hasLink(hub, paths.hub, paths.discharge + '#ask-1');
   hasId(discharge, 'all-questions');
+  hasId(discharge, 'offline-questions');
+  const offlinePath = '/tools/discharge-cards.pdf';
+  const offline = discharge.match(/<div class="screen-only" id="offline-questions">([\s\S]+?)<\/div>/)?.[1];
+  assert.ok(offline, 'offline cards must not add a second print layout');
+  hasLink(hub, paths.hub, offlinePath);
+  hasLink(offline, paths.discharge, offlinePath);
+  assert.match(offline, /download="discharge-cards.pdf"[\s\S]*先存到手機[\s\S]*直接翻頁[\s\S]*列印這個網頁/);
+  const deck = await read(offlinePath, 'application/pdf');
+  assert.ok(deck.equals(readFileSync(new URL('../print/discharge-cards.pdf', import.meta.url))),
+    'offline question cards differ from the public PDF');
   const fallback = discharge.match(/<p id="card-controls-fallback" class="foot screen-only">([\s\S]*?)<\/p>/)?.[1];
   assert.ok(fallback, 'instructions must be visible without JavaScript');
   hasLink(fallback, paths.discharge, paths.discharge + '#all-questions');

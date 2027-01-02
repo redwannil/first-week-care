@@ -13,6 +13,10 @@
 
 **[出院前 60 秒｜大字逐題看](https://telemed.tw/tools/discharge-60#ask-1)**：在病房想把問題拿給醫護看，可以從第一題開始，或在[五題總覽](https://telemed.tw/tools/discharge-60)點任一題的「放大」。例如只想問假日要找誰，直接開[第 4 題](https://telemed.tw/tools/discharge-60#ask-4)。用「上一題」「下一題」切換，「看全部」回到原卡。複製與列印仍包含全部五題和 119 提醒。
 
+**[出院五問｜離線大字卡](https://telemed.tw/tools/discharge-cards.pdf)**（[PDF 原檔](print/discharge-cards.pdf)／[產生程式](print/build-discharge-cards.py)）：先把 PDF 存到手機，病房裡沒有網路也能翻閱。每頁一題，點上方「離院前、第一晚、用藥、聯絡、支援」可跳題；若閱讀器不支援頁內連結，直接翻頁即可。每頁都保留 119 提醒。需要一張 A4 寫筆記時，請列印[原提問頁](https://telemed.tw/tools/discharge-60)，不是這份五頁 PDF。
+
+內容沿用原卡的問題和[消防署 119](https://www.nfa.gov.tw/cht/?code=list&ids=66)提醒，用藥背景參考[臺大醫院出院處方用藥紀錄單說明](https://epaper.ntuh.gov.tw/health/202011/health_4.html)。不提供個別醫療判斷。執行 `python print/build-discharge-cards.py` 重建（Python 3.10+、fontTools、ReportLab 4，`--fonts` 指向 Noto Sans CJK 的 Regular 與 Bold TTC 目錄）。PDF 內嵌 Noto Sans CJK TC 的字形子集（© 2014–2021 Adobe，[SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/)）。執行 `python tests/check-discharge-cards.py`（pypdf）核對五題、書籤、內部連結與緊急提醒。修改網頁題目時，請一併調整斷行、重建 PDF 並檢查每一頁。
+
 若複製按鈕沒出現或貼上後是空白，點「看全部」回到[五題總覽](https://telemed.tw/tools/discharge-60#all-questions)，展開「手動複製全部五題」，在文字框全選並複製。即使原本只開了第 4 題，文字框仍有完整五題和 119 提醒。
 
 大字版與原卡共用一份問題，不記錄答案，不需 JavaScript 即可切換。舊瀏覽器若不支援 CSS `:has()`，其他題仍會留在畫面上。執行 `node tests/check-journey.mjs` 檢查五題連結和紙本欄位，`node tests/check-card-controls.mjs` 模擬完整複製與列印按鈕；不代表已在實體手機或印表機測過。

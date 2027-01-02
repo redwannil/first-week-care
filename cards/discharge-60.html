@@ -28,6 +28,7 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
 .q{margin:0;color:var(--muted);font-size:1rem}
 .handoff{margin:1rem 0 0;padding:1rem 1.05rem;background:#e3eee5;border:1px solid var(--line);border-radius:.85rem}.handoff .intro{margin:.3rem 0 .65rem}.pdf-link{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
 .urgent{margin:.9rem 0 0;font-weight:750}.notes,.print-only{display:none}.foot{margin:.9rem 0 0;font-size:.875rem;color:var(--muted)}
+#offline-questions{margin:.3rem 0 .6rem}#offline-questions .intro{font-size:.91rem}
 #status:empty{min-height:0}
 #manual-copy{margin:.5rem 0;scroll-margin-top:1rem}
 #manual-copy summary{cursor:pointer;min-height:44px;padding:.55rem 0;color:var(--deep);font-weight:750}
@@ -68,6 +69,10 @@ textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);bord
     <a class="ask-start screen-only" href="#ask-1">大字逐題看</a>
     <button class="primary" id="copy" type="button" hidden>複製全部五題</button>
     <button id="print" type="button" hidden>列印全部五題／存成 PDF</button>
+  </div>
+  <div class="screen-only" id="offline-questions">
+    <a class="pdf-link" href="https://telemed.tw/tools/discharge-cards.pdf" download="discharge-cards.pdf">下載離線大字卡（PDF，每頁一題）</a>
+    <p class="intro">先存到手機，沒網路也能翻閱。共五頁，可點上方分頁跳題；若無法點選，直接翻頁就好。只想印一張，請列印這個網頁。</p>
   </div>
   <p id="card-controls-fallback" class="foot screen-only">只看到一題？回到<a href="#all-questions">五題總覽</a>，或展開下方的「手動複製全部五題」。需要紙本時，從瀏覽器選單選「列印」。</p>
   <p role="status" id="status"></p>
