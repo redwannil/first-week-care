@@ -28,7 +28,11 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
 .q{margin:0;color:var(--muted);font-size:1rem}
 .handoff{margin:1rem 0 0;padding:1rem 1.05rem;background:#e3eee5;border:1px solid var(--line);border-radius:.85rem}.handoff .intro{margin:.3rem 0 .65rem}.pdf-link{display:inline-flex;align-items:center;min-height:44px;font-weight:750}
 .urgent{margin:.9rem 0 0;font-weight:750}.notes,.print-only{display:none}.foot{margin:.9rem 0 0;font-size:.875rem;color:var(--muted)}
-#manual-copy{margin:.5rem 0}textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;color:var(--ink);resize:vertical}
+#status:empty{min-height:0}
+#manual-copy{margin:.5rem 0;scroll-margin-top:1rem}
+#manual-copy summary{cursor:pointer;min-height:44px;padding:.55rem 0;color:var(--deep);font-weight:750}
+#manual-copy textarea{display:block;margin-top:.4rem;line-height:1.6}
+textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;color:var(--ink);resize:vertical}
 @media(max-width:360px){.wrap{width:calc(100% - 1.5rem)}.questions li{padding:.75rem;gap:.6rem}}
 /* One question at a time. Keep every prompt in the document for copy and print. */
 .ask-nav,.ask-progress{display:none}
@@ -65,9 +69,19 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
     <button class="primary" id="copy" type="button" hidden>複製全部五題</button>
     <button id="print" type="button" hidden>列印全部五題／存成 PDF</button>
   </div>
-  <p id="card-controls-fallback" class="foot screen-only">可直接選取下方提問文字來複製；需要紙本時，從瀏覽器選單選「列印」。</p>
+  <p id="card-controls-fallback" class="foot screen-only">只看到一題？回到<a href="#all-questions">五題總覽</a>，或展開下方的「手動複製全部五題」。需要紙本時，從瀏覽器選單選「列印」。</p>
   <p role="status" id="status"></p>
-  <div id="manual-copy" hidden><label for="copy-text">可以長按下面的文字，選取後複製。</label><textarea id="copy-text" readonly rows="7"></textarea></div>
+  <details id="manual-copy" class="screen-only">
+    <summary>手動複製全部五題</summary>
+    <label for="copy-text">長按文字，選「全選」再複製。最後一行是 119 提醒。</label>
+    <textarea id="copy-text" readonly rows="7">出院前 60 秒
+1. 離院前：有哪些事要先學或先準備？能不能示範一次？
+2. 回家第一晚：需要先做哪幾件事？能請你們寫在出院說明上嗎？
+3. 用藥：哪些藥是新加、停用或改量？家裡原本的藥還要吃嗎？下一次何時吃？
+4. 遇到問題時：哪些情況要聯絡院方？白天、晚上或假日要找誰？
+5. 只有我一個人時：如果我一個人照顧不來，院內有哪個窗口能幫忙安排後續支援？
+情況緊急時，直接打 119，不用先找窗口。</textarea>
+  </details>
   <ol class="questions">
     <li id="ask-1" tabindex="-1">
       <span aria-hidden="true" class="badge">1</span>
@@ -164,8 +178,19 @@ document.getElementById("copy").addEventListener("click",async()=>{
   const lines=[...document.querySelectorAll(".questions li")].map((item,i)=>`${i+1}. ${item.querySelector("h2").textContent}：${item.querySelector(".q").textContent}`);
   const text=["出院前 60 秒",...lines,document.getElementById("urgent").textContent].join("\n");
   const panel=document.getElementById("manual-copy");
-  try {await navigator.clipboard.writeText(text);statusEl.textContent="提問卡已複製。";panel.hidden=true;}
-  catch {const area=document.getElementById("copy-text");area.value=text;panel.hidden=false;area.focus();area.select();statusEl.textContent="這個瀏覽器無法自動複製，可手動選取下方文字。";}
+  try {
+    await navigator.clipboard.writeText(text);
+    panel.open=false;
+    statusEl.textContent="已複製五題和 119 提醒。若貼上後是空白，可展開下方文字手動複製。";
+  }
+  catch {
+    const area=document.getElementById("copy-text");
+    area.value=text;
+    panel.open=true;
+    statusEl.textContent="無法自動複製，請在下方文字框全選後複製。";
+    area.focus();
+    area.select();
+  }
 });
 document.getElementById("print").addEventListener("click",()=>window.print());
 document.getElementById("copy").hidden = false;

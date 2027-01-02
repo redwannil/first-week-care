@@ -13,6 +13,8 @@
 
 **[出院前 60 秒｜大字逐題看](https://telemed.tw/tools/discharge-60#ask-1)**：在病房想把問題拿給醫護看，可以從第一題開始，或在[五題總覽](https://telemed.tw/tools/discharge-60)點任一題的「放大」。例如只想問假日要找誰，直接開[第 4 題](https://telemed.tw/tools/discharge-60#ask-4)。用「上一題」「下一題」切換，「看全部」回到原卡。複製與列印仍包含全部五題和 119 提醒。
 
+若複製按鈕沒出現或貼上後是空白，點「看全部」回到[五題總覽](https://telemed.tw/tools/discharge-60#all-questions)，展開「手動複製全部五題」，在文字框全選並複製。即使原本只開了第 4 題，文字框仍有完整五題和 119 提醒。
+
 大字版與原卡共用一份問題，不記錄答案，不需 JavaScript 即可切換。舊瀏覽器若不支援 CSS `:has()`，其他題仍會留在畫面上。執行 `node tests/check-journey.mjs` 檢查五題連結和紙本欄位，`node tests/check-card-controls.mjs` 模擬完整複製與列印按鈕；不代表已在實體手機或印表機測過。
 
 **[假日聯絡小抄](https://telemed.tw/tools/handoff-example#holiday-contact)**：分開記院方交代的假日聯絡方式與一般門診時段。可照著問窗口、未接通時的備案、掛號截止時間與報到地點。只提供空白文字，不代查或保證開診；測試：`node tests/check-holiday-contact.mjs`。

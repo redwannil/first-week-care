@@ -49,6 +49,12 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
   // Each large-print question is the original list item, not a second copy.
   hasLink(hub, paths.hub, paths.discharge + '#ask-1');
   hasId(discharge, 'all-questions');
+  const fallback = discharge.match(/<p id="card-controls-fallback" class="foot screen-only">([\s\S]*?)<\/p>/)?.[1];
+  assert.ok(fallback, 'instructions must be visible without JavaScript');
+  hasLink(fallback, paths.discharge, paths.discharge + '#all-questions');
+  const manualCard = discharge.match(/<details id="manual-copy" class="screen-only">[\s\S]*?<\/details>/)?.[0];
+  assert.ok(manualCard && readFileSync(new URL('../cards/discharge-60.html', import.meta.url), 'utf8').includes(manualCard),
+    'the no-script text must match the open-source discharge card');
   hasId(discharge, 'handoff-title');
   assert.match(discharge, /class="ask-start screen-only" href="#ask-1">大字逐題看/);
   const list = discharge.match(/<ol class="questions">([\s\S]*?)<\/ol>/)?.[1];
