@@ -30,6 +30,24 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
 .urgent{margin:.9rem 0 0;font-weight:750}.notes,.print-only{display:none}.foot{margin:.9rem 0 0;font-size:.875rem;color:var(--muted)}
 #manual-copy{margin:.5rem 0}textarea{width:100%;font:inherit;padding:.6rem;border:1px solid var(--line);border-radius:.45rem;color:var(--ink);resize:vertical}
 @media(max-width:360px){.wrap{width:calc(100% - 1.5rem)}.questions li{padding:.75rem;gap:.6rem}}
+/* One question at a time. Keep every prompt in the document for copy and print. */
+.ask-nav,.ask-progress{display:none}
+@media screen{
+  .ask-start,.ask-nav a,.ask-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-weight:750;text-underline-offset:.2em}
+  .ask-start{padding:.5rem .8rem;border:1px solid var(--deep);border-radius:.65rem;background:var(--paper);text-decoration:none}
+  .questions>li,#all-questions{scroll-margin-top:.9rem}
+  .questions>li>div{min-width:0}
+  .ask-open{float:right;margin:-.55rem 0 0 .45rem;min-width:44px;font-size:.95rem}
+  .questions>li:target{display:block;padding:clamp(.95rem,4vw,1.6rem);border:2px solid var(--deep)}
+  .questions>li:target .badge,.questions>li:target .ask-open{display:none}
+  .questions>li:target .ask-progress{display:block;margin:0 0 .55rem;color:var(--deep);font-weight:750}
+  .questions>li:target h2{font-size:1.35rem;color:var(--deep)}
+  .questions>li:target .q{margin:.75rem 0 1.25rem;font-size:clamp(1.65rem,7vw,2.25rem);line-height:1.55;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+  .questions>li:target .ask-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;border-top:1px solid var(--line);padding-top:.875rem}
+  .ask-nav a{padding:.4rem .2rem}
+  .ask-nav a:last-child{margin-inline-start:auto;padding:.5rem .85rem;color:#fff;background:var(--deep);border-radius:.65rem;text-decoration:none}
+  .questions:has(>li:target)>li:not(:target){display:none}
+}
 @page{size:A4;margin:15mm}
 @media print{body{background:#fff;color:#000;line-height:1.4}.wrap{width:100%;max-width:none}header,.actions,#status,#manual-copy,.screen-only{display:none!important}.print-only{display:block}main,.hero{padding:0}h1{font-size:26pt;margin:1mm 0 2mm}h2{font-size:13pt;margin-bottom:1mm}.kicker,.intro,.q,.foot{color:#000}.intro,.q{font-size:11pt}.questions{gap:3mm;margin-top:5mm}.questions li{border:1px solid #444;border-radius:2mm;padding:3mm 4mm;break-inside:avoid;gap:3mm}.badge{color:#000;background:none;border:1px solid #555;min-width:6mm;height:6mm;font-size:9pt}.notes{display:grid;grid-template-rows:8mm 8mm;margin-top:1mm}.notes span{border-bottom:1px solid #999}.next{font-weight:700;margin:5mm 0 3mm}.foot{margin:1mm 0 0;font-size:9pt}}
 </style>
@@ -42,16 +60,65 @@ button.primary{background:var(--deep);color:#fff}button:hover{filter:brightness(
     <h1 id="title">出院前 60 秒</h1>
     <p class="intro">如果回家主要由你照顧，離院前可以先和醫護確認這五件事。</p>
   </section>
-  <div class="actions"><button class="primary" id="copy" type="button" hidden>複製提問卡</button><button id="print" type="button" hidden>列印／存成 PDF</button></div>
+  <div class="actions" id="all-questions" tabindex="-1">
+    <a class="ask-start screen-only" href="#ask-1">大字逐題看</a>
+    <button class="primary" id="copy" type="button" hidden>複製全部五題</button>
+    <button id="print" type="button" hidden>列印全部五題／存成 PDF</button>
+  </div>
   <p id="card-controls-fallback" class="foot screen-only">可直接選取下方提問文字來複製；需要紙本時，從瀏覽器選單選「列印」。</p>
   <p role="status" id="status"></p>
   <div id="manual-copy" hidden><label for="copy-text">可以長按下面的文字，選取後複製。</label><textarea id="copy-text" readonly rows="7"></textarea></div>
   <ol class="questions">
-    <li><span aria-hidden="true" class="badge">1</span><div><h2>離院前</h2><p class="q">有哪些事要先學或先準備？能不能示範一次？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
-    <li><span aria-hidden="true" class="badge">2</span><div><h2>回家第一晚</h2><p class="q">需要先做哪幾件事？能請你們寫在出院說明上嗎？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
-    <li><span aria-hidden="true" class="badge">3</span><div><h2>用藥</h2><p class="q">哪些藥是新加、停用或改量？家裡原本的藥還要吃嗎？下一次何時吃？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
-    <li><span aria-hidden="true" class="badge">4</span><div><h2>遇到問題時</h2><p class="q">哪些情況要聯絡院方？白天、晚上或假日要找誰？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
-    <li><span aria-hidden="true" class="badge">5</span><div><h2>只有我一個人時</h2><p class="q">如果我一個人照顧不來，院內有哪個窗口能幫忙安排後續支援？</p><div class="notes" aria-hidden="true"><span></span><span></span></div></div></li>
+    <li id="ask-1" tabindex="-1">
+      <span aria-hidden="true" class="badge">1</span>
+      <div>
+        <a class="ask-open screen-only" href="#ask-1" aria-label="放大第 1 題：離院前">放大</a>
+        <p class="ask-progress screen-only">第 1 題／共 5 題</p>
+        <h2>離院前</h2><p class="q">有哪些事要先學或先準備？能不能示範一次？</p>
+        <div class="notes" aria-hidden="true"><span></span><span></span></div>
+        <nav class="ask-nav screen-only" aria-label="第 1 題導覽"><a href="#all-questions">看全部</a><a href="#ask-2">下一題</a></nav>
+      </div>
+    </li>
+    <li id="ask-2" tabindex="-1">
+      <span aria-hidden="true" class="badge">2</span>
+      <div>
+        <a class="ask-open screen-only" href="#ask-2" aria-label="放大第 2 題：回家第一晚">放大</a>
+        <p class="ask-progress screen-only">第 2 題／共 5 題</p>
+        <h2>回家第一晚</h2><p class="q">需要先做哪幾件事？能請你們寫在出院說明上嗎？</p>
+        <div class="notes" aria-hidden="true"><span></span><span></span></div>
+        <nav class="ask-nav screen-only" aria-label="第 2 題導覽"><a href="#ask-1">上一題</a><a href="#all-questions">看全部</a><a href="#ask-3">下一題</a></nav>
+      </div>
+    </li>
+    <li id="ask-3" tabindex="-1">
+      <span aria-hidden="true" class="badge">3</span>
+      <div>
+        <a class="ask-open screen-only" href="#ask-3" aria-label="放大第 3 題：用藥">放大</a>
+        <p class="ask-progress screen-only">第 3 題／共 5 題</p>
+        <h2>用藥</h2><p class="q">哪些藥是新加、停用或改量？家裡原本的藥還要吃嗎？下一次何時吃？</p>
+        <div class="notes" aria-hidden="true"><span></span><span></span></div>
+        <nav class="ask-nav screen-only" aria-label="第 3 題導覽"><a href="#ask-2">上一題</a><a href="#all-questions">看全部</a><a href="#ask-4">下一題</a></nav>
+      </div>
+    </li>
+    <li id="ask-4" tabindex="-1">
+      <span aria-hidden="true" class="badge">4</span>
+      <div>
+        <a class="ask-open screen-only" href="#ask-4" aria-label="放大第 4 題：遇到問題時">放大</a>
+        <p class="ask-progress screen-only">第 4 題／共 5 題</p>
+        <h2>遇到問題時</h2><p class="q">哪些情況要聯絡院方？白天、晚上或假日要找誰？</p>
+        <div class="notes" aria-hidden="true"><span></span><span></span></div>
+        <nav class="ask-nav screen-only" aria-label="第 4 題導覽"><a href="#ask-3">上一題</a><a href="#all-questions">看全部</a><a href="#ask-5">下一題</a></nav>
+      </div>
+    </li>
+    <li id="ask-5" tabindex="-1">
+      <span aria-hidden="true" class="badge">5</span>
+      <div>
+        <a class="ask-open screen-only" href="#ask-5" aria-label="放大第 5 題：只有我一個人時">放大</a>
+        <p class="ask-progress screen-only">第 5 題／共 5 題</p>
+        <h2>只有我一個人時</h2><p class="q">如果我一個人照顧不來，院內有哪個窗口能幫忙安排後續支援？</p>
+        <div class="notes" aria-hidden="true"><span></span><span></span></div>
+        <nav class="ask-nav screen-only" aria-label="第 5 題導覽"><a href="#ask-4">上一題</a><a href="#all-questions">看全部</a><a href="#handoff-title">接著看交接</a></nav>
+      </div>
+    </li>
   </ol>
   <p class="urgent" id="urgent">情況緊急時，直接打 119，不用先找窗口。</p>
   <p class="screen-only"><a class="pdf-link" href="https://telemed.tw/tools/handoff-example#holiday-contact">離院前，問清楚假日打哪支電話</a></p>

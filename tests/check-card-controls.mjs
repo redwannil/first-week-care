@@ -14,7 +14,9 @@ for (const path of process.argv.slice(2).length ? process.argv.slice(2) : ['card
   const handlers={}, status={};
   const control = id=>({hidden:true,addEventListener(type,fn){assert.equal(type,'click');handlers[id]=fn;}});
   const nodes={copy:control('copy'),print:control('print'),'card-controls-fallback':{hidden:false},status,'manual-copy':{}};
-  const questions=[...html.matchAll(/<li><span[^>]*class="badge"[^>]*>[^<]*<\/span><div><h2>([^<]+)<\/h2><p class="q">([^<]+)<\/p>/g)];
+  const list=html.match(/<ol class="questions">([\s\S]*?)<\/ol>/)?.[1];
+  assert.ok(list);
+  const questions=[...list.matchAll(/<h2>([^<]+)<\/h2><p class="q">([^<]+)<\/p>/g)];
   const urgent=html.match(/<p class="urgent" id="urgent">([^<]+)<\/p>/)?.[1];
   if(path.endsWith('discharge-60.html')){
     assert.equal(questions.length,5);

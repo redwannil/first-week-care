@@ -11,6 +11,10 @@
 - [從出院到回診後的照顧交接示範](https://telemed.tw/tools/handoff-example)・[可編輯原始檔](cards/handoff-example.html)
 - [照顧後援卡：請親友接一件事](https://telemed.tw/tools/caregiver-backup)・[可編輯原始檔](cards/caregiver-backup.html)・[還沒人接手時，直接開分工邀請](https://telemed.tw/tools/caregiver-backup#help-relay)・[休息交班邀請](https://telemed.tw/tools/caregiver-backup#rest-shift)：確認一段時間、能接的事與交回時間。・[本週後援安排表 A4](https://telemed.tw/tools/caregiver-week-plan.pdf)（[PDF 原檔](print/caregiver-week-plan.pdf)／[產生程式](print/build-caregiver-week-plan.py)）：七個分工空格，未答應先記待確認。 [兩列虛構填寫示範](https://telemed.tw/tools/caregiver-backup#week-plan-example)區分已確認、未回覆與改時間。
 
+**[出院前 60 秒｜大字逐題看](https://telemed.tw/tools/discharge-60#ask-1)**：在病房想把問題拿給醫護看，可以從第一題開始，或在[五題總覽](https://telemed.tw/tools/discharge-60)點任一題的「放大」。例如只想問假日要找誰，直接開[第 4 題](https://telemed.tw/tools/discharge-60#ask-4)。用「上一題」「下一題」切換，「看全部」回到原卡。複製與列印仍包含全部五題和 119 提醒。
+
+大字版與原卡共用一份問題，不記錄答案，不需 JavaScript 即可切換。舊瀏覽器若不支援 CSS `:has()`，其他題仍會留在畫面上。執行 `node tests/check-journey.mjs` 檢查五題連結和紙本欄位，`node tests/check-card-controls.mjs` 模擬完整複製與列印按鈕；不代表已在實體手機或印表機測過。
+
 **[假日聯絡小抄](https://telemed.tw/tools/handoff-example#holiday-contact)**：分開記院方交代的假日聯絡方式與一般門診時段。可照著問窗口、未接通時的備案、掛號截止時間與報到地點。只提供空白文字，不代查或保證開診；測試：`node tests/check-holiday-contact.mjs`。
 
 查核來源（2027-01-01）：[健保署院所查詢](https://www.nhi.gov.tw/ch/np-2926-1.html)、[新竹縣衛生局查詢提醒](https://www.hcshb.gov.tw/News_Content.aspx?n=78&s=89505)、[消防署 119](https://www.nfa.gov.tw/cht/?code=list&ids=66)。衛生局提醒先致電確認；查詢系統若維護，仍可用小抄電洽。各院聯絡方式以自己的出院說明為準。

@@ -46,6 +46,36 @@ export async function verifyJourney(base = 'https://telemed.tw/', fetcher = fetc
     assert.equal(ids.filter(v => v === id).length, 1, 'expected one #' + id);
   }
   hasLink(hub, paths.hub, paths.discharge);
+  // Each large-print question is the original list item, not a second copy.
+  hasLink(hub, paths.hub, paths.discharge + '#ask-1');
+  hasId(discharge, 'all-questions');
+  hasId(discharge, 'handoff-title');
+  assert.match(discharge, /class="ask-start screen-only" href="#ask-1">大字逐題看/);
+  const list = discharge.match(/<ol class="questions">([\s\S]*?)<\/ol>/)?.[1];
+  const prompts = [...list.matchAll(/<li id="ask-(\d+)" tabindex="-1">([\s\S]*?)<\/li>/g)];
+  const names = ['離院前', '回家第一晚', '用藥', '遇到問題時', '只有我一個人時'];
+  assert.equal(prompts.length, names.length);
+  for (const [i, [, index, item]] of prompts.entries()) {
+    const n = i + 1;
+    assert.equal(Number(index), n);
+    hasId(discharge, 'ask-' + n);
+    assert.ok(item.includes('aria-label="放大第 ' + n + ' 題：' + names[i] + '"'));
+    assert.ok(item.includes('第 ' + n + ' 題／共 5 題'));
+    assert.ok(item.includes('<h2>' + names[i] + '</h2><p class="q">'));
+    assert.ok(item.includes('<div class="notes" aria-hidden="true"><span></span><span></span></div>'));
+    hasLink(item, paths.discharge, paths.discharge + '#ask-' + n);
+    const nav = item.match(/<nav class="ask-nav screen-only"[^>]*>(.*?)<\/nav>/)?.[1];
+    assert.ok(nav);
+    const expected = [['#all-questions', '看全部']];
+    if (n > 1) expected.unshift(['#ask-' + (n - 1), '上一題']);
+    expected.push(n < 5 ? ['#ask-' + (n + 1), '下一題'] : ['#handoff-title', '接著看交接']);
+    assert.deepEqual([...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => m.slice(1)), expected);
+  }
+  const screenRules = discharge.match(/@media screen\{([\s\S]*?)\n\}/)?.[1];
+  assert.match(screenRules, /\.questions>li:target \.q\{[^}]*font-size:clamp\(1\.65rem/);
+  assert.match(screenRules, /\.questions:has\(>li:target\)>li:not\(:target\)\{display:none\}/);
+  assert.doesNotMatch(discharge.split('@media print').at(-1).split('</style>')[0], /:target/);
+  assert.match(discharge, /<p class="urgent" id="urgent">[^<]*119/);
   hasLink(hub, paths.hub, paths.discharge + "#remote-questions");
   hasLink(hub, paths.hub, paths.followUp);
   hasLink(hub, paths.hub, paths.followUp + '#home-note');
